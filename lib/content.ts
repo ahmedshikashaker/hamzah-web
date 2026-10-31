@@ -1,20 +1,7 @@
 import { Locale } from "@/lib/i18n/config";
+import { siteConfig } from "@/lib/site";
 
-export const siteConfig = {
-  name: "Hamzah LLC",
-  tagline: "Hire Remote Tech Talent",
-  description: "Hamzah LLC connects companies with top tech talent from around the world, making remote hiring simple and effective.",
-  url: "https://www.hamzahllc.com",
-  contact: {
-    email: "info@hamzahllc.com",
-    phone: "+1 307 5004 733",
-    location: "Wyoming, USA",
-  },
-  social: {
-    linkedin: "https://www.linkedin.com/company/hamzah-software-house-solutions",
-    behance: "https://www.behance.net/hamzasolutions",
-  },
-};
+export { siteConfig };
 
 export const navigation = [
   { label: "Home", href: "/" },
@@ -44,54 +31,81 @@ export const hero = {
   },
 };
 
-export const trustedClients = [
+/**
+ * `mark` is a transparent version of each logo, rendered as a single-colour
+ * silhouette (CSS mask) so the wall stays cohesive in light and dark themes.
+ * `w`/`h` are optical display sizes in px, tuned so wordmarks and icons balance.
+ */
+// `mark` is a single-colour silhouette (CSS mask). `wordmark` = the logo already
+// spells the company name, so no separate label is rendered next to it.
+export const trustedClients: {
+  name: string;
+  logoSrc: string;
+  logoWidth: number;
+  logoHeight: number;
+  mark: { src: string; w: number; h: number };
+  wordmark?: boolean;
+}[] = [
   {
     name: "Hive Studios",
     logoSrc: "/clients/hive-studios.png",
     logoWidth: 107,
     logoHeight: 40,
+    mark: { src: "/clients/hive-studios.png", w: 112, h: 42 },
+    wordmark: true,
   },
   {
     name: "Eva Pharma",
     logoSrc: "/clients/eva-pharma.svg",
     logoWidth: 97,
     logoHeight: 54,
+    mark: { src: "/clients/eva-pharma.svg", w: 92, h: 52 },
+    wordmark: true,
   },
   {
     name: "Basathalak",
     logoSrc: "/clients/basathalak.png",
     logoWidth: 128,
     logoHeight: 128,
+    mark: { src: "/clients/basathalak-mark.png", w: 50, h: 50 },
   },
   {
     name: "TaaleemX",
     logoSrc: "/clients/taaleemx.svg",
     logoWidth: 88,
     logoHeight: 123,
+    mark: { src: "/clients/taaleemx.svg", w: 38, h: 54 },
   },
   {
     name: "Burgan Bank",
     logoSrc: "/clients/burgan-bank.webp",
     logoWidth: 460,
     logoHeight: 460,
+    mark: { src: "/clients/burgan-bank-mark.png", w: 44, h: 46 },
   },
   {
     name: "Cardix",
     logoSrc: "/clients/cardix.png",
     logoWidth: 1280,
     logoHeight: 575,
+    mark: { src: "/clients/cardix-mark.png", w: 106, h: 44 },
+    wordmark: true,
   },
   {
     name: "Naqood Holding",
     logoSrc: "/clients/naqood-holding.png",
     logoWidth: 146,
     logoHeight: 43,
+    mark: { src: "/clients/naqood-holding.png", w: 124, h: 37 },
+    wordmark: true,
   },
   {
     name: "KashNow",
     logoSrc: "/clients/kashnow.svg",
     logoWidth: 75,
     logoHeight: 60,
+    mark: { src: "/clients/kashnow.svg", w: 58, h: 46 },
+    wordmark: true,
   },
 ];
 
@@ -282,7 +296,7 @@ export const testimonials = [
     quote: "Hamzah LLC transformed our development process. We found skilled developers who integrated seamlessly with our team, despite being remote. The quality of talent is exceptional.",
     author: "Mohammed Al-Ahmad",
     role: "CTO",
-    company: "KASHNOW",
+    company: "KashNow",
     avatar: "MA",
   },
   {
@@ -316,6 +330,19 @@ export const careersBenefits = [
     icon: "dollar",
   },
 ];
+
+export interface OpenPosition {
+  id: string;
+  title: string;
+  department: string;
+  location: string;
+  type: string;
+  /** Where candidates apply — a mailto: link or an external job post. */
+  applyHref: string;
+}
+
+/** Live openings. Empty today — the careers page shows its empty state. */
+export const openPositions: OpenPosition[] = [];
 
 export const serviceTypes = [
   "Product Demo",

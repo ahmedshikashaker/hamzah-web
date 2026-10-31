@@ -1,7 +1,8 @@
-import Image from "next/image";
+import { Marquee } from "@/components/motion/Marquee";
+import { Reveal } from "@/components/motion/Reveal";
+import { Eyebrow } from "@/components/ui/SectionHeading";
 import { trustedClients } from "@/lib/content";
-import { ScrollReveal } from "@/components/effects/ScrollReveal";
-import { Locale } from "@/lib/i18n/config";
+import type { Locale } from "@/lib/i18n/config";
 import { getMessages } from "@/lib/i18n/messages";
 
 interface TrustedByProps {
@@ -9,54 +10,50 @@ interface TrustedByProps {
 }
 
 export function TrustedBy({ lang }: TrustedByProps) {
-  const messages = getMessages(lang);
-  const revealPattern: Array<"fade-up" | "fade-left" | "fade-right"> = ["fade-up", "fade-left", "fade-right", "fade-up"];
+  const { trustedBy } = getMessages(lang);
 
   return (
-    <section className="relative py-16 lg:py-20 bg-[var(--bg-secondary)] overflow-hidden">
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-3xl mx-auto mb-10 lg:mb-12">
-          <ScrollReveal animation="fade-up" duration={480} rootMargin="0px 0px -3% 0px">
-            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--text-primary)]">
-              {messages.trustedBy.title}
+    <section aria-labelledby="trusted-title" className="relative py-20 lg:py-24">
+      <div className="shell">
+        <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+          <Reveal className="lg:col-span-6" distance={16}>
+            <h2 id="trusted-title">
+              <Eyebrow>{trustedBy.title}</Eyebrow>
             </h2>
-          </ScrollReveal>
-          <ScrollReveal animation="fade-up" delay={70} distance={14} duration={480} rootMargin="0px 0px -3% 0px">
-            <p className="mt-3 text-sm sm:text-base text-[var(--text-muted)]">
-              {messages.trustedBy.subtitle}
-            </p>
-          </ScrollReveal>
-        </div>
-
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-5">
-          {trustedClients.map((client, i) => (
-            <ScrollReveal
-              key={client.name}
-              animation={revealPattern[i % revealPattern.length]}
-              delay={i * 35 + 60}
-              distance={16}
-              duration={500}
-              rootMargin="0px 0px -4% 0px"
-              className="h-full"
-            >
-              <div className="group h-full min-h-[128px] rounded-2xl border border-[var(--border-color)] bg-[var(--bg-tertiary)] p-4 sm:p-5 flex flex-col items-center justify-center text-center gap-3 transition-all duration-300 hover:-translate-y-1 hover:border-[var(--accent-border)] hover:bg-[var(--bg-elevated)] hover:shadow-[var(--card-shadow-hover)]">
-                <div className="h-14 w-full max-w-[182px] px-2.5 flex items-center justify-center">
-                  <Image
-                    src={client.logoSrc}
-                    alt={client.name}
-                    width={client.logoWidth}
-                    height={client.logoHeight}
-                    className="max-h-11 w-auto object-contain brightness-[1.04] contrast-[1.15] saturate-[1.08] dark:brightness-110 dark:contrast-[1.16] transition-transform duration-300 group-hover:scale-[1.04]"
-                  />
-                </div>
-                <span className="text-sm font-semibold text-[var(--text-secondary)]">
-                  {client.name}
-                </span>
-              </div>
-            </ScrollReveal>
-          ))}
+          </Reveal>
+          <Reveal className="lg:col-span-6" delay={0.06} distance={16}>
+            <p className="max-w-xl text-[0.98rem] leading-relaxed text-muted lg:ms-auto">{trustedBy.subtitle}</p>
+          </Reveal>
         </div>
       </div>
+
+      <Reveal variant="fade" delay={0.1} className="mt-12">
+        <Marquee duration={46} label={trustedBy.title}>
+          <ul className="flex items-center">
+            {trustedClients.map((client) => (
+              <li key={client.name} className="group flex items-center gap-3.5 px-8 sm:px-12">
+                <span
+                  role={client.wordmark ? "img" : undefined}
+                  aria-label={client.wordmark ? client.name : undefined}
+                  aria-hidden={client.wordmark ? undefined : true}
+                  className="logo-mask text-night-700/75 transition-colors duration-500 group-hover:text-plum-700 dark:text-white/65 dark:group-hover:text-gold-300"
+                  style={{
+                    width: client.mark.w,
+                    height: client.mark.h,
+                    WebkitMaskImage: `url(${client.mark.src})`,
+                    maskImage: `url(${client.mark.src})`,
+                  }}
+                />
+                {client.wordmark ? null : (
+                  <span className="whitespace-nowrap text-[0.95rem] font-semibold tracking-[-0.01em] text-night-700/75 transition-colors duration-500 group-hover:text-plum-700 dark:text-white/65 dark:group-hover:text-gold-300">
+                    {client.name}
+                  </span>
+                )}
+              </li>
+            ))}
+          </ul>
+        </Marquee>
+      </Reveal>
     </section>
   );
 }

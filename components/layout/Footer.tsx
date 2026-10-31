@@ -1,186 +1,165 @@
 import Link from "next/link";
-import { siteConfig } from "@/lib/content";
-import { LinkedInIcon, BehanceIcon, MailIcon, PhoneIcon, MapPinIcon, ArrowRightIcon } from "@/components/ui/icons";
-import { Locale } from "@/lib/i18n/config";
-import { getMessages } from "@/lib/i18n/messages";
+import { BrandMark } from "@/components/brand/BrandMark";
+import { BackToTop } from "@/components/layout/BackToTop";
+import { Magnetic } from "@/components/motion/Magnetic";
+import { Reveal } from "@/components/motion/Reveal";
 import { Button } from "@/components/ui/Button";
 import Logo from "@/components/ui/Logo";
+import { Eyebrow } from "@/components/ui/SectionHeading";
+import { ArrowUpRightIcon, BehanceIcon, LinkedInIcon, MailIcon, MapPinIcon, PhoneIcon } from "@/components/ui/icons";
+import type { Locale } from "@/lib/i18n/config";
+import { getMessages } from "@/lib/i18n/messages";
+import { siteConfig } from "@/lib/site";
 
 interface FooterProps {
   lang: Locale;
 }
 
 export function Footer({ lang }: FooterProps) {
-  const currentYear = new Date().getFullYear();
-  const localizedContactHref = `/${lang}#contact`;
   const messages = getMessages(lang);
-  const navItems = [
-    { href: "/", label: messages.navigation.home },
-    { href: "/products", label: messages.navigation.products },
-    { href: "/services", label: messages.navigation.services },
-    { href: "/careers", label: messages.navigation.careers },
+  const { footer, navigation, common } = messages;
+  const year = new Date().getFullYear();
+  const contactHref = `/${lang}#contact`;
+
+  const links = [
+    { href: `/${lang}`, label: navigation.home },
+    { href: `/${lang}/products`, label: navigation.products },
+    { href: `/${lang}/services`, label: navigation.services },
+    { href: `/${lang}/careers`, label: navigation.careers },
+  ];
+
+  const socials = [
+    { href: siteConfig.social.linkedin, label: "LinkedIn", Icon: LinkedInIcon },
+    { href: siteConfig.social.behance, label: "Behance", Icon: BehanceIcon },
   ];
 
   return (
-    <footer className="relative isolate overflow-hidden border-t border-[var(--border-color)] bg-[var(--bg-tertiary)]">
-      <div className="absolute inset-0 dot-pattern opacity-40 pointer-events-none" style={{ contain: "paint" }} />
-      <div
-        className="absolute -top-24 right-0 h-80 w-80 rounded-full bg-[var(--secondary)]/15 blur-3xl pointer-events-none"
-        style={{ contain: "paint" }}
+    <footer className="bg-band noise relative overflow-hidden text-white">
+      <div aria-hidden="true" className="grid-lines-light mask-radial pointer-events-none absolute inset-0 opacity-50" />
+      <BrandMark
+        variant="outline"
+        strokeWidth={1}
+        className="pointer-events-none absolute -end-40 top-8 w-[720px] max-w-none text-white/[0.07] rtl:-scale-x-100"
       />
       <div
-        className="absolute bottom-0 left-0 h-72 w-72 rounded-full bg-[var(--accent)]/12 blur-3xl pointer-events-none"
-        style={{ contain: "paint" }}
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold-400/60 to-transparent"
       />
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-16">
-        <div className="mb-12 rounded-3xl border border-[var(--accent-border)] bg-[var(--card-bg)]/90 backdrop-blur-sm p-6 sm:p-8 lg:p-10">
-          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
-            <div className="max-w-2xl">
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--text-muted)] mb-3">
-                {messages.footer.ctaBadge}
-              </p>
-              <h2 className="text-2xl sm:text-3xl font-bold text-[var(--text-primary)] mb-2">
-                {messages.footer.ctaTitle}
-              </h2>
-              <p className="text-sm sm:text-base text-[var(--text-secondary)]">
-                {messages.footer.ctaSubtitle}
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-3">
-              <Button href={localizedContactHref} size="md" icon={<ArrowRightIcon />}>
-                {messages.footer.ctaPrimary}
+      <div className="shell relative pt-24 lg:pt-32">
+        <div className="max-w-3xl">
+          <Reveal distance={12}>
+            <Eyebrow tone="inverse">{footer.ctaBadge}</Eyebrow>
+          </Reveal>
+          <Reveal delay={0.06}>
+            <h2 className="display-2 mt-6 text-white">{footer.ctaTitle}</h2>
+          </Reveal>
+          <Reveal delay={0.12}>
+            <p className="lead mt-5 max-w-2xl text-white/70">{footer.ctaSubtitle}</p>
+          </Reveal>
+          <Reveal delay={0.16} className="mt-10 flex flex-wrap items-center gap-3">
+            <Magnetic>
+              <Button variant="gold" size="lg" href={contactHref} arrow>
+                {footer.ctaPrimary}
               </Button>
-              <Button href={`/${lang}/products`} variant="outline" size="md">
-                {messages.footer.ctaSecondary}
-              </Button>
-            </div>
-          </div>
+            </Magnetic>
+            <Button variant="outline-light" size="lg" href={`/${lang}/products`}>
+              {footer.ctaSecondary}
+            </Button>
+          </Reveal>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-10">
-          <div className="lg:col-span-5">
-            <Link href={`/${lang}`} className="inline-flex items-center gap-3 group">
-              <Logo className="w-10 h-10 transition-transform duration-300 group-hover:scale-105" />
-              <span className="text-xl font-bold text-[var(--text-primary)] transition-colors">
-                {siteConfig.name}
-              </span>
+        <div aria-hidden="true" className="mt-20 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent" />
+
+        <div className="grid gap-12 py-16 md:grid-cols-12">
+          <div className="md:col-span-5">
+            <Link href={`/${lang}`} className="group inline-flex items-center gap-3 rounded-xl">
+              <Logo className="h-11 w-11 rounded-xl ring-1 ring-white/15 transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:-rotate-6" />
+              <span className="font-[family-name:var(--font-jakarta)] text-xl font-bold tracking-[-0.02em]">{siteConfig.name}</span>
             </Link>
-            <p className="mt-5 text-[var(--text-secondary)] max-w-md leading-relaxed text-sm">
-              {messages.footer.tagline}
-            </p>
-
-            <div className="mt-6 flex flex-wrap gap-2">
-              <span className="rounded-full border border-[var(--border-color)] bg-[var(--bg-secondary)] px-3 py-1.5 text-xs font-medium text-[var(--text-muted)]">
-                {messages.footer.stat1}
-              </span>
-              <span className="rounded-full border border-[var(--border-color)] bg-[var(--bg-secondary)] px-3 py-1.5 text-xs font-medium text-[var(--text-muted)]">
-                {messages.footer.stat2}
-              </span>
-              <span className="rounded-full border border-[var(--border-color)] bg-[var(--bg-secondary)] px-3 py-1.5 text-xs font-medium text-[var(--text-muted)]">
-                {messages.footer.stat3}
-              </span>
-            </div>
-
-            <div className="flex items-center gap-2 mt-6">
-              <a
-                href={siteConfig.social.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center h-10 w-10 rounded-xl border border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)] hover:bg-[var(--accent)] hover:text-[var(--bg-primary)] transition-all"
-                aria-label="LinkedIn"
-              >
-                <LinkedInIcon size={16} />
-              </a>
-              <a
-                href={siteConfig.social.behance}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center h-10 w-10 rounded-xl border border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)] hover:bg-[var(--accent)] hover:text-[var(--bg-primary)] transition-all"
-                aria-label="Behance"
-              >
-                <BehanceIcon size={16} />
-              </a>
+            <p className="mt-6 max-w-sm text-[0.95rem] leading-relaxed text-white/65">{footer.tagline}</p>
+            <div className="mt-8 flex items-center gap-3">
+              {socials.map(({ href, label, Icon }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${label} (${common.opensInNewTab})`}
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-white/75 transition-[color,background-color,border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-gold-400 hover:bg-gold-400 hover:text-night-900"
+                >
+                  <Icon size={17} />
+                </a>
+              ))}
             </div>
           </div>
 
-          <div className="lg:col-span-3">
-            <h3 className="text-xs font-semibold text-[var(--text-primary)] uppercase tracking-[0.16em] mb-5">
-              {messages.footer.quickLinks}
-            </h3>
-            <ul className="space-y-3">
-              {navItems.map((item) => (
-                <li key={item.href}>
+          <nav aria-label={footer.quickLinks} className="md:col-span-3">
+            <h3 className="eyebrow text-white/45">{footer.quickLinks}</h3>
+            <ul className="mt-6 space-y-3">
+              {links.map((link) => (
+                <li key={link.href}>
                   <Link
-                    href={`/${lang}${item.href === "/" ? "" : item.href}`}
-                    className="text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors flex items-center gap-2 text-sm group"
+                    href={link.href}
+                    className="group inline-flex items-center gap-2 rounded-md text-[0.95rem] text-white/75 transition-colors hover:text-white"
                   >
-                    <ArrowRightIcon size={12} className="opacity-0 -ml-4 group-hover:opacity-100 group-hover:ml-0 transition-all" />
-                    {item.label}
+                    <span className="relative">
+                      {link.label}
+                      <span className="absolute -bottom-0.5 start-0 h-px w-full origin-left scale-x-0 bg-gold-400 transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:scale-x-100 rtl:origin-right" />
+                    </span>
+                    <ArrowUpRightIcon size={14} className="opacity-0 transition-[opacity,transform] duration-300 group-hover:translate-x-0.5 group-hover:opacity-100 rtl:-scale-x-100" />
                   </Link>
                 </li>
               ))}
             </ul>
-          </div>
+          </nav>
 
-          <div className="lg:col-span-4">
-            <h3 className="text-xs font-semibold text-[var(--text-primary)] uppercase tracking-[0.16em] mb-5">
-              {messages.footer.contactUs}
-            </h3>
-            <ul className="space-y-3">
+          <div className="md:col-span-4">
+            <h3 className="eyebrow text-white/45">{footer.contactUs}</h3>
+            <ul className="mt-6 space-y-4 text-[0.95rem]">
               <li>
-                <a
-                  href={`mailto:${siteConfig.contact.email}`}
-                  className="flex items-center gap-3 rounded-xl border border-[var(--border-color)] bg-[var(--bg-secondary)] px-3 py-2 text-[var(--text-secondary)] hover:border-[var(--accent-border)] hover:text-[var(--accent)] transition-colors"
-                >
-                  <div className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[var(--accent-soft)] text-[var(--accent)]">
-                    <MailIcon size={14} />
-                  </div>
-                  <span className="text-sm">{siteConfig.contact.email}</span>
+                <a href={`mailto:${siteConfig.contact.email}`} className="group inline-flex items-center gap-3 rounded-md text-white/80 hover:text-white">
+                  <MailIcon size={17} className="text-gold-300" />
+                  <span className="underline-offset-4 group-hover:underline">{siteConfig.contact.email}</span>
                 </a>
               </li>
               <li>
                 <a
                   href={`tel:${siteConfig.contact.phone.replace(/\s+/g, "")}`}
-                  className="flex items-center gap-3 rounded-xl border border-[var(--border-color)] bg-[var(--bg-secondary)] px-3 py-2 text-[var(--text-secondary)] hover:border-[var(--accent-border)] hover:text-[var(--accent)] transition-colors"
+                  className="group inline-flex items-center gap-3 rounded-md text-white/80 hover:text-white"
                 >
-                  <div className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[var(--accent-soft)] text-[var(--accent)]">
-                    <PhoneIcon size={14} />
-                  </div>
-                  <span className="text-sm">{siteConfig.contact.phone}</span>
+                  <PhoneIcon size={17} className="text-gold-300" />
+                  <span dir="ltr" className="underline-offset-4 group-hover:underline">
+                    {siteConfig.contact.phone}
+                  </span>
                 </a>
               </li>
-              <li className="flex items-center gap-3 rounded-xl border border-[var(--border-color)] bg-[var(--bg-secondary)] px-3 py-2 text-[var(--text-secondary)]">
-                <div className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[var(--accent-soft)] text-[var(--accent)]">
-                  <MapPinIcon size={14} />
-                </div>
-                <span className="text-sm">{siteConfig.contact.location}</span>
+              <li className="inline-flex items-center gap-3 text-white/80">
+                <MapPinIcon size={17} className="text-gold-300" />
+                {siteConfig.contact.location}
               </li>
             </ul>
-
-            <div className="mt-6">
-              <Button href={localizedContactHref} variant="outline" size="sm">
-                {messages.footer.getInTouch}
-              </Button>
-            </div>
+            <Button href={contactHref} variant="outline-light" size="sm" className="mt-8" arrow>
+              {footer.getInTouch}
+            </Button>
           </div>
         </div>
 
-        <div className="mt-12 pt-6 border-t border-[var(--border-color)]">
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
-            <p className="text-xs text-[var(--text-muted)]">
-              &copy; {currentYear} {siteConfig.name}. {messages.footer.allRightsReserved}
-            </p>
-            <div className="flex items-center gap-5 text-xs text-[var(--text-muted)]">
-              <Link href={`/${lang}/privacy`} className="hover:text-[var(--accent)] transition-colors">
-                {messages.footer.privacyPolicy}
-              </Link>
-              <Link href={`/${lang}/terms`} className="hover:text-[var(--accent)] transition-colors">
-                {messages.footer.termsOfService}
-              </Link>
-            </div>
-          </div>
+        <div className="flex flex-col-reverse gap-6 border-t border-white/10 py-8 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-xs text-white/50">
+            &copy; {year} {siteConfig.name}. {footer.allRightsReserved}
+          </p>
+          <BackToTop label={common.backToTop} />
         </div>
+      </div>
+
+      <div aria-hidden="true" className="pointer-events-none relative select-none overflow-hidden" dir="ltr">
+        <p
+          className="translate-y-[22%] text-center font-[family-name:var(--font-jakarta)] text-[21vw] font-extrabold leading-[0.8] tracking-[-0.06em] text-transparent"
+          style={{ WebkitTextStroke: "1px rgba(255, 255, 255, 0.12)" }}
+        >
+          Hamzah
+        </p>
       </div>
     </footer>
   );

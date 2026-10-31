@@ -4,8 +4,27 @@
     "products": "Products",
     "services": "Services",
     "careers": "Careers",
-    "hireTalent": "Hire Talent",
-    "toggleTheme": "Toggle Theme"
+    "hireTalent": "Hire Talent"
+  },
+  "common": {
+    "skipToContent": "Skip to content",
+    "backToTop": "Back to top",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "menu": "Menu",
+    "mainNavigation": "Main navigation",
+    "language": "Language",
+    "switchToLight": "Switch to light theme",
+    "switchToDark": "Switch to dark theme",
+    "explore": "Explore",
+    "previous": "Previous",
+    "next": "Next",
+    "copied": "Copied",
+    "copyEmail": "Copy email address",
+    "opensInNewTab": "opens in a new tab",
+    "pause": "Pause",
+    "play": "Play",
+    "showSlide": "Show"
   },
   "hero": {
     "badge": "Trusted by 100+ Companies",
@@ -19,7 +38,9 @@
       "countries": "Countries",
       "firstMatch": "First Match",
       "successRate": "Success Rate"
-    }
+    },
+    "capabilitiesLabel": "Capabilities",
+    "digitalProducts": "Digital Products"
   },
   "trustedBy": {
     "title": "Trusted by innovative companies",
@@ -29,12 +50,6 @@
     "badge": "Proven Outcomes",
     "title": "Results teams can measure from week one",
     "subtitle": "A hiring process built for speed, clarity, and long-term fit across product and engineering roles.",
-    "metric1Value": "24h",
-    "metric1Label": "First qualified shortlist",
-    "metric2Value": "98%",
-    "metric2Label": "Successful engagements",
-    "metric3Value": "80+",
-    "metric3Label": "Countries covered",
     "note": "From role brief to first interview in as little as 2 days.",
     "cta": "Explore Services"
   },
@@ -71,8 +86,11 @@
     "phone": "Phone",
     "location": "Location",
     "fullName": "Full Name",
+    "namePlaceholder": "John Doe",
     "emailLabel": "Email",
+    "emailPlaceholder": "john@company.com",
     "company": "Company",
+    "companyPlaceholder": "Company Inc.",
     "serviceType": "Service Type",
     "select": "Select...",
     "message": "Message",
@@ -114,14 +132,18 @@
         "value": "Other",
         "label": "Other"
       }
-    ]
+    ],
+    "required": "Required",
+    "invalidEmail": "Invalid email"
   },
   "servicesPage": {
     "badge": "What We Do",
     "title": "Our Services",
     "subtitle": "Comprehensive solutions to drive your business forward. From talent acquisition to full-cycle development.",
     "ctaText": "Ready to get started? Contact us today to discuss how we can help transform your business.",
-    "ctaButton": "Get in Touch"
+    "ctaButton": "Get in Touch",
+    "discuss": "Discuss this service",
+    "jumpTo": "Jump to a service"
   },
   "productsPage": {
     "badge": "Software Products",
@@ -159,7 +181,17 @@
     "noOpenPositions": "No open positions",
     "noOpenPositionsMsg": "Check back later or send us your resume.",
     "whyJoinBadge": "Why Join Us",
-    "whyJoinTitle": "Why Hamzah LLC?"
+    "whyJoinTitle": "Why Hamzah LLC?",
+    "sendResume": "Send your resume",
+    "resumeSubject": "Career application",
+    "noResults": "No roles match your search."
+  },
+  "notFound": {
+    "badge": "Error 404",
+    "title": "Page not found",
+    "body": "The page you're looking for doesn't exist or has been moved.",
+    "cta": "Back to home",
+    "orExplore": "Or explore"
   },
   "footer": {
     "ctaBadge": "Ready To Build",
@@ -167,9 +199,6 @@
     "ctaSubtitle": "Tell us your goals and we will map the right talent, timeline, and delivery model for your business.",
     "ctaPrimary": "Book Consultation",
     "ctaSecondary": "Explore Products",
-    "stat1": "1,000+ Specialists",
-    "stat2": "24h First Match",
-    "stat3": "80+ Countries",
     "quickLinks": "Quick Links",
     "contactUs": "Contact Us",
     "getInTouch": "Get in Touch",

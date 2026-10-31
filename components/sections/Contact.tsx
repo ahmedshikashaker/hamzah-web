@@ -1,15 +1,11 @@
-"use client";
-
-import { useMemo, useState } from "react";
-import { Button } from "@/components/ui/Button";
-import { Input } from "@/components/ui/Input";
-import { Textarea } from "@/components/ui/Textarea";
-import { Select } from "@/components/ui/Select";
-import { siteConfig } from "@/lib/content";
-import { MailIcon, PhoneIcon, MapPinIcon, LinkedInIcon, BehanceIcon, ArrowRightIcon, CheckIcon } from "@/components/ui/icons";
-import { ScrollReveal } from "@/components/effects/ScrollReveal";
-import { Locale } from "@/lib/i18n/config";
+import { Reveal } from "@/components/motion/Reveal";
+import { ContactForm } from "@/components/sections/ContactForm";
+import { CopyButton } from "@/components/ui/CopyButton";
+import { Eyebrow } from "@/components/ui/SectionHeading";
+import { ArrowUpRightIcon, BehanceIcon, LinkedInIcon, MailIcon, MapPinIcon, PhoneIcon } from "@/components/ui/icons";
+import type { Locale } from "@/lib/i18n/config";
 import { getMessages } from "@/lib/i18n/messages";
+import { siteConfig } from "@/lib/site";
 
 interface ContactProps {
   lang: Locale;
@@ -20,17 +16,9 @@ interface ContactProps {
   defaultServiceType?: string;
   defaultMessage?: string;
   productName?: string;
+  /** Editorial section index shown in the eyebrow (homepage only). */
+  index?: string;
 }
-
-interface FormData { fullName: string; email: string; company: string; serviceType: string; message: string; }
-
-const createInitialData = (defaultServiceType = "", defaultMessage = ""): FormData => ({
-  fullName: "",
-  email: "",
-  company: "",
-  serviceType: defaultServiceType,
-  message: defaultMessage,
-});
 
 export function Contact({
   lang,
@@ -41,193 +29,144 @@ export function Contact({
   defaultServiceType = "",
   defaultMessage = "",
   productName,
+  index,
 }: ContactProps) {
   const messages = getMessages(lang);
-  const resolvedBadgeText = badgeText ?? messages.contact.badge;
-  const resolvedTitle = title ?? messages.contact.title;
-  const resolvedSubtitle = subtitle ?? (messages.contact.subtitle || undefined);
+  const copy = messages.contact;
+  const resolvedBadge = badgeText ?? copy.badge;
+  const resolvedTitle = title ?? copy.title;
+  const resolvedSubtitle = subtitle ?? (copy.subtitle || undefined);
+  const titleId = `${sectionId}-title`;
 
-  const initialData = useMemo(
-    () => createInitialData(defaultServiceType, defaultMessage),
-    [defaultServiceType, defaultMessage]
-  );
-
-  const [data, setData] = useState<FormData>(initialData);
-  const [errors, setErrors] = useState<Partial<FormData>>({});
-  const [sent, setSent] = useState(false);
-  const [submitting, setSubmitting] = useState(false);
-  const [submitError, setSubmitError] = useState("");
-
-  const validate = () => {
-    const e: Partial<FormData> = {};
-    if (!data.fullName.trim()) e.fullName = "Required";
-    if (!data.email.trim()) e.email = "Required";
-    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) e.email = "Invalid email";
-    if (!data.company.trim()) e.company = "Required";
-    if (!data.serviceType) e.serviceType = "Required";
-    if (!data.message.trim()) e.message = "Required";
-    setErrors(e);
-    return !Object.keys(e).length;
-  };
-
-  const submit = async (ev: React.FormEvent) => {
-    ev.preventDefault();
-    if (!validate()) return;
-
-    setSubmitError("");
-    setSubmitting(true);
-
-    try {
-      const response = await fetch("/api/contact", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          fullName: data.fullName,
-          email: data.email,
-          company: data.company,
-          serviceType: data.serviceType,
-          message: data.message,
-          lang,
-          productName: productName ?? null,
-        }),
-      });
-
-      if (!response.ok) {
-        throw new Error("Contact request failed");
-      }
-
-      setSent(true);
-      setData(initialData);
-      setTimeout(() => setSent(false), 5000);
-    } catch {
-      setSubmitError(messages.contact.sendError);
-    } finally {
-      setSubmitting(false);
-    }
-  };
-
-  const onChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
-    setData((p) => ({ ...p, [e.target.name]: e.target.value }));
-    if (errors[e.target.name as keyof FormData]) setErrors((p) => ({ ...p, [e.target.name]: undefined }));
-    if (submitError) setSubmitError("");
-  };
-
-  const options = useMemo(() => {
-    const values = [...messages.contact.serviceOptions];
-    if (defaultServiceType && !values.some((item) => item.value === defaultServiceType)) {
-      values.unshift({ value: defaultServiceType, label: defaultServiceType });
-    }
-
-    return [{ value: "", label: messages.contact.select }, ...values];
-  }, [defaultServiceType, messages.contact.select, messages.contact.serviceOptions]);
+  const channels = [
+    {
+      key: "email",
+      label: copy.email,
+      value: siteConfig.contact.email,
+      href: `mailto:${siteConfig.contact.email}`,
+      Icon: MailIcon,
+    },
+    {
+      key: "phone",
+      label: copy.phone,
+      value: siteConfig.contact.phone,
+      href: `tel:${siteConfig.contact.phone.replace(/\s+/g, "")}`,
+      Icon: PhoneIcon,
+    },
+    { key: "location", label: copy.location, value: siteConfig.contact.location, href: undefined, Icon: MapPinIcon },
+  ];
 
   return (
-    <section id={sectionId} className="py-20 lg:py-28 bg-[var(--bg-primary)]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-14">
-          <ScrollReveal animation="fade-up" duration={480} rootMargin="0px 0px -3% 0px">
-            <span className="badge mb-4">{resolvedBadgeText}</span>
-          </ScrollReveal>
-          <ScrollReveal animation="fade-up" delay={70} distance={14} duration={500} rootMargin="0px 0px -3% 0px">
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[var(--text-primary)]">
-              {resolvedTitle}
-            </h2>
-          </ScrollReveal>
-          {resolvedSubtitle ? (
-            <ScrollReveal animation="fade-up" delay={120} distance={14} duration={500} rootMargin="0px 0px -3% 0px">
-              <p className="text-[var(--text-secondary)] max-w-2xl mx-auto mt-4">
-                {resolvedSubtitle}
-              </p>
-            </ScrollReveal>
-          ) : null}
-        </div>
+    <section id={sectionId} aria-labelledby={titleId} className="relative overflow-hidden py-24 lg:py-32">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+        <div className="absolute -bottom-40 start-[-10%] h-[520px] w-[520px] rounded-full bg-lavender-400/15 blur-[130px]" />
+        <div className="absolute -top-20 end-[-8%] h-[420px] w-[420px] rounded-full bg-gold-400/10 blur-[120px]" />
+      </div>
 
-        <div className="grid lg:grid-cols-5 gap-10 lg:gap-14">
-          <div className="lg:col-span-2 space-y-6">
-            <ScrollReveal animation="fade-right" delay={90} distance={18} duration={520} rootMargin="0px 0px -5% 0px">
-              <h3 className="text-lg font-semibold text-[var(--text-primary)] mb-5">{messages.contact.infoTitle}</h3>
-              <div className="space-y-3">
-                <a href={"mailto:" + siteConfig.contact.email} className="flex items-center gap-3 p-3 rounded-xl bg-[var(--bg-secondary)] border border-[var(--border-color)] hover:border-[#4A1F6E] dark:hover:border-[var(--accent)] transition-colors group">
-                  <div className="icon-box w-10 h-10"><MailIcon size={16} /></div>
-                  <div>
-                    <span className="block text-xs text-[var(--text-muted)]">{messages.contact.email}</span>
-                    <span className="text-sm font-medium text-[var(--text-primary)]">{siteConfig.contact.email}</span>
-                  </div>
-                </a>
-                <a href={"tel:" + siteConfig.contact.phone.replace(/\s/g, "")} className="flex items-center gap-3 p-3 rounded-xl bg-[var(--bg-secondary)] border border-[var(--border-color)] hover:border-[#4A1F6E] dark:hover:border-[var(--accent)] transition-colors group">
-                  <div className="icon-box w-10 h-10"><PhoneIcon size={16} /></div>
-                  <div>
-                    <span className="block text-xs text-[var(--text-muted)]">{messages.contact.phone}</span>
-                    <span className="text-sm font-medium text-[var(--text-primary)]">{siteConfig.contact.phone}</span>
-                  </div>
-                </a>
-                <div className="flex items-center gap-3 p-3 rounded-xl bg-[var(--bg-secondary)] border border-[var(--border-color)]">
-                  <div className="icon-box w-10 h-10"><MapPinIcon size={16} /></div>
-                  <div>
-                    <span className="block text-xs text-[var(--text-muted)]">{messages.contact.location}</span>
-                    <span className="text-sm font-medium text-[var(--text-primary)]">{siteConfig.contact.location}</span>
-                  </div>
-                </div>
+      <div className="shell relative">
+        <div className="grid gap-14 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-5">
+            <Reveal distance={12}>
+              <Eyebrow index={index}>{resolvedBadge}</Eyebrow>
+            </Reveal>
+            <Reveal delay={0.06}>
+              <h2 id={titleId} className="display-2 mt-5 text-ink">
+                {resolvedTitle}
+              </h2>
+            </Reveal>
+            {resolvedSubtitle ? (
+              <Reveal delay={0.1}>
+                <p className="lead mt-5 max-w-lg text-muted">{resolvedSubtitle}</p>
+              </Reveal>
+            ) : null}
+
+            <Reveal delay={0.14} className="mt-12">
+              <h3 className="sr-only">{copy.infoTitle}</h3>
+              <ul className="border-y border-line">
+                {channels.map(({ key, label, value, href, Icon }) => (
+                  <li key={key} className="flex items-center gap-3 border-b border-line py-5 last:border-b-0">
+                    {href ? (
+                      <a href={href} className="group flex min-w-0 flex-1 items-center gap-5 rounded-xl">
+                        <ChannelIcon Icon={Icon} />
+                        <ChannelText label={label} value={value} ltr={key === "phone"} />
+                        <ArrowUpRightIcon
+                          size={18}
+                          className="ms-auto shrink-0 text-muted transition-[transform,color] duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-ink rtl:-scale-x-100"
+                        />
+                      </a>
+                    ) : (
+                      <div className="flex min-w-0 flex-1 items-center gap-5">
+                        <ChannelIcon Icon={Icon} />
+                        <ChannelText label={label} value={value} />
+                      </div>
+                    )}
+                    {key === "email" ? (
+                      <CopyButton value={value} label={messages.common.copyEmail} copiedLabel={messages.common.copied} />
+                    ) : null}
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+
+            <Reveal delay={0.18} className="mt-10 flex items-center gap-5">
+              <span className="text-sm font-semibold text-ink-2">{copy.followUs}</span>
+              <span aria-hidden="true" className="h-px flex-1 bg-line" />
+              <div className="flex items-center gap-2">
+                {[
+                  { href: siteConfig.social.linkedin, label: "LinkedIn", Icon: LinkedInIcon },
+                  { href: siteConfig.social.behance, label: "Behance", Icon: BehanceIcon },
+                ].map(({ href, label, Icon }) => (
+                  <a
+                    key={label}
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${label} (${messages.common.opensInNewTab})`}
+                    className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line text-ink-2 transition-[color,background-color,border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-primary hover:bg-primary hover:text-on-primary"
+                  >
+                    <Icon size={17} />
+                  </a>
+                ))}
               </div>
-            </ScrollReveal>
-            <ScrollReveal animation="fade-right" delay={130} distance={16} duration={500} rootMargin="0px 0px -5% 0px">
-              <h4 className="text-sm font-semibold text-[var(--text-primary)] mb-3">{messages.contact.followUs}</h4>
-              <div className="flex gap-2">
-                <a href={siteConfig.social.linkedin} target="_blank" rel="noopener" className="icon-box w-10 h-10" aria-label="LinkedIn"><LinkedInIcon size={16} /></a>
-                <a href={siteConfig.social.behance} target="_blank" rel="noopener" className="icon-box w-10 h-10" aria-label="Behance"><BehanceIcon size={16} /></a>
-              </div>
-            </ScrollReveal>
+            </Reveal>
           </div>
 
-          <div className="lg:col-span-3">
-            <ScrollReveal animation="fade-left" delay={120} distance={18} duration={520} rootMargin="0px 0px -5% 0px">
-              <div className="card p-6 lg:p-8">
-                {productName ? (
-                  <div className="mb-5 rounded-xl border border-[var(--accent-border)] bg-[var(--accent-soft)] px-4 py-3">
-                    <p className="text-sm text-[var(--text-primary)]">
-                      {messages.contact.bookingFor} <span className="font-semibold">{productName}</span>
-                    </p>
-                  </div>
-                ) : null}
-
-                {sent ? (
-                  <div className="flex flex-col items-center justify-center py-12">
-                    <div className="w-16 h-16 rounded-full bg-gradient-to-br from-[var(--secondary)] to-[var(--accent)] flex items-center justify-center mb-4">
-                      <CheckIcon size={28} className="text-white" />
-                    </div>
-                    <h3 className="text-xl font-bold text-[var(--text-primary)] mb-2">{messages.contact.sentTitle}</h3>
-                    <p className="text-[var(--text-secondary)] text-sm">
-                      {productName ? messages.contact.sentBodyProduct : messages.contact.sentBody}
-                    </p>
-                  </div>
-                ) : (
-                  <form onSubmit={submit} className="space-y-5">
-                    <div className="grid sm:grid-cols-2 gap-5">
-                      <Input label={messages.contact.fullName} name="fullName" value={data.fullName} onChange={onChange} placeholder="John Doe" error={errors.fullName} />
-                      <Input label={messages.contact.emailLabel} name="email" type="email" value={data.email} onChange={onChange} placeholder="john@company.com" error={errors.email} />
-                    </div>
-                    <div className="grid sm:grid-cols-2 gap-5">
-                      <Input label={messages.contact.company} name="company" value={data.company} onChange={onChange} placeholder="Company Inc." error={errors.company} />
-                      <Select label={messages.contact.serviceType} name="serviceType" value={data.serviceType} onChange={onChange} options={options} error={errors.serviceType} />
-                    </div>
-                    <Textarea label={messages.contact.message} name="message" value={data.message} onChange={onChange} placeholder={messages.contact.messagePlaceholder} error={errors.message} />
-                    <Button type="submit" className="w-full" size="lg" icon={<ArrowRightIcon />} disabled={submitting}>
-                      {submitting
-                        ? messages.contact.sendingMessage
-                        : productName
-                          ? messages.contact.requestProductDemo
-                          : messages.contact.sendMessage}
-                    </Button>
-                    {submitError ? <p className="text-sm text-red-500">{submitError}</p> : null}
-                  </form>
-                )}
-              </div>
-            </ScrollReveal>
-          </div>
+          <Reveal className="lg:col-span-7" delay={0.1} distance={36}>
+            <div className="relative rounded-[32px] border border-line bg-surface p-6 shadow-lift sm:p-10">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-10 -top-px h-px bg-gradient-to-r from-transparent via-gold-400/70 to-transparent"
+              />
+              <ContactForm
+                lang={lang}
+                copy={copy}
+                defaultServiceType={defaultServiceType}
+                defaultMessage={defaultMessage}
+                productName={productName}
+              />
+            </div>
+          </Reveal>
         </div>
       </div>
     </section>
+  );
+}
+
+function ChannelIcon({ Icon }: { Icon: (props: { size?: number; className?: string }) => React.ReactNode }) {
+  return (
+    <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-plum-700/[0.07] text-accent-text transition-colors duration-300 group-hover:bg-primary group-hover:text-on-primary dark:bg-white/[0.06]">
+      <Icon size={19} />
+    </span>
+  );
+}
+
+function ChannelText({ label, value, ltr = false }: { label: string; value: string; ltr?: boolean }) {
+  return (
+    <span className="min-w-0">
+      <span className="eyebrow block text-muted">{label}</span>
+      <span dir={ltr ? "ltr" : undefined} className="mt-2 block truncate text-lg font-semibold tracking-[-0.01em] text-ink">
+        {value}
+      </span>
+    </span>
   );
 }

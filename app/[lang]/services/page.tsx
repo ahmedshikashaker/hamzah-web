@@ -1,108 +1,134 @@
 import { Metadata } from "next";
-import { getLocalizedServices } from "@/lib/content";
+import { HashHighlight } from "@/components/effects/HashHighlight";
+import { Reveal } from "@/components/motion/Reveal";
 import { Contact } from "@/components/sections/Contact";
+import { CtaBand } from "@/components/sections/CtaBand";
+import { PageHero } from "@/components/sections/PageHero";
 import { Button } from "@/components/ui/Button";
-import { Badge } from "@/components/ui/Badge";
-import { Icon } from "@/components/ui/icons";
-import { ScrollReveal } from "@/components/effects/ScrollReveal";
-import { ArrowRightIcon } from "@/components/ui/icons";
-import { Locale } from "@/lib/i18n/config";
+import { ArrowRightIcon, Icon } from "@/components/ui/icons";
+import { getLocalizedServices } from "@/lib/content";
+import { resolveLocale } from "@/lib/i18n/config";
 import { getMessages } from "@/lib/i18n/messages";
+import { pageMetadata } from "@/lib/seo";
 
 interface PageProps {
   params: Promise<{ lang: string }>;
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
-  const { lang } = await params;
-  const locale = lang as Locale;
+  const locale = resolveLocale((await params).lang);
   const messages = getMessages(locale);
 
-  return {
+  return pageMetadata({
+    lang: locale,
+    path: "/services",
     title: messages.servicesPage.title,
     description: messages.servicesPage.subtitle,
-  };
+  });
 }
 
 export default async function ServicesPage({ params }: PageProps) {
-  const { lang } = await params;
-  const locale = lang as Locale;
+  const locale = resolveLocale((await params).lang);
   const messages = getMessages(locale);
+  const page = messages.servicesPage;
   const services = getLocalizedServices(locale);
 
   return (
     <>
-      <section className="relative py-20 lg:py-28 bg-[var(--bg-primary)] overflow-hidden">
-        <div className="absolute top-0 right-0 w-1/2 h-2/3 bg-[var(--accent-soft)] blur-3xl rounded-full opacity-30" />
-        <div className="absolute bottom-0 left-0 w-1/3 h-1/2 bg-[var(--bg-muted)] blur-3xl rounded-full opacity-40" />
-        
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-14 lg:mb-18">
-            <ScrollReveal animation="fade-up">
-              <Badge variant="accent" className="mb-4">
-                {messages.servicesPage.badge}
-              </Badge>
-            </ScrollReveal>
-            <ScrollReveal animation="fade-up" delay={100}>
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-[var(--text-primary)] mb-4">
-                {messages.servicesPage.title}
-              </h1>
-            </ScrollReveal>
-            <ScrollReveal animation="fade-up" delay={200}>
-              <p className="text-lg text-[var(--text-secondary)] max-w-2xl mx-auto">
-                {messages.servicesPage.subtitle}
-              </p>
-            </ScrollReveal>
-          </div>
+      <HashHighlight />
+      <PageHero
+        eyebrow={page.badge}
+        title={page.title}
+        subtitle={page.subtitle}
+        aside={
+          <nav aria-label={page.jumpTo} className="rounded-[28px] border border-line bg-surface/80 p-6 shadow-soft backdrop-blur">
+            <p className="eyebrow text-muted">{page.jumpTo}</p>
+            <ol className="mt-5 grid grid-cols-1 gap-x-6 gap-y-1 sm:grid-cols-2">
+              {services.map((service, i) => (
+                <li key={service.id}>
+                  <a
+                    href={`#${service.id}`}
+                    className="group flex items-baseline gap-3 rounded-lg py-1.5 text-[0.92rem] font-medium text-ink-2 transition-colors hover:text-ink"
+                  >
+                    <span className="font-mono text-xs text-muted transition-colors group-hover:text-accent-text">0{i + 1}</span>
+                    <span className="relative">
+                      {service.title}
+                      <span className="absolute -bottom-0.5 start-0 h-px w-full origin-left scale-x-0 bg-current transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:scale-x-100 rtl:origin-right" />
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        }
+      >
+        <Button href="#contact" size="lg" arrow>
+          {page.ctaButton}
+        </Button>
+      </PageHero>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
-            {services.map((service, index) => (
-              <ScrollReveal
+      <section aria-label={page.title} className="pb-16 lg:pb-24">
+        <div className="shell">
+          <div className="border-b border-line">
+            {services.map((service, i) => (
+              <Reveal
+                as="article"
                 key={service.id}
-                animation={index % 4 === 0 ? "fade-left" : index % 4 === 3 ? "fade-right" : "fade-up"}
-                delay={index * 45 + 170}
-                distance={22}
-                duration={660}
-                rootMargin="0px 0px -10% 0px"
+                id={service.id}
+                distance={24}
+                amount={0.3}
+                className="target-flash group relative grid gap-6 rounded-[28px] border-t border-line px-1 py-10 lg:grid-cols-12 lg:gap-10 lg:px-6 lg:py-14"
               >
-                <div
-                  id={service.id}
-                  className="card p-6 h-full group"
-                >
-                  <div className="icon-box w-14 h-14 mb-5">
-                    <Icon name={service.icon} size={28} />
-                  </div>
-                  
-                  <h2 className="text-lg font-semibold text-[var(--text-primary)] mb-2 group-hover:text-[#4A1F6E] dark:group-hover:text-[var(--accent)] transition-colors">
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 rounded-[28px] bg-surface opacity-0 shadow-soft transition-opacity duration-500 group-hover:opacity-100"
+                />
+                <div className="relative flex items-center gap-4 lg:col-span-1 lg:block">
+                  <span className="font-mono text-sm text-muted">0{i + 1}</span>
+                </div>
+                <div className="relative lg:col-span-4">
+                  <span className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-plum-700/[0.07] text-accent-text transition-colors duration-500 group-hover:bg-primary group-hover:text-on-primary dark:bg-white/[0.06]">
+                    <Icon name={service.icon} size={26} />
+                  </span>
+                  <h2 className="mt-6 text-[clamp(1.6rem,1.2rem+1.1vw,2.2rem)] font-bold leading-tight tracking-[-0.03em] text-ink">
                     {service.title}
                   </h2>
-                  
-                  <p className="text-sm text-[var(--text-secondary)] mb-4">
-                    {service.description}
-                  </p>
-                  
-                  {service.tags && (
-                    <div className="flex flex-wrap gap-1.5">
-                      {service.tags.slice(0, 3).map((tag) => <Badge key={tag}>{tag}</Badge>)}
-                    </div>
-                  )}
                 </div>
-              </ScrollReveal>
+                <div className="relative lg:col-span-4">
+                  <p className="lead text-muted">{service.description}</p>
+                  <ul className="mt-6 flex flex-wrap gap-2">
+                    {service.tags.map((tag) => (
+                      <li key={tag} className="rounded-full bg-ink/[0.05] px-3 py-1.5 text-xs font-medium text-ink-2 ring-1 ring-inset ring-line">
+                        {tag}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="relative flex items-start lg:col-span-3 lg:justify-end">
+                  <a
+                    href="#contact"
+                    className="inline-flex items-center gap-3 whitespace-nowrap rounded-full text-sm font-semibold text-accent-text transition-colors hover:text-ink"
+                  >
+                    {page.discuss}
+                    <span className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-line transition-[transform,background-color,border-color,color] duration-500 group-hover:border-primary group-hover:bg-primary group-hover:text-on-primary">
+                      <ArrowRightIcon size={15} className="rtl:-scale-x-100" />
+                    </span>
+                  </a>
+                </div>
+              </Reveal>
             ))}
           </div>
-
-          <ScrollReveal animation="fade-up" delay={700}>
-            <div className="mt-14 text-center">
-              <p className="text-[var(--text-secondary)] mb-5 max-w-md mx-auto">
-                {messages.servicesPage.ctaText}
-              </p>
-              <Button href="#contact" size="lg" icon={<ArrowRightIcon />}>
-                {messages.servicesPage.ctaButton}
-              </Button>
-            </div>
-          </ScrollReveal>
         </div>
       </section>
+
+      <CtaBand
+        title={page.ctaText}
+        action={
+          <Button href="#contact" variant="gold" size="lg" arrow>
+            {page.ctaButton}
+          </Button>
+        }
+      />
 
       <Contact lang={locale} />
     </>

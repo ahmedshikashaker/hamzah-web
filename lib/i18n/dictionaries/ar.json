@@ -4,8 +4,27 @@
     "products": "المنتجات",
     "services": "الخدمات",
     "careers": "الوظائف",
-    "hireTalent": "وظّف مواهب",
-    "toggleTheme": "تبديل المظهر"
+    "hireTalent": "وظّف مواهب"
+  },
+  "common": {
+    "skipToContent": "انتقل إلى المحتوى",
+    "backToTop": "العودة إلى الأعلى",
+    "openMenu": "فتح القائمة",
+    "closeMenu": "إغلاق القائمة",
+    "menu": "القائمة",
+    "mainNavigation": "التنقل الرئيسي",
+    "language": "اللغة",
+    "switchToLight": "التبديل إلى الوضع الفاتح",
+    "switchToDark": "التبديل إلى الوضع الداكن",
+    "explore": "استكشف",
+    "previous": "السابق",
+    "next": "التالي",
+    "copied": "تم النسخ",
+    "copyEmail": "نسخ البريد الإلكتروني",
+    "opensInNewTab": "يفتح في علامة تبويب جديدة",
+    "pause": "إيقاف مؤقت",
+    "play": "تشغيل",
+    "showSlide": "عرض"
   },
   "hero": {
     "badge": "موثوق به من أكثر من 100 شركة",
@@ -19,7 +38,9 @@
       "countries": "دولة",
       "firstMatch": "أول ترشيح",
       "successRate": "نسبة النجاح"
-    }
+    },
+    "capabilitiesLabel": "مجالات خبرتنا",
+    "digitalProducts": "المنتجات الرقمية"
   },
   "trustedBy": {
     "title": "موثوق به من شركات مبتكرة",
@@ -29,12 +50,6 @@
     "badge": "نتائج موثوقة",
     "title": "نتائج قابلة للقياس من الأسبوع الأول",
     "subtitle": "آلية توظيف مصممة للسرعة والوضوح والتوافق طويل المدى عبر أدوار المنتج والهندسة.",
-    "metric1Value": "24h",
-    "metric1Label": "أول قائمة مرشحين مؤهلين",
-    "metric2Value": "98%",
-    "metric2Label": "تعاونات ناجحة",
-    "metric3Value": "+80",
-    "metric3Label": "دولة مغطاة",
     "note": "من وصف الوظيفة إلى أول مقابلة خلال يومين في بعض الحالات.",
     "cta": "استكشف الخدمات"
   },
@@ -71,8 +86,11 @@
     "phone": "الهاتف",
     "location": "الموقع",
     "fullName": "الاسم الكامل",
+    "namePlaceholder": "محمد أحمد",
     "emailLabel": "البريد الإلكتروني",
+    "emailPlaceholder": "name@company.com",
     "company": "الشركة",
+    "companyPlaceholder": "اسم شركتك",
     "serviceType": "نوع الخدمة",
     "select": "اختر...",
     "message": "الرسالة",
@@ -114,14 +132,18 @@
         "value": "Other",
         "label": "أخرى"
       }
-    ]
+    ],
+    "required": "هذا الحقل مطلوب",
+    "invalidEmail": "البريد الإلكتروني غير صالح"
   },
   "servicesPage": {
     "badge": "ماذا نقدم",
     "title": "خدماتنا",
     "subtitle": "حلول شاملة تدفع أعمالك للأمام، من توفير المواهب إلى التطوير الكامل للمنتج.",
     "ctaText": "جاهز للبدء؟ تواصل معنا اليوم لنتحدث عن كيفية دعم نمو أعمالك.",
-    "ctaButton": "تواصل معنا"
+    "ctaButton": "تواصل معنا",
+    "discuss": "ناقش هذه الخدمة",
+    "jumpTo": "انتقل إلى خدمة"
   },
   "productsPage": {
     "badge": "منتجات برمجية",
@@ -159,7 +181,17 @@
     "noOpenPositions": "لا توجد وظائف مفتوحة",
     "noOpenPositionsMsg": "تحقق لاحقاً أو أرسل لنا سيرتك الذاتية.",
     "whyJoinBadge": "لماذا تنضم إلينا",
-    "whyJoinTitle": "لماذا Hamzah LLC؟"
+    "whyJoinTitle": "لماذا Hamzah LLC؟",
+    "sendResume": "أرسل سيرتك الذاتية",
+    "resumeSubject": "طلب توظيف",
+    "noResults": "لا توجد وظائف تطابق بحثك."
+  },
+  "notFound": {
+    "badge": "خطأ 404",
+    "title": "الصفحة غير موجودة",
+    "body": "الصفحة التي تبحث عنها غير موجودة أو تم نقلها.",
+    "cta": "العودة إلى الرئيسية",
+    "orExplore": "أو استكشف"
   },
   "footer": {
     "ctaBadge": "جاهز للانطلاق",
@@ -167,9 +199,6 @@
     "ctaSubtitle": "شاركنا أهدافك وسنحدد لك المواهب المناسبة والجدول الزمني ونموذج التنفيذ الأنسب.",
     "ctaPrimary": "احجز استشارة",
     "ctaSecondary": "استكشف المنتجات",
-    "stat1": "1000+ متخصص",
-    "stat2": "أول ترشيح خلال 24 ساعة",
-    "stat3": "80+ دولة",
     "quickLinks": "روابط سريعة",
     "contactUs": "تواصل معنا",
     "getInTouch": "ابدأ التواصل",

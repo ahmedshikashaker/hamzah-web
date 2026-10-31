@@ -1,18 +1,12 @@
+import { HeroShowcase, type Capability } from "@/components/sections/HeroShowcase";
+import { CountUp } from "@/components/motion/CountUp";
+import { Magnetic } from "@/components/motion/Magnetic";
+import { SplitWords } from "@/components/motion/SplitWords";
 import { Button } from "@/components/ui/Button";
-import { hero } from "@/lib/content";
-import { ArrowRightIcon } from "@/components/ui/icons";
-import { ScrollReveal } from "@/components/effects/ScrollReveal";
-import { SpaceStarsBackground } from "@/components/effects/SpaceStarsBackground";
-import { Locale } from "@/lib/i18n/config";
+import { PlayIcon } from "@/components/ui/icons";
+import { getLocalizedProducts, getLocalizedServices, hero } from "@/lib/content";
+import type { Locale } from "@/lib/i18n/config";
 import { getMessages } from "@/lib/i18n/messages";
-
-function PlayIcon({ className }: { className?: string }) {
-  return (
-    <svg className={className} width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-      <polygon points="5 3 19 12 5 21 5 3" />
-    </svg>
-  );
-}
 
 interface HeroProps {
   lang: Locale;
@@ -20,94 +14,127 @@ interface HeroProps {
 
 export function Hero({ lang }: HeroProps) {
   const messages = getMessages(lang);
+  const copy = messages.hero;
 
-  const heroContent = {
-    badge: messages.hero.badge,
-    headline: messages.hero.headline,
-    headlineAccent: messages.hero.headlineAccent,
-    subheadline: messages.hero.subheadline,
-    primaryCta: { label: messages.hero.startHiring, href: hero.primaryCta.href },
-    secondaryCta: { label: messages.hero.howItWorks, href: hero.secondaryCta.href },
-    stats: [
-      { value: hero.stats[0]?.value ?? "1000+", label: messages.hero.stats.techSpecialists },
-      { value: hero.stats[1]?.value ?? "80+", label: messages.hero.stats.countries },
-      { value: hero.stats[2]?.value ?? "24h", label: messages.hero.stats.firstMatch },
-      { value: hero.stats[3]?.value ?? "98%", label: messages.hero.stats.successRate },
-    ],
-  };
+  const capabilities: Capability[] = [
+    ...getLocalizedServices(lang)
+      .filter((service) => service.featured)
+      .map((service) => ({
+        id: service.id,
+        title: service.title,
+        description: service.description,
+        tags: service.tags,
+        href: `/${lang}/services#${service.id}`,
+      })),
+    {
+      id: "digital-products",
+      title: copy.digitalProducts,
+      description: messages.productsPage.subtitle,
+      tags: getLocalizedProducts(lang).map((product) => product.title),
+      href: `/${lang}/products`,
+    },
+  ];
+
+  const stats = [
+    { value: hero.stats[0].value, label: copy.stats.techSpecialists },
+    { value: hero.stats[1].value, label: copy.stats.countries },
+    { value: hero.stats[2].value, label: copy.stats.firstMatch },
+    { value: hero.stats[3].value, label: copy.stats.successRate },
+  ];
+
+  const headlineWords = copy.headline.split(/\s+/).filter(Boolean).length;
 
   return (
-    <section className="relative min-h-screen flex items-center pt-20 overflow-hidden">
-      <div className="absolute inset-0 bg-[var(--bg-primary)]" />
-      <SpaceStarsBackground className="absolute inset-0 opacity-60 dark:opacity-75" />
-      <div className="absolute inset-0 bg-[var(--bg-primary)]/38 dark:bg-[var(--bg-primary)]/26" />
-
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 w-full">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-          <div className="max-w-2xl">
-            <ScrollReveal animation="fade-up">
-              <div className="hero-trust-badge inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full border text-sm font-semibold mb-6">
-                <span className="relative flex h-2.5 w-2.5">
-                  <span className="hero-trust-badge-dot-ping animate-ping absolute inline-flex h-full w-full rounded-full" />
-                  <span className="hero-trust-badge-dot relative inline-flex rounded-full h-2.5 w-2.5" />
-                </span>
-                {heroContent.badge}
-              </div>
-            </ScrollReveal>
-
-            <ScrollReveal animation="fade-up" delay={60}>
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight mb-6">
-                <span className="text-[var(--text-primary)]">{heroContent.headline}</span>
-                <br />
-                <span className="text-gradient">{heroContent.headlineAccent}</span>
-              </h1>
-            </ScrollReveal>
-
-            <ScrollReveal animation="fade-up" delay={110}>
-              <p className="text-lg sm:text-xl text-[var(--text-secondary)] mb-8 leading-relaxed">
-                {heroContent.subheadline}
-              </p>
-            </ScrollReveal>
-
-            <ScrollReveal animation="fade-up" delay={160}>
-              <div className="flex flex-wrap gap-4 mb-10">
-                <Button href={hero.primaryCta.href} size="lg" icon={<ArrowRightIcon />}>
-                  {heroContent.primaryCta.label}
-                </Button>
-                <Button href={hero.secondaryCta.href} variant="outline" size="lg" icon={<PlayIcon />}>
-                  {heroContent.secondaryCta.label}
-                </Button>
-              </div>
-            </ScrollReveal>
-
-            <ScrollReveal animation="fade-up" delay={220}>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 sm:gap-8">
-                {heroContent.stats.map((stat, i) => (
-                  <div key={i} className="text-center sm:text-left">
-                    <div className="text-3xl sm:text-4xl font-extrabold text-[var(--text-primary)] counter">{stat.value}</div>
-                    <div className="text-sm text-[var(--text-muted)] mt-1">{stat.label}</div>
-                  </div>
-                ))}
-              </div>
-            </ScrollReveal>
-          </div>
-
-          <div className="hidden lg:block relative">
-            <div className="relative w-full aspect-square max-w-lg mx-auto">
-              <div className="absolute inset-0 border border-[var(--border-color)] rounded-full opacity-60" />
-              <div className="absolute inset-8 border border-[var(--accent-border)] rounded-full opacity-40" />
-              <div className="absolute inset-16 border-2 border-[#A76FD9]/30 dark:border-[var(--accent)]/28 rounded-full opacity-50" />
-              <div className="absolute inset-24 bg-gradient-to-br from-[#A76FD9]/20 dark:from-[var(--secondary)]/20 to-[#FFB951]/20 dark:to-[var(--accent)]/20 rounded-full flex items-center justify-center">
-                <div className="text-6xl font-extrabold text-gradient">H</div>
-              </div>
-              <div className="absolute top-10 right-10 w-16 h-16 border-2 border-[#A76FD9]/30 rotate-12 rounded-xl" />
-              <div className="absolute bottom-20 left-5 w-12 h-12 bg-[#FFB951]/20 dark:bg-[var(--accent)]/18 rounded-full" />
-            </div>
-          </div>
-        </div>
+    <section aria-labelledby="hero-title" className="relative overflow-hidden pt-28 sm:pt-32 lg:pt-36">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+        <div className="grid-lines mask-radial absolute inset-0 opacity-80" />
+        <div className="absolute -top-48 start-[-12%] h-[640px] w-[640px] rounded-full bg-lavender-400/20 blur-[130px] dark:bg-lavender-400/15" />
+        <div className="absolute end-[-14%] top-[28%] h-[560px] w-[560px] rounded-full bg-gold-400/15 blur-[130px] dark:bg-gold-400/10" />
       </div>
 
-      <div className="absolute bottom-0 left-0 right-0 h-16 bg-[var(--bg-secondary)]/35" />
+      <div className="shell relative">
+        <div className="grid items-center gap-14 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-7">
+            <p
+              className="fade-rise inline-flex items-center gap-2.5 rounded-full border border-line bg-surface/80 py-1.5 pe-4 ps-2 text-[0.85rem] font-medium text-ink-2 shadow-soft backdrop-blur"
+              style={{ "--d": "0ms" } as React.CSSProperties}
+            >
+              <span className="relative inline-flex h-5 w-5 items-center justify-center rounded-full bg-gold-400/20">
+                <span className="h-2 w-2 rounded-full bg-gold-500 animate-pulse-dot dark:bg-gold-400" />
+              </span>
+              {copy.badge}
+            </p>
+
+            <h1 id="hero-title" className="display-1 mt-8 text-ink">
+              <SplitWords text={copy.headline} className="block" baseDelay={120} />
+              <span
+                className="accent-reveal mt-1 block"
+                style={{ "--d": `${180 + headlineWords * 70}ms` } as React.CSSProperties}
+              >
+                <span className="accent-underline text-plum-700 dark:text-gold-400" style={{ "--d": "1050ms" } as React.CSSProperties}>
+                  {copy.headlineAccent}
+                </span>
+              </span>
+            </h1>
+
+            <p className="fade-rise lead mt-7 max-w-xl text-muted" style={{ "--d": "520ms" } as React.CSSProperties}>
+              {copy.subheadline}
+            </p>
+
+            <div className="fade-rise mt-10 flex flex-wrap items-center gap-3" style={{ "--d": "640ms" } as React.CSSProperties}>
+              <Magnetic>
+                <Button href={hero.primaryCta.href} size="lg" arrow>
+                  {copy.startHiring}
+                </Button>
+              </Magnetic>
+              <Button
+                href={hero.secondaryCta.href}
+                size="lg"
+                variant="outline"
+                className="ps-2.5"
+                icon={null}
+              >
+                <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-ink/[0.06] text-ink transition-colors group-hover/btn:bg-gold-400 group-hover/btn:text-night-900 dark:bg-white/10">
+                  <PlayIcon size={12} className="translate-x-px rtl:-scale-x-100" />
+                </span>
+                {copy.howItWorks}
+              </Button>
+            </div>
+          </div>
+
+          <div className="lg:col-span-5">
+            <HeroShowcase
+              capabilities={capabilities}
+              labels={{
+                capabilities: copy.capabilitiesLabel,
+                explore: messages.common.explore,
+                pause: messages.common.pause,
+                play: messages.common.play,
+                show: messages.common.showSlide,
+              }}
+            />
+          </div>
+        </div>
+
+        <dl
+          className="fade-rise mt-16 grid grid-cols-2 border-t border-line sm:mt-20 lg:mt-24 lg:grid-cols-4"
+          style={{ "--d": "820ms" } as React.CSSProperties}
+        >
+          {stats.map((stat, i) => (
+            <div
+              key={stat.label}
+              className={`flex flex-col-reverse gap-2 py-8 lg:py-10 ${i % 2 === 1 ? "border-s border-line ps-6" : ""} ${
+                i >= 2 ? "border-t border-line lg:border-t-0" : ""
+              } ${i === 2 ? "lg:border-s lg:ps-8" : ""} ${i > 0 ? "lg:ps-8" : ""}`}
+            >
+              <dt className="text-sm font-medium text-muted">{stat.label}</dt>
+              <dd className="text-[clamp(2.25rem,1.6rem+2.4vw,3.4rem)] font-extrabold leading-none tracking-[-0.045em] text-ink">
+                <CountUp value={stat.value} />
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
     </section>
   );
 }
