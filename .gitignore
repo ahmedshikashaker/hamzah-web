@@ -42,3 +42,9 @@ next-env.d.ts
 
 # agent skills cache
 .agents/
+
+# film source footage and working files (large; rebuilt by film/build.py)
+/film/raw/
+/film/work/
+/film/cast/frames/
+/film/cast/sheets/

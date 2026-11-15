@@ -1,0 +1,80 @@
+{
+  "open": {
+    "kind": "moment", "time": "05:47",
+    "label": { "en": "Kuwait City", "ar": "مدينة الكويت" },
+    "line": { "en": "Sunrise over the Gulf.", "ar": "تشرق الشمس على الخليج." }
+  },
+  "title": {
+    "kind": "title",
+    "line": { "en": "One ordinary day —<br>and ten things we built for it.", "ar": "يومٌ عاديّ واحد،<br>وعشرة منتجات بنيناها لأجله." }
+  },
+  "wasal": {
+    "kind": "moment", "time": "06:40",
+    "label": { "en": "Wasal · school transport", "ar": "وصل · نقل الطلاب" },
+    "line": { "en": "The bus is two stops away. His mother already knows.", "ar": "الحافلة على بُعد محطتين. وأمّه تعرف ذلك الآن." }
+  },
+  "bambini": {
+    "kind": "moment", "time": "07:30",
+    "label": { "en": "Bambini · nurseries", "ar": "بامبيني · الحضانات" },
+    "line": { "en": "Drop-off. By noon, a photo and a nap report.", "ar": "وصلت إلى الحضانة. وقبل الظهر تصل صورتها وتقرير قيلولتها." }
+  },
+  "hrms": {
+    "kind": "moment", "time": "08:00",
+    "label": { "en": "HRMS · attendance", "ar": "نظام الموارد البشرية · الحضور" },
+    "line": { "en": "A city clocks in. Nobody fills in a sheet.", "ar": "مدينةٌ كاملة تسجّل حضورها، ولا أحد يملأ ورقة." }
+  },
+  "crm": {
+    "kind": "moment", "time": "10:15",
+    "label": { "en": "Hamzah CRM · sales", "ar": "Hamzah CRM · المبيعات" },
+    "line": { "en": "A handshake at ten. The pipeline moves before lunch.", "ar": "مصافحةٌ في العاشرة، والصفقة تتقدّم قبل الغداء." }
+  },
+  "zacircle": {
+    "kind": "moment", "time": "11:40",
+    "label": { "en": "ZaCircle · HR for the GCC", "ar": "زا سيركل · موارد بشرية للخليج" },
+    "line": { "en": "A residency permit expires in ninety days. HR hears about it today.", "ar": "إقامةٌ تنتهي بعد تسعين يوماً، والموارد البشرية تعلم اليوم." }
+  },
+  "sarj": {
+    "kind": "moment", "time": "13:00",
+    "label": { "en": "SARJ · Saudi payroll", "ar": "سرج · الرواتب في السعودية" },
+    "line": { "en": "Payday in Riyadh. Checked against Saudi labour law first.", "ar": "يوم الرواتب في الرياض، بعد مطابقتها مع نظام العمل السعودي." }
+  },
+  "loyalty-cards": {
+    "kind": "moment", "time": "16:10",
+    "label": { "en": "Loyalty Cards · Apple Wallet", "ar": "بطاقات الولاء · Apple Wallet" },
+    "line": { "en": "The tenth coffee is free. The phone kept count.", "ar": "القهوة العاشرة مجاناً، والهاتف هو من أحصى." }
+  },
+  "lms": {
+    "kind": "moment", "time": "17:30",
+    "label": { "en": "LMS · learning", "ar": "منصة إدارة التعلّم" },
+    "line": { "en": "Lesson four, after hours, at her own pace.", "ar": "الدرس الرابع، بعد الدوام، وبالسرعة التي تناسبها." }
+  },
+  "kingwash": {
+    "kind": "moment", "time": "18:20",
+    "label": { "en": "King Wash · Kuwait", "ar": "كينغ واش · الكويت" },
+    "line": { "en": "A car gets its shine back, booked from the sofa.", "ar": "سيارةٌ تستعيد لمعانها، والحجز تمّ من الأريكة." }
+  },
+  "petlife": {
+    "kind": "moment", "time": "19:10",
+    "label": { "en": "PetLife · pet care", "ar": "بت لايف · رعاية الحيوانات الأليفة" },
+    "line": { "en": "Evening walk: done. The whole house can see it.", "ar": "نزهة المساء: تمّت. وكلّ من في البيت يرى ذلك." }
+  },
+  "dusk": {
+    "kind": "moment", "time": "19:52",
+    "label": { "en": "Dusk", "ar": "الغروب" },
+    "line": { "en": "The Gulf goes home.", "ar": "الخليج يعود إلى بيته." }
+  },
+  "night": {
+    "kind": "moment", "time": "23:00",
+    "label": { "en": "The team", "ar": "الفريق" },
+    "line": { "en": "Somewhere it is already morning. One of our engineers opens a laptop.", "ar": "في مكانٍ ما بدأ الصباح، وأحد مهندسينا يفتح حاسوبه." }
+  },
+  "again": {
+    "kind": "moment", "time": "05:47",
+    "label": { "en": "Kuwait City", "ar": "مدينة الكويت" },
+    "line": { "en": "And it starts again.", "ar": "ويبدأ اليوم من جديد." }
+  },
+  "end": {
+    "kind": "end",
+    "line": { "en": "Software for every hour of the day.", "ar": "برمجيات لكل ساعة من اليوم." }
+  }
+}

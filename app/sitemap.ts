@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
-import { products } from "@/lib/content";
 import { locales } from "@/lib/i18n/config";
+import { products } from "@/lib/products";
 import { siteConfig } from "@/lib/site";
 
 const paths = ["", "/services", "/products", "/careers", ...products.map((product) => `/products/${product.id}`)];

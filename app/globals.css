@@ -1,349 +1,473 @@
 @import "tailwindcss";
 
-/* Class-based dark mode: the theme toggle writes `.dark` on <html>. */
-@custom-variant dark (&:where(.dark, .dark *));
+/* ------------------------------------------------------------------ *
+ *  Hamzah — "The Day"
+ *
+ *  The site is one day. You arrive at dawn and scroll to night, and the
+ *  page ground follows the hour: dawn apricot, paper, gold, plum, night.
+ *  Brand colours only (plum, lavender, gold, aubergine); flat fields, no
+ *  decorative gradients. Two typefaces per script: a display serif for
+ *  voice and clock numerals, the brand sans for everything functional.
+ * ------------------------------------------------------------------ */
 
-/* -------------------------------------------------------------------------- */
-/*  Official Brand Tokens — Hamzah LLC (Corporate Zero-Gradient System)       */
-/*  Official Palette: Plum #4A1F6E · Lavender #A76FD9 · Gold #FFB951          */
-/*  Official Logo Ground: Aubergine #35253F                                   */
-/* -------------------------------------------------------------------------- */
 @theme {
-  --font-sans: var(--font-inter), var(--font-plex-arabic), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-jakarta), var(--font-plex-arabic), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), var(--font-plex-arabic), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --color-paper: #f6f1e9;
+  --color-paper-deep: #ece4d6;
+  --color-dawn: #fbe6c9;
+  --color-ink: #261830;
+  --color-plum: #4a1f6e;
+  --color-aubergine: #35253f;
+  --color-night: #1a1021;
+  --color-lavender: #a76fd9;
+  --color-lilac: #d9c6ec;
+  --color-gold: #ffb951;
 
-  /* Plum — Official Primary Brand Purple (#4A1F6E) */
-  --color-plum-50: #f6f1fa;
-  --color-plum-100: #ebe0f4;
-  --color-plum-200: #d6c0e8;
-  --color-plum-300: #b996d6;
-  --color-plum-400: #9a6abd;
-  --color-plum-500: #7d4aa3;
-  --color-plum-600: #6a3796;
-  --color-plum-700: #4a1f6e;
-  --color-plum-800: #3b1858;
-  --color-plum-900: #2c1242;
-  --color-plum-950: #1d0b2c;
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-fraunces), "Iowan Old Style", "Palatino Linotype", Georgia, serif;
 
-  /* Night — Official Aubergine Neutrals built from Logo Ground (#35253F) */
-  --color-night-50: #f8f6fa;
-  --color-night-100: #efeaf3;
-  --color-night-200: #ddd3e5;
-  --color-night-300: #c0b2cc;
-  --color-night-400: #9a89aa;
-  --color-night-500: #776685;
-  --color-night-600: #574764;
-  --color-night-700: #35253f;
-  --color-night-800: #2a1d33;
-  --color-night-900: #1e1425;
-  --color-night-950: #120c19;
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-soft: cubic-bezier(0.65, 0, 0.35, 1);
 
-  /* Lavender — Official Secondary Brand (#A76FD9) */
-  --color-lavender-200: #e2cdf5;
-  --color-lavender-300: #c9a6ea;
-  --color-lavender-400: #a76fd9;
-  --color-lavender-500: #9157c7;
-
-  /* Gold — Official Brand Accent (#FFB951) */
-  --color-gold-100: #fff3df;
-  --color-gold-200: #ffe2b3;
-  --color-gold-300: #ffcd80;
-  --color-gold-400: #ffb951;
-  --color-gold-500: #f5a335;
-  --color-gold-600: #e08820;
-  --color-gold-700: #a35d0c;
-
-  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
-  --ease-in-out-soft: cubic-bezier(0.65, 0, 0.35, 1);
-
-  --animate-marquee: marquee var(--marquee-duration, 42s) linear infinite;
-  --animate-rise: rise 0.85s var(--ease-out-expo) both;
-  --animate-fade-in: fade-in 0.7s var(--ease-out-expo) both;
-  --animate-pulse-dot: pulse-dot 2.4s var(--ease-out-quart) infinite;
+  --breakpoint-3xl: 1800px;
 }
 
+/* The hour's colours. `inline` makes utilities read --fg and friends where they
+   are used, so a scope that re-declares them (.on-dark over footage, a section
+   before the controller is live) recolours the text-fg / border-line inside it.
+   Without it the aliases resolve once on :root and such scopes change nothing. */
 @theme inline {
-  --color-canvas: var(--canvas);
-  --color-canvas-2: var(--canvas-2);
-  --color-surface: var(--surface);
-  --color-surface-2: var(--surface-2);
-  --color-ink: var(--ink);
-  --color-ink-2: var(--ink-2);
-  --color-muted: var(--muted);
+  --color-ground: var(--ground);
+  --color-fg: var(--fg);
+  --color-soft: var(--fg-soft);
   --color-line: var(--line);
-  --color-line-strong: var(--line-strong);
-  --color-primary: var(--primary);
-  --color-primary-hover: var(--primary-hover);
-  --color-on-primary: var(--on-primary);
-  --color-accent-text: var(--accent-text);
-  --color-focus: var(--focus);
+  --color-accent: var(--accent);
+}
+
+/* The ground and its ink are registered colours so they can animate. */
+@property --ground {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #f6f1e9;
+}
+@property --fg {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #261830;
+}
+@property --fg-soft {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #5e4d69;
+}
+@property --line {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: rgba(38, 24, 48, 0.16);
+}
+@property --accent {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #4a1f6e;
 }
 
 :root {
+  --ground: #f6f1e9;
+  --fg: #261830;
+  --fg-soft: #5e4d69;
+  --line: rgba(38, 24, 48, 0.16);
+  --accent: #4a1f6e;
+  --gutter: clamp(1.25rem, 4.4vw, 5rem);
+  --header-h: 4.75rem;
   color-scheme: light;
-
-  /* Corporate Light Mode — Warm Aubergine Ivory & Solid Royal Plum */
-  --canvas: #faf8fc;
-  --canvas-2: #f3eef8;
-  --surface: #ffffff;
-  --surface-2: #f6f2fb;
-  --ink: #1e1425;
-  --ink-2: #45364f;
-  --muted: #6b5b79;
-  --line: #e2d8eb;
-  --line-strong: #c5b4d6;
-
-  --primary: #4a1f6e;
-  --primary-hover: #3b1858;
-  --on-primary: #ffffff;
-  --accent-text: #4a1f6e;
-  --focus: #a76fd9;
-
-  --header-h: 64px;
 }
 
-.dark {
-  color-scheme: dark;
-
-  /* Institutional Dark Mode — Deep Aubergine Night (#120C19) & Solid Brand Gold (#FFB951) */
-  --canvas: #120c19;
-  --canvas-2: #170f20;
-  --surface: #1d1427;
-  --surface-2: #261b34;
-  --ink: #f6f1fb;
-  --ink-2: #d6cbe2;
-  --muted: #9e8eb0;
-  --line: #2f213f;
-  --line-strong: #493460;
-
-  --primary: #ffb951;
-  --primary-hover: #ffc773;
-  --on-primary: #1e1425;
-  --accent-text: #ffb951;
-  --focus: #ffb951;
+/* Dark hours: light ink on plum, aubergine, night or film. */
+:root[data-tone="dark"],
+.on-dark {
+  --fg: #f6f1e9;
+  --fg-soft: #c3b3d1;
+  --line: rgba(246, 241, 233, 0.2);
+  --accent: #ffb951;
+}
+.on-light {
+  --fg: #261830;
+  --fg-soft: #5e4d69;
+  --line: rgba(38, 24, 48, 0.16);
+  --accent: #4a1f6e;
 }
 
-/* -------------------------------------------------------------------------- */
-/*  Base                                                                       */
-/* -------------------------------------------------------------------------- */
-@layer base {
-  *,
-  ::before,
-  ::after {
-    border-color: var(--line);
-  }
-
-  html {
-    scroll-behavior: smooth;
-    -webkit-text-size-adjust: 100%;
-    text-rendering: optimizeLegibility;
-  }
-
-  body {
-    background-color: var(--canvas);
-    color: var(--ink);
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
-    overflow-x: clip;
-  }
-
-  ::selection {
-    background-color: #4a1f6e;
-    color: #ffffff;
-  }
-
-  .dark ::selection {
-    background-color: #ffb951;
-    color: #1e1425;
-  }
-
-  :focus-visible {
-    outline: 2px solid var(--focus);
-    outline-offset: 2px;
-  }
-
-  section[id],
-  article[id],
-  div[id] {
-    scroll-margin-top: calc(var(--header-h) + 20px);
-  }
+html {
+  transition:
+    --ground 1.1s var(--ease-soft),
+    --fg 0.9s var(--ease-soft),
+    --fg-soft 0.9s var(--ease-soft),
+    --line 0.9s var(--ease-soft),
+    --accent 0.9s var(--ease-soft);
+  -webkit-text-size-adjust: 100%;
+  scrollbar-gutter: stable;
+}
+html[data-ground-instant] {
+  transition: none;
 }
 
-/* -------------------------------------------------------------------------- */
-/*  Layout & Swiss Architectural Utilities                                    */
-/* -------------------------------------------------------------------------- */
-@utility shell {
-  margin-inline: auto;
-  width: 100%;
-  max-width: 1320px;
-  padding-inline: clamp(1rem, 3vw, 2.5rem);
+body {
+  background: var(--ground);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  font-feature-settings: "ss01", "cv11";
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
 }
 
-@utility shell-wide {
-  margin-inline: auto;
-  width: 100%;
-  max-width: 1440px;
-  padding-inline: clamp(1rem, 3vw, 2.5rem);
+::selection {
+  background: var(--color-gold);
+  color: var(--color-ink);
 }
 
-@utility display-1 {
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+/* ---------------------------------------------------------------- type */
+
+@utility display-xl {
   font-family: var(--font-display);
-  font-size: clamp(2.45rem, 1.55rem + 3.6vw, 4.65rem);
-  line-height: 1.03;
-  letter-spacing: -0.038em;
-  font-weight: 700;
-}
-
-@utility display-2 {
-  font-family: var(--font-display);
-  font-size: clamp(1.9rem, 1.3rem + 2.1vw, 3.15rem);
-  line-height: 1.06;
-  letter-spacing: -0.032em;
-  font-weight: 700;
-}
-
-@utility display-3 {
-  font-family: var(--font-display);
-  font-size: clamp(2.15rem, 1.35rem + 2.9vw, 3.85rem);
-  line-height: 1.04;
+  font-weight: 300;
+  font-size: clamp(3.1rem, 10.4vw, 12.5rem);
+  line-height: 0.9;
   letter-spacing: -0.035em;
-  font-weight: 700;
+  font-variation-settings: "SOFT" 0;
 }
-
-@utility lead {
-  font-size: clamp(1rem, 0.95rem + 0.28vw, 1.15rem);
-  line-height: 1.65;
+@utility display-l {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(2.6rem, 6.9vw, 8rem);
+  line-height: 0.94;
+  letter-spacing: -0.03em;
+  font-variation-settings: "SOFT" 0;
 }
-
-@utility eyebrow {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  line-height: 1;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+@utility display-m {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(2rem, 4.1vw, 4.6rem);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  font-variation-settings: "SOFT" 0;
+}
+@utility display-s {
+  font-family: var(--font-display);
+  font-weight: 320;
+  font-size: clamp(1.45rem, 2.2vw, 2.4rem);
+  line-height: 1.14;
+  letter-spacing: -0.015em;
+  font-variation-settings: "SOFT" 0;
+}
+@utility display-xs {
+  font-family: var(--font-display);
+  font-weight: 340;
+  font-size: clamp(1.2rem, 1.55vw, 1.6rem);
+  line-height: 1.24;
+  letter-spacing: -0.01em;
+  font-variation-settings: "SOFT" 0;
+}
+/* Clock numerals: lining, tabular, always left-to-right. */
+@utility time {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-feature-settings: "lnum", "tnum";
+  font-variation-settings: "SOFT" 0;
+  letter-spacing: -0.03em;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+@utility label {
+  font-family: var(--font-sans);
   font-weight: 600;
+  font-size: 0.75rem;
+  line-height: 1.3;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+@utility body-l {
+  font-size: clamp(1.06rem, 1.25vw, 1.3rem);
+  line-height: 1.5;
+  letter-spacing: -0.005em;
 }
 
-@utility bg-band {
-  background-color: #170f20;
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  em {
+    font-style: italic;
+  }
+  /* Emphasis inside display type takes the accent: gold after dark, plum by day. */
+  .display-xl em,
+  .display-l em,
+  .display-m em,
+  .display-s em {
+    color: var(--accent);
+    font-weight: inherit;
+  }
+  button {
+    cursor: pointer;
+  }
 }
 
-@utility bg-brand-card {
-  background-color: #1d1427;
+/* -------------------------------------------------------------- layout */
+
+@utility shell {
+  width: min(100% - 2 * var(--gutter), 1640px);
+  margin-inline: auto;
+}
+@utility rule {
+  border-color: var(--line);
 }
 
-@utility tabular {
-  font-variant-numeric: tabular-nums;
-}
-
-@utility logo-mask {
-  display: block;
-  background-color: currentColor;
-  -webkit-mask-size: contain;
-  mask-size: contain;
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-  -webkit-mask-position: center;
-  mask-position: center;
-}
-
-/* -------------------------------------------------------------------------- */
-/*  Components                                                                 */
-/* -------------------------------------------------------------------------- */
 @layer components {
   .skip-link {
     position: fixed;
     inset-inline-start: 1rem;
     top: 1rem;
     z-index: 100;
-    padding: 0.65rem 1.1rem;
-    background: var(--primary);
-    color: var(--on-primary);
+    transform: translateY(-200%);
+    background: var(--color-ink);
+    color: var(--color-paper);
+    padding: 0.7rem 1.1rem;
     font-weight: 600;
-    transform: translateY(-160%);
-    transition: transform 0.25s var(--ease-out-expo);
+    font-size: 0.875rem;
+    transition: transform 0.2s;
+  }
+  .skip-link:focus {
+    transform: none;
   }
 
-  .skip-link:focus-visible {
-    transform: translateY(0);
-  }
-
-  .word-clip {
+  /* The sun: a flat gold disc. Play button, bullet, progress marker. */
+  .sun {
     display: inline-block;
-    overflow: clip;
-    vertical-align: top;
-    padding-block: 0.08em 0.14em;
-    margin-block: -0.08em -0.14em;
-    padding-inline: 0.02em;
-    margin-inline: -0.02em;
+    width: 0.62em;
+    height: 0.62em;
+    border-radius: 50%;
+    background: var(--color-gold);
+    flex: none;
   }
 
-  :lang(ar) .word-clip {
-    padding-block: 0.22em 0.3em;
-    margin-block: -0.22em -0.3em;
+  /* Text link with a rule that redraws from the start edge on hover. */
+  .link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55em;
+    font-weight: 600;
+    padding-block: 0.3em;
+  }
+  .link::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    height: 1px;
+    background: currentColor;
+    transform-origin: 0 50%;
+    transition: transform 0.6s var(--ease-expo);
+  }
+  [dir="rtl"] .link::after {
+    transform-origin: 100% 50%;
+  }
+  .link:hover::after {
+    animation: redraw 0.7s var(--ease-expo);
+  }
+  .link .arrow {
+    transition: transform 0.5s var(--ease-expo);
+  }
+  .link:hover .arrow {
+    transform: translateX(0.3em);
+  }
+  [dir="rtl"] .link:hover .arrow {
+    transform: translateX(-0.3em) scaleX(-1);
+  }
+  [dir="rtl"] .arrow {
+    transform: scaleX(-1);
+  }
+  .link .arrow-down {
+    transition: transform 0.5s var(--ease-expo);
+  }
+  .link:hover .arrow-down {
+    transform: translateY(0.25em);
   }
 
-  .word-rise {
-    display: inline-block;
-    animation: rise 0.9s var(--ease-out-expo) both;
-    animation-delay: calc(var(--i, 0) * 55ms + var(--base-delay, 60ms));
-    will-change: transform;
+  /* Solid button: ink on the current ground's opposite. */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.7em;
+    min-height: 3.25rem;
+    padding: 0.85rem 1.6rem;
+    border-radius: 999px;
+    background: var(--fg);
+    color: var(--ground);
+    font-weight: 600;
+    font-size: 0.95rem;
+    letter-spacing: -0.005em;
+    transition:
+      background-color 0.35s,
+      color 0.35s,
+      transform 0.5s var(--ease-expo);
+  }
+  .btn:hover {
+    background: var(--color-gold);
+    color: var(--color-ink);
+  }
+  .btn:active {
+    transform: scale(0.98);
+  }
+  .btn-ghost {
+    background: transparent;
+    color: var(--fg);
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+  .btn-ghost:hover {
+    background: var(--fg);
+    color: var(--ground);
   }
 
-  .fade-rise {
-    animation: fade-rise 0.8s var(--ease-out-expo) both;
-    animation-delay: var(--d, 0ms);
+  /* Film grain over full-bleed footage, so stills and loops share one texture. */
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.11;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
   }
 
-  .marquee-track {
-    animation: var(--animate-marquee);
+  /* Form fields: a line to write on. */
+  .field {
+    display: block;
   }
-
-  [dir="rtl"] .marquee-track {
-    animation-direction: reverse;
+  .field-label {
+    display: block;
+    margin-bottom: 0.35rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--fg-soft);
   }
-
-  .marquee:hover .marquee-track,
-  .marquee:focus-within .marquee-track {
-    animation-play-state: paused;
+  .field-input {
+    display: block;
+    width: 100%;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    background: transparent;
+    padding: 0.55rem 0 0.8rem;
+    font-family: var(--font-display);
+    font-weight: 320;
+    font-size: clamp(1.15rem, 1.5vw, 1.45rem);
+    line-height: 1.3;
+    color: var(--fg);
+    border-radius: 0;
+    transition: border-color 0.3s;
+    appearance: none;
   }
-
-  .target-flash[data-flash] {
-    animation: target-flash 2.4s var(--ease-out-expo) 0.25s 1 both;
+  .field-input::placeholder {
+    color: color-mix(in srgb, var(--fg-soft) 62%, transparent);
+  }
+  .field-input:hover {
+    border-bottom-color: var(--fg-soft);
+  }
+  .field-input:focus {
+    outline: none;
+    border-bottom-color: var(--fg);
+    box-shadow: 0 1px 0 0 var(--fg);
+  }
+  .field-input[aria-invalid="true"] {
+    border-bottom-color: #b3261e;
+  }
+  .field-error {
+    margin-top: 0.4rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #b3261e;
+  }
+  select.field-input {
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%235e4d69' stroke-width='1.5'><path d='M1 1l6 6 6-6'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 0.15rem top 1rem;
+    padding-inline-end: 1.6rem;
+  }
+  [dir="rtl"] select.field-input {
+    background-position: left 0.15rem top 1rem;
+  }
+  textarea.field-input {
+    min-height: 7.5rem;
+    resize: vertical;
   }
 }
 
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation: none;
-  mix-blend-mode: normal;
+/* -------------------------------------------------------------- motion */
+
+@keyframes redraw {
+  0% {
+    transform: scaleX(1);
+    transform-origin: 100% 50%;
+  }
+  45% {
+    transform: scaleX(0);
+    transform-origin: 100% 50%;
+  }
+  46% {
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+  }
+  100% {
+    transform: scaleX(1);
+    transform-origin: 0 50%;
+  }
 }
 
-/* -------------------------------------------------------------------------- */
-/*  Keyframes                                                                  */
-/* -------------------------------------------------------------------------- */
+/* First paint: lines rise out of a mask. CSS only, so it never waits for JS. */
 @keyframes rise {
   from {
-    transform: translate3d(0, 105%, 0);
+    transform: translate3d(0, 108%, 0);
   }
   to {
-    transform: translate3d(0, 0, 0);
+    transform: none;
   }
 }
-
-@keyframes fade-rise {
+@keyframes fade-up {
   from {
     opacity: 0;
-    transform: translate3d(0, 14px, 0);
+    transform: translate3d(0, 1.2rem, 0);
   }
   to {
     opacity: 1;
-    transform: translate3d(0, 0, 0);
+    transform: none;
   }
 }
-
-@keyframes fade-in {
+@keyframes fade {
   from {
     opacity: 0;
   }
@@ -351,78 +475,860 @@
     opacity: 1;
   }
 }
-
-@keyframes marquee {
+@keyframes sunrise {
   from {
-    transform: translate3d(0, 0, 0);
+    transform: translate3d(0, 60%, 0) scale(0.6);
+    opacity: 0;
   }
   to {
-    transform: translate3d(-50%, 0, 0);
+    transform: none;
+    opacity: 1;
   }
 }
-
-@keyframes pulse-dot {
-  0% {
-    box-shadow: 0 0 0 0 rgba(255, 185, 81, 0.55);
-  }
-  70%,
-  100% {
-    box-shadow: 0 0 0 8px rgba(255, 185, 81, 0);
-  }
-}
-
 @keyframes spin {
   to {
     transform: rotate(360deg);
   }
 }
-
-@keyframes progress-fill {
-  from {
-    transform: scaleX(0);
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
   }
-  to {
-    transform: scaleX(1);
+  50% {
+    transform: translate3d(0, 0.5rem, 0);
+  }
+}
+@keyframes curtain {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, -101%, 0);
   }
 }
 
-@keyframes target-flash {
-  0% {
-    background-color: var(--surface-2);
-  }
-  100% {
-    background-color: transparent;
-  }
+.mask {
+  display: block;
+  overflow: clip;
+  overflow-clip-margin: 0.12em;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+.mask > * {
+  display: block;
+}
+.rise {
+  animation: rise 1.25s var(--ease-expo) both;
+  animation-delay: calc(var(--i, 0) * 110ms + var(--d, 0ms));
+}
+.fade-up {
+  animation: fade-up 1.1s var(--ease-expo) both;
+  animation-delay: calc(var(--i, 0) * 90ms + var(--d, 0ms));
+}
+.fade-in {
+  animation: fade 1.4s ease both;
+  animation-delay: var(--d, 0ms);
+}
+
+/* Scroll reveals: hidden until the observer marks them, visible without JS. */
+[data-reveal] {
+  --reveal-y: 1.6rem;
+  opacity: 0;
+  transform: translate3d(0, var(--reveal-y), 0);
+  transition:
+    opacity 1.1s var(--ease-expo),
+    transform 1.3s var(--ease-expo);
+  transition-delay: calc(var(--i, 0) * 80ms);
+}
+[data-reveal="line"] {
+  opacity: 1;
+  transform: translate3d(0, 108%, 0);
+}
+[data-reveal="wipe"] {
+  opacity: 1;
+  transform: none;
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 1.5s var(--ease-expo);
+  transition-delay: calc(var(--i, 0) * 80ms);
+}
+[data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+[data-reveal="wipe"].is-in {
+  clip-path: inset(0 0 0 0);
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
-    scroll-behavior: auto;
+    transition: none;
   }
-
+  .rise,
+  .fade-up,
+  .fade-in {
+    animation: none;
+  }
+  [data-reveal],
+  [data-reveal="line"],
+  [data-reveal="wipe"] {
+    opacity: 1;
+    transform: none;
+    clip-path: none;
+    transition: none;
+  }
   *,
-  ::before,
-  ::after {
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
-    animation-delay: 0ms !important;
-    transition-duration: 0.01ms !important;
-  }
-
-  .marquee-track {
-    animation: none !important;
+    scroll-behavior: auto !important;
   }
 }
+
+/* ---------------------------------------------------------------- Arabic
+ * Unlayered and last, so these win over utilities. Markazi sits smaller
+ * on the body than Fraunces, so display sizes are stepped up; tracking,
+ * uppercase and italics do not exist in Arabic and are removed.
+ * ---------------------------------------------------------------------- */
 
 html:lang(ar) {
-  --font-sans: var(--font-plex-arabic), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-plex-arabic), var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-plex-arabic), var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-markazi), var(--font-fraunces), Georgia, serif;
+}
+html:lang(ar) body {
+  line-height: 1.8;
+  font-feature-settings: normal;
+}
+html:lang(ar) .display-xl {
+  font-weight: 400;
+  font-size: clamp(3.9rem, 12.6vw, 15rem);
+  line-height: 0.86;
+  letter-spacing: 0;
+}
+html:lang(ar) .display-l {
+  font-weight: 400;
+  font-size: clamp(3.2rem, 8.4vw, 9.8rem);
+  line-height: 0.92;
+  letter-spacing: 0;
+}
+html:lang(ar) .display-m {
+  font-weight: 400;
+  font-size: clamp(2.5rem, 5.1vw, 5.7rem);
+  line-height: 1;
+  letter-spacing: 0;
+}
+html:lang(ar) .display-s {
+  font-weight: 500;
+  font-size: clamp(1.85rem, 2.8vw, 3.05rem);
+  line-height: 1.12;
+  letter-spacing: 0;
+}
+html:lang(ar) .display-xs {
+  font-weight: 500;
+  font-size: clamp(1.5rem, 1.95vw, 2rem);
+  line-height: 1.2;
+  letter-spacing: 0;
+}
+html:lang(ar) .label {
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+html:lang(ar) em {
+  font-style: normal;
+}
+html:lang(ar) .time,
+html:lang(ar) .latin {
+  font-family: var(--font-fraunces), Georgia, serif;
+}
+html:lang(ar) .latin-sans {
+  font-family: var(--font-jakarta), ui-sans-serif, sans-serif;
+}
+html:lang(ar) .field-input {
+  font-family: var(--font-plex-arabic), var(--font-jakarta), sans-serif;
+  font-weight: 400;
+  font-size: 1.1rem;
+}
+html:lang(ar) .mask {
+  overflow-clip-margin: 0.3em;
+  padding-bottom: 0.18em;
+  margin-bottom: -0.18em;
 }
 
-.eyebrow:lang(ar) {
-  font-family: var(--font-sans);
-  font-size: 0.8rem;
-  line-height: 1.3;
+/* Everything below is component styling and sits in the components layer, so
+   utilities on the same element (lg:hidden, absolute, text-*) still win. The
+   Arabic block above stays unlayered on purpose: it must beat utilities. */
+@layer components {
+/* ------------------------------------------------------------ the day */
+
+/* Until the controller is live (and without JS) each section paints its own
+   ground and ink, and the header matches the page's first section. */
+html:not([data-live]) .ground {
+  background: var(--g);
+}
+html:not([data-live]) .ground[data-tone="dark"],
+html:not([data-live]):has(.ground[data-first][data-tone="dark"]) .site-header {
+  --fg: #f6f1e9;
+  --fg-soft: #c3b3d1;
+  --line: rgba(246, 241, 233, 0.2);
+  --accent: #ffb951;
+  color: var(--fg);
+}
+html:not([data-live]) .ground[data-tone="light"] {
+  --fg: #261830;
+  --fg-soft: #5e4d69;
+  --line: rgba(38, 24, 48, 0.16);
+  --accent: #4a1f6e;
+  color: var(--fg);
+}
+
+/* The horizon: a hairline along the bottom of the window. The sun crosses it
+   once per day of scrolling and becomes a moon after dusk. */
+.horizon {
+  position: fixed;
+  z-index: 40;
+  inset-inline: var(--gutter);
+  bottom: 0;
+  height: 2.6rem;
+  pointer-events: none;
+  border-bottom: 1px solid var(--line);
+  opacity: 0;
+  transform: translate3d(0, 0.6rem, 0);
+  transition:
+    opacity 0.6s ease,
+    transform 0.8s var(--ease-expo);
+}
+.horizon[data-on="true"] {
+  opacity: 1;
+  transform: none;
+}
+.horizon-sun {
+  position: absolute;
+  bottom: -0.375rem;
+  inset-inline-start: calc(var(--x, 0) * 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  transform: translateX(-50%);
+}
+[dir="rtl"] .horizon-sun {
+  transform: translateX(50%);
+}
+.horizon-time {
+  font-family: var(--font-jakarta), ui-sans-serif, sans-serif;
+  font-size: 0.72rem;
   font-weight: 600;
-  text-transform: none;
+  letter-spacing: 0.06em;
+  font-feature-settings: "tnum";
+  color: var(--fg);
+  direction: ltr;
+}
+.horizon-disc {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  background: var(--color-gold);
+  box-shadow: 0 0 0 0 transparent;
+  transition:
+    background-color 0.8s ease,
+    box-shadow 0.8s ease;
+}
+.horizon[data-phase="night"] .horizon-disc {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--color-lilac);
+}
+@media (max-width: 640px) {
+  .horizon {
+    height: 2.2rem;
+  }
+}
+@media print {
+  .horizon {
+    display: none;
+  }
+}
+
+/* ------------------------------------------------------------ the film */
+
+@keyframes iris-open {
+  from {
+    clip-path: circle(0 at var(--ox) var(--oy));
+  }
+  to {
+    clip-path: circle(150vmax at var(--ox) var(--oy));
+  }
+}
+.theater {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-night);
+  color: var(--fg);
+  animation: iris-open 1s var(--ease-expo) both;
+  transition: opacity 0.38s ease;
+}
+.theater.is-closing {
+  opacity: 0;
+}
+.theater-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-width: 2.75rem;
+  height: 2.75rem;
+  padding-inline: 0.8rem;
+  border-radius: 999px;
+  color: var(--fg);
+  transition:
+    background-color 0.3s,
+    color 0.3s;
+}
+.theater-btn:hover {
+  background: var(--color-gold);
+  color: var(--color-ink);
+}
+.theater-track {
+  --p: 0;
+  position: relative;
+  height: 1.75rem;
+  cursor: pointer;
+  touch-action: none;
+}
+.theater-track::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: 50%;
+  height: 1px;
+  background: var(--line);
+}
+.theater-fill {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  height: 1px;
+  width: calc(var(--p) * 100%);
+  background: var(--color-gold);
+}
+.theater-knob {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--p) * 100%);
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: 50%;
+  background: var(--color-gold);
+  transform: translate(-50%, -50%);
+  transition: transform 0.3s var(--ease-expo);
+}
+.theater-track:hover .theater-knob,
+.theater-track:focus-visible .theater-knob {
+  transform: translate(-50%, -50%) scale(1.5);
+}
+.theater-tick {
+  position: absolute;
+  top: calc(50% - 0.3rem);
+  width: 1px;
+  height: 0.6rem;
+  background: var(--line);
+}
+
+/* The sun as a button: a gold disc that grows a little under the pointer. */
+.sun-play {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: var(--size, 8.5rem);
+  height: var(--size, 8.5rem);
+  border-radius: 50%;
+  background: var(--color-gold);
+  color: var(--color-ink);
+  text-align: center;
+  transition: transform 0.7s var(--ease-expo);
+}
+.sun-play::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--color-gold);
+  opacity: 0.55;
+  transition:
+    transform 0.9s var(--ease-expo),
+    opacity 0.9s ease;
+}
+.sun-play:hover {
+  transform: scale(1.06);
+}
+.sun-play:hover::before {
+  transform: scale(1.22);
+  opacity: 0;
+}
+
+/* ---------------------------------------------------------- the header */
+
+.site-header {
+  position: fixed;
+  inset-inline: 0;
+  top: 0;
+  z-index: 60;
+  color: var(--fg);
+  border-bottom: 1px solid transparent;
+  transition:
+    transform 0.7s var(--ease-expo),
+    background-color 0.5s ease,
+    border-color 0.5s ease;
+}
+.site-header[data-state="shown"] {
+  background: var(--ground);
+  border-bottom-color: var(--line);
+}
+.site-header[data-state="hidden"] {
+  transform: translate3d(0, -101%, 0);
+}
+.site-header[data-open="true"] {
+  --fg: #f6f1e9;
+  --fg-soft: #c3b3d1;
+  --line: rgba(246, 241, 233, 0.2);
+  color: var(--fg);
+}
+.nav-link {
+  position: relative;
+  display: inline-block;
+  padding-block: 0.5rem;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0.2rem;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: 100% 50%;
+  transition: transform 0.6s var(--ease-expo);
+}
+[dir="rtl"] .nav-link::after {
+  transform-origin: 0 50%;
+}
+.nav-link:hover::after,
+.nav-link[aria-current="page"]::after {
+  transform: scaleX(1);
+  transform-origin: 0 50%;
+}
+[dir="rtl"] .nav-link:hover::after,
+[dir="rtl"] .nav-link[aria-current="page"]::after {
+  transform-origin: 100% 50%;
+}
+
+.menu-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 2.75rem;
+  color: var(--fg);
+}
+.menu-toggle-icon {
+  position: relative;
+  width: 1.5rem;
+  height: 0.6rem;
+}
+.menu-toggle-icon i {
+  position: absolute;
+  inset-inline: 0;
+  height: 1.5px;
+  background: currentColor;
+  transition: transform 0.6s var(--ease-expo);
+}
+.menu-toggle-icon i:first-child {
+  top: 0;
+}
+.menu-toggle-icon i:last-child {
+  bottom: 0;
+}
+.menu-toggle[aria-expanded="true"] .menu-toggle-icon i:first-child {
+  transform: translateY(0.24rem) rotate(18deg);
+}
+.menu-toggle[aria-expanded="true"] .menu-toggle-icon i:last-child {
+  transform: translateY(-0.24rem) rotate(-18deg);
+}
+
+.site-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  overflow-y: auto;
+  background: var(--color-night);
+  color: var(--fg);
+  clip-path: inset(0 0 100% 0);
+  visibility: hidden;
+  transition:
+    clip-path 0.9s var(--ease-expo),
+    visibility 0s linear 0.9s;
+}
+.site-menu[data-open="true"] {
+  clip-path: inset(0 0 0 0);
+  visibility: visible;
+  transition:
+    clip-path 0.9s var(--ease-expo),
+    visibility 0s;
+}
+.menu-link > span:first-child {
+  display: inline-block;
+  transform: translate3d(0, 60%, 0);
+  opacity: 0;
+  transition:
+    transform 1s var(--ease-expo),
+    opacity 0.8s ease;
+  transition-delay: calc(var(--i) * 70ms + 180ms);
+}
+.site-menu[data-open="true"] .menu-link > span:first-child {
+  transform: none;
+  opacity: 1;
+}
+@media (min-width: 1024px) {
+  .site-menu {
+    display: none;
+  }
+}
+
+/* --------------------------------------------------------- the curtain */
+
+.curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  pointer-events: none;
+  background: var(--color-aubergine);
+  border-bottom: 3px solid var(--color-gold);
+  transform: translate3d(0, -101%, 0);
+}
+.curtain.is-running {
+  animation: curtain 1s var(--ease-expo) both;
+}
+
+/* ----------------------------------------------------------- the scenes */
+
+.hero-scrim {
+  background: linear-gradient(
+    to top,
+    rgba(26, 16, 33, 0.88) 0%,
+    rgba(26, 16, 33, 0.46) 32%,
+    rgba(26, 16, 33, 0.1) 58%,
+    rgba(26, 16, 33, 0.5) 100%
+  );
+}
+.hero-media {
+  transform-origin: 50% 60%;
+}
+
+/* The hour, set as large as the page allows. */
+.scene-time {
+  font-size: clamp(5.5rem, 22vw, 25rem);
+  line-height: 0.76;
+  letter-spacing: -0.05em;
+  margin-inline-start: -0.035em;
+}
+.scene-time-split {
+  font-size: clamp(4.6rem, 10.6vw, 12.5rem);
+  line-height: 0.8;
+}
+
+/* A framed piece of the film. The footage is taller than its frame so it can
+   drift as the frame crosses the window. */
+.window {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--color-night);
+}
+.window-media {
+  position: absolute;
+  inset: -7% 0;
+}
+.window-scrim {
+  background: linear-gradient(to top, rgba(26, 16, 33, 0.82), rgba(26, 16, 33, 0.18) 46%, rgba(26, 16, 33, 0) 66%);
+}
+.window.grain::after {
+  z-index: 1;
+}
+.window > h2,
+.window > p {
+  z-index: 2;
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .window-media {
+      animation: window-drift linear both;
+      animation-timeline: view();
+    }
+    .hero-media {
+      animation: hero-leave linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+    .scene-time {
+      animation: time-slide linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 55%;
+    }
+  }
+}
+@keyframes window-drift {
+  from {
+    transform: translate3d(0, -6%, 0);
+  }
+  to {
+    transform: translate3d(0, 6%, 0);
+  }
+}
+@keyframes hero-leave {
+  to {
+    transform: scale(1.14);
+    filter: brightness(0.55);
+  }
+}
+@keyframes time-slide {
+  from {
+    transform: translate3d(calc(var(--dir, 1) * -5vw), 0, 0);
+  }
+  to {
+    transform: none;
+  }
+}
+[dir="rtl"] .scene-time {
+  --dir: -1;
+}
+
+/* Timetable rows on the home page. */
+.index-row {
+  display: flex;
+  align-items: baseline;
+  gap: 1.25rem;
+  padding-block: 1.05rem;
+  border-bottom: 1px solid var(--line);
+  transition: padding 0.7s var(--ease-expo);
+}
+.index-time {
+  width: 3.5em;
+  flex: none;
+  font-size: 1.3rem;
+  color: var(--fg-soft);
+  transition: color 0.3s;
+}
+.index-row:hover {
+  padding-inline-start: 0.85rem;
+}
+.index-row:hover .index-time {
+  color: var(--accent);
+}
+
+/* The working day: one window, four clips. */
+.workday-clip {
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 1.1s var(--ease-expo);
+}
+.workday-clip[data-state="on"] {
+  clip-path: inset(0 0 0 0);
+  z-index: 1;
+}
+.workday-clip[data-state="past"] {
+  clip-path: inset(0 0 100% 0);
+}
+@media (min-width: 1024px) {
+  .workday-entry .scene-time {
+    color: var(--fg-soft);
+    transition: color 0.8s ease;
+  }
+  .workday-entry[data-active="true"] .scene-time {
+    color: var(--fg);
+  }
+  .workday-entry:last-child {
+    border-bottom: 0;
+  }
+}
+
+/* Services index. */
+.service-row {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 1rem;
+  padding-block: clamp(1.1rem, 2.6vh, 1.9rem);
+  border-top: 1px solid var(--line);
+}
+@media (min-width: 1024px) {
+  .service-row {
+    grid-template-columns: 4.5rem minmax(0, 1.15fr) minmax(0, 1fr) 3rem;
+    gap: 2rem;
+  }
+}
+.service-name {
+  transition:
+    transform 0.8s var(--ease-expo),
+    color 0.4s ease;
+}
+.service-row:hover .service-name {
+  transform: translate3d(1.1rem, 0, 0);
+  color: var(--color-gold);
+}
+[dir="rtl"] .service-row:hover .service-name {
+  transform: translate3d(-1.1rem, 0, 0);
+}
+
+.client-mark {
+  display: block;
+  background: var(--fg-soft);
+  -webkit-mask: var(--mark) center / contain no-repeat;
+  mask: var(--mark) center / contain no-repeat;
+  transition: background-color 0.4s;
+}
+.client-mark:hover {
+  background: var(--fg);
+}
+}
+
+/* ------------------------------------------------------ the other pages */
+@layer components {
+  /* The timetable: ten rows, set like a departures board. */
+  .tt-filter {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--fg-soft);
+    border-bottom: 1px solid transparent;
+    transition:
+      color 0.3s,
+      border-color 0.3s;
+  }
+  .tt-filter:hover,
+  .tt-filter[aria-pressed="true"] {
+    color: var(--fg);
+  }
+  .tt-filter[aria-pressed="true"] {
+    border-bottom-color: var(--fg);
+  }
+  .tt-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 6rem;
+    align-items: start;
+    gap: 0.9rem 1.25rem;
+    padding-block: clamp(1.5rem, 3.4vh, 2.3rem);
+    border-bottom: 1px solid var(--line);
+  }
+  .tt-row > * {
+    grid-column: 1;
+  }
+  .tt-thumb {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    aspect-ratio: 4 / 5;
+  }
+  .tt-time {
+    font-size: clamp(3rem, 5.4vw, 5.75rem);
+    line-height: 0.82;
+    transition: color 0.4s ease;
+  }
+  .tt-preview {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 30;
+    width: clamp(15rem, 21vw, 22rem);
+    aspect-ratio: 4 / 5;
+    pointer-events: none;
+    clip-path: inset(50% 0 50% 0);
+    transition: clip-path 0.7s var(--ease-expo);
+    will-change: transform;
+  }
+  @media (min-width: 1024px) {
+    .tt-row {
+      grid-template-columns: minmax(10rem, 2.1fr) minmax(0, 4fr) minmax(0, 3.7fr) minmax(0, 2.1fr) 2.5rem;
+      align-items: baseline;
+      gap: 2rem;
+      transition: padding 0.8s var(--ease-expo);
+    }
+    .tt-row > * {
+      grid-column: auto;
+    }
+    .tt-head {
+      padding-block: 0.9rem;
+    }
+    .tt-preview[data-on="true"] {
+      clip-path: inset(0);
+    }
+  }
+  @media (hover: hover) and (min-width: 1024px) {
+    a.tt-row:hover {
+      padding-inline-start: 1.25rem;
+    }
+    a.tt-row:hover .tt-time {
+      color: var(--accent);
+    }
+  }
+  @media (max-width: 1023.98px) {
+    .tt-preview {
+      display: none;
+    }
+  }
+
+  /* A product's own imagery, shown the way a contact strip shows frames:
+     one height, natural widths, scrolled sideways. */
+  .plates {
+    display: flex;
+    gap: clamp(1rem, 2vw, 2rem);
+    overflow-x: auto;
+    padding-inline: max(var(--gutter), calc((100% - 1640px) / 2));
+    padding-bottom: 1.25rem;
+    scroll-snap-type: x proximity;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line) transparent;
+  }
+  .plate {
+    flex: none;
+    scroll-snap-align: center;
+  }
+  .plate img {
+    display: block;
+    width: auto;
+    height: clamp(13rem, 32vw, 30rem);
+    max-width: 86vw;
+    object-fit: cover;
+  }
+
+  /* Services, set large. */
+  .service-block {
+    display: grid;
+    gap: 1.25rem 2rem;
+    padding-block: clamp(2.5rem, 7vh, 5rem);
+    border-top: 1px solid var(--line);
+    scroll-margin-top: 6rem;
+  }
+  .service-block:target .service-block-name {
+    color: var(--color-gold);
+  }
+  @media (min-width: 1024px) {
+    .service-block {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      align-items: start;
+    }
+  }
+
+  /* The clock on the careers page: the visitor's own. */
+  .desk-time {
+    font-size: clamp(5.5rem, 21vw, 24rem);
+    line-height: 0.78;
+    letter-spacing: -0.05em;
+    margin-inline-start: -0.035em;
+  }
 }

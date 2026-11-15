@@ -7,41 +7,41 @@ import { Locale, localeLabels, localeNames, locales } from "@/lib/i18n/config";
 interface LanguageSwitchProps {
   lang: Locale;
   label: string;
-  layoutId?: string;
-  tone?: "default" | "inverse";
-  onNavigate?: () => void;
   className?: string;
+  onNavigate?: () => void;
 }
 
-export function LanguageSwitch({ lang, label, tone = "default", onNavigate, className = "" }: LanguageSwitchProps) {
+/** "EN / ع" — the other language is one tap away, on the same page. */
+export function LanguageSwitch({ lang, label, className = "", onNavigate }: LanguageSwitchProps) {
   const pathname = usePathname();
-  const switchHref = (target: Locale) => pathname?.replace(new RegExp(`^/${lang}(?=/|$)`), `/${target}`) || `/${target}`;
-
-  const frame = tone === "inverse" ? "border-[#2f213f] bg-[#170f20]" : "border-line bg-surface";
-  const activeStyle =
-    tone === "inverse" ? "bg-[#ffb951] text-[#1e1425]" : "bg-primary text-on-primary";
-  const idleStyle =
-    tone === "inverse" ? "text-[#9f8cb3] hover:text-[#f6f1fb]" : "text-muted hover:text-ink";
+  const hrefFor = (target: Locale) =>
+    pathname?.replace(new RegExp(`^/${lang}(?=/|$)`), `/${target}`) || `/${target}`;
 
   return (
-    <div role="group" aria-label={label} className={`inline-flex items-center rounded-[2px] border p-0.5 ${frame} ${className}`}>
-      {locales.map((locale) => {
+    <div role="group" aria-label={label} className={`inline-flex items-center gap-1.5 text-sm font-semibold ${className}`}>
+      {locales.map((locale, index) => {
         const active = locale === lang;
         return (
-          <Link
-            key={locale}
-            href={switchHref(locale)}
-            hrefLang={locale}
-            lang={locale}
-            aria-current={active ? "true" : undefined}
-            aria-label={localeLabels[locale]}
-            onClick={onNavigate}
-            className={`inline-flex h-7 min-w-9 items-center justify-center rounded-[2px] px-2.5 text-xs font-semibold transition-colors ${
-              active ? activeStyle : idleStyle
-            }`}
-          >
-            {localeNames[locale]}
-          </Link>
+          <span key={locale} className="inline-flex items-center gap-1.5">
+            {index > 0 ? (
+              <span aria-hidden="true" className="opacity-40">
+                /
+              </span>
+            ) : null}
+            <Link
+              href={hrefFor(locale)}
+              hrefLang={locale}
+              lang={locale}
+              title={localeLabels[locale]}
+              aria-current={active ? "true" : undefined}
+              onClick={onNavigate}
+              className={`inline-flex min-h-9 min-w-7 items-center justify-center transition-opacity duration-300 ${
+                active ? "opacity-100" : "opacity-55 hover:opacity-100"
+              } ${locale === "ar" ? "font-[family-name:var(--font-plex-arabic)] text-[1.05em]" : "latin-sans"}`}
+            >
+              {localeNames[locale]}
+            </Link>
+          </span>
         );
       })}
     </div>

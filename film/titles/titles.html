@@ -1,0 +1,85 @@
+<!doctype html>
+<!--
+  Title cards for "One Day". Open through a local server from the repo root:
+    python3 -m http.server 8765
+    http://localhost:8765/film/titles/titles.html?card=wasal&lang=en
+  Each card is captured at 1920x960 with a transparent background and saved to
+  film/titles/png/<lang>/<card>.png; build.py composites them over the master.
+-->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,100..900,0..100;1,9..144,100..900,0..100&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Markazi+Text:wght@400..700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=block" rel="stylesheet">
+<style>
+  :root { --paper: #F6F1E9; --gold: #FFB951; --night: 24, 14, 30; }
+  html, body { margin: 0; background: transparent; }
+  #frame { position: relative; width: 1920px; height: 960px; overflow: hidden; color: var(--paper); font-family: 'Plus Jakarta Sans', sans-serif; }
+
+  /* moment: documentary timestamp, lower inline-start corner */
+  .moment .scrim { position: absolute; inset: 0; background: radial-gradient(95% 105% at 0% 100%, rgba(var(--night), .74) 0%, rgba(var(--night), .42) 34%, rgba(var(--night), 0) 66%); }
+  .moment .block { position: absolute; left: 104px; bottom: 92px; max-width: 1040px; }
+  .label { display: flex; align-items: center; gap: 16px; font-weight: 600; font-size: 24px; letter-spacing: .16em; text-transform: uppercase; }
+  .label i { width: 14px; height: 14px; border-radius: 50%; background: var(--gold); flex: none; }
+  .time { margin-top: 10px; font-family: 'Fraunces', serif; font-weight: 300; font-size: 168px; line-height: .96; letter-spacing: -.025em; font-variation-settings: 'opsz' 144, 'SOFT' 0; font-feature-settings: 'lnum', 'tnum'; }
+  .line { margin-top: 20px; font-family: 'Fraunces', serif; font-style: italic; font-weight: 300; font-size: 46px; line-height: 1.16; letter-spacing: -.012em; font-variation-settings: 'opsz' 60, 'SOFT' 0; text-wrap: balance; }
+
+  /* opening title: centred */
+  .title .scrim { position: absolute; inset: 0; background: rgba(var(--night), .7); }
+  .title .block { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; }
+  .title .line { margin: 0; font-style: normal; font-weight: 340; font-size: 96px; line-height: 1.08; letter-spacing: -.016em; font-variation-settings: 'opsz' 144, 'SOFT' 0; }
+
+  /* end card */
+  .end .scrim { position: absolute; inset: 0; background: rgba(var(--night), .78); }
+  .end .block { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .end svg { width: 150px; height: auto; }
+  .end .word { margin-top: 26px; font-weight: 600; font-size: 25px; letter-spacing: .34em; text-transform: uppercase; padding-inline-start: .34em; }
+  .end .line { margin-top: 54px; font-style: normal; font-size: 84px; line-height: 1.05; letter-spacing: -.016em; font-variation-settings: 'opsz' 144, 'SOFT' 0; }
+  .end .line em { color: var(--gold); font-style: italic; }
+  .end .url { margin-top: 46px; font-weight: 500; font-size: 22px; letter-spacing: .14em; opacity: .78; }
+
+  /* Arabic. dir and the card class sit on the same element (#frame), so card-level
+     overrides are written .card[dir="rtl"], not [dir="rtl"] .card. */
+  .moment[dir="rtl"] .scrim { background: radial-gradient(95% 105% at 100% 100%, rgba(var(--night), .74) 0%, rgba(var(--night), .42) 34%, rgba(var(--night), 0) 66%); }
+  .moment[dir="rtl"] .block { left: auto; right: 104px; }
+  [dir="rtl"] .label { font-family: 'IBM Plex Sans Arabic', sans-serif; letter-spacing: 0; font-size: 26px; font-weight: 500; }
+  [dir="rtl"] .line { font-family: 'Markazi Text', serif; font-style: normal; font-weight: 400; font-size: 64px; line-height: 1.08; letter-spacing: 0; }
+  .title[dir="rtl"] .line { font-size: 124px; font-weight: 500; line-height: 1.04; }
+  .end[dir="rtl"] .line { font-size: 118px; font-weight: 500; }
+  [dir="rtl"] .time { direction: ltr; text-align: right; }
+</style>
+</head>
+<body>
+<div id="frame"></div>
+<script>
+(async () => {
+  const q = new URLSearchParams(location.search);
+  const lang = q.get('lang') || 'en';
+  const id = q.get('card') || 'wasal';
+  const cards = await (await fetch('cards.json')).json();
+  const c = cards[id];
+  const frame = document.getElementById('frame');
+  frame.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  frame.lang = lang;
+  frame.className = c.kind;
+  if (c.kind === 'moment') {
+    frame.innerHTML = `<div class="scrim"></div><div class="block"><div class="label"><i></i><span>${c.label[lang]}</span></div><div class="time">${c.time}</div><div class="line">${c.line[lang]}</div></div>`;
+  } else if (c.kind === 'title') {
+    frame.innerHTML = `<div class="scrim"></div><div class="block"><div class="line">${c.line[lang]}</div></div>`;
+  } else {
+    const svg = await (await fetch('/public/logo.svg')).text();
+    const doc = new DOMParser().parseFromString(svg, 'image/svg+xml');
+    doc.querySelector('rect')?.remove();
+    const el = doc.documentElement;
+    el.setAttribute('viewBox', '120 290 764 420');
+    el.querySelectorAll('path').forEach((p) => p.setAttribute('fill', '#F6F1E9'));
+    const line = lang === 'ar' ? c.line.ar : c.line.en.replace('hour', '<em>hour</em>');
+    frame.innerHTML = `<div class="scrim"></div><div class="block">${el.outerHTML}<div class="word">Hamzah</div><div class="line">${line}</div><div class="url">hamzahllc.com</div></div>`;
+  }
+  await document.fonts.ready;
+  document.body.dataset.ready = '1';
+})();
+</script>
+</body>
+</html>

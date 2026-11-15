@@ -1,29 +1,16 @@
-import { Metadata } from "next";
-import dynamic from "next/dynamic";
-import { Contact } from "@/components/sections/Contact";
-import { Hero } from "@/components/sections/Hero";
-import { HowItWorks } from "@/components/sections/HowItWorks";
-import { ProductsSpotlight } from "@/components/sections/ProductsSpotlight";
-import { ServicesBentoGrid } from "@/components/sections/ServicesBentoGrid";
-import { Statement } from "@/components/sections/Statement";
-import { Testimonials } from "@/components/sections/Testimonials";
-import { TrustedBy } from "@/components/sections/TrustedBy";
-import { WhyHamzah } from "@/components/sections/WhyHamzah";
-import { GridCrosshair } from "@/components/ui/GridCrosshair";
-import { SectionHeading } from "@/components/ui/SectionHeading";
-import { brandIdentity } from "@/lib/products-data";
+import type { Metadata } from "next";
+import { Ground, GROUNDS } from "@/components/day/Ground";
+import { Capabilities } from "@/components/home/Capabilities";
+import { Contact } from "@/components/home/Contact";
+import { Hero } from "@/components/home/Hero";
+import { Night } from "@/components/home/Night";
+import { Prologue } from "@/components/home/Prologue";
+import { SceneSplit, SceneWide } from "@/components/home/Scenes";
+import { Workday } from "@/components/home/Workday";
 import { resolveLocale } from "@/lib/i18n/config";
 import { getMessages } from "@/lib/i18n/messages";
+import { getProduct, type Product } from "@/lib/products";
 import { pageMetadata } from "@/lib/seo";
-
-const HamzahShowreel = dynamic(
-  () => import("@/components/HamzahShowreel").then((mod) => mod.HamzahShowreel),
-  {
-    loading: () => (
-      <div className="aspect-video w-full border border-[#2f213f] bg-[#120c19]" />
-    ),
-  },
-);
 
 interface PageProps {
   params: Promise<{ lang: string }>;
@@ -31,88 +18,42 @@ interface PageProps {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const locale = resolveLocale((await params).lang);
-
-  return pageMetadata({
-    lang: locale,
-    path: "",
-    title:
-      locale === "ar"
-        ? "منصات جاهزة للإطلاق وأفضل المواهب التقنية حول العالم"
-        : "Ready-to-Launch Platforms & Elite Global Remote Talent",
-    description: brandIdentity.valueProposition[locale],
-  });
+  const { meta } = getMessages(locale);
+  return pageMetadata({ lang: locale, path: "", title: meta.homeTitle, description: meta.homeDescription });
 }
 
+const product = (id: string) => getProduct(id) as Product;
+
+/**
+ * The home page is one day, in order. Dawn film, a prologue, the ten product
+ * moments from the school run to the evening walk, the night shift in other
+ * time zones, the services, and the next morning's brief.
+ */
 export default async function HomePage({ params }: PageProps) {
-  const locale = resolveLocale((await params).lang);
-  const messages = getMessages(locale);
+  const lang = resolveLocale((await params).lang);
+  const messages = getMessages(lang);
+  const scene = { lang, copy: messages.day };
 
   return (
     <>
-      <Hero lang={locale} />
-      <TrustedBy lang={locale} />
+      <Hero lang={lang} copy={messages.hero} film={messages.film} />
+      <Prologue lang={lang} copy={messages.prologue} />
 
-      {/* 01 / Executive Briefing Showreel (1080p60 Interactive Keynote) */}
-      <section id="executive-showreel" aria-labelledby="executive-showreel-title">
-        <div className="shell">
-          <div className="relative border-x border-b border-line bg-canvas">
-            <GridCrosshair position="bottom-left" />
-            <GridCrosshair position="bottom-right" />
+      <SceneWide product={product("wasal")} {...scene} />
+      <SceneSplit product={product("bambini")} media="end" shape="tall" {...scene} />
 
-            <div className="border-b border-line p-6 sm:p-10 lg:p-14">
-              <SectionHeading
-                index="01"
-                eyebrow={messages.productsPage.showreelEyebrow}
-                title={messages.productsPage.showreelTitle}
-                lead={
-                  locale === "ar"
-                    ? "جولة تنفيذية تفاعلية بدقة 60 إطاراً/ثانية تستعرض محرك المواهب العالمية، القدرات الثماني، والمنصات العشر بصورها الحقيقية."
-                    : "60 FPS interactive executive briefing spanning our global talent engine, 8 engineering capabilities, and all 10 live & enterprise platforms."
-                }
-                titleId="executive-showreel-title"
-              />
-            </div>
+      <Ground color={GROUNDS.paper} tone="light" className="pt-[clamp(4.5rem,11vh,8.5rem)]">
+        <Workday items={["hrms", "crm", "zacircle", "sarj"].map(product)} lang={lang} copy={messages.day} />
+      </Ground>
 
-            <div className="bg-canvas-2 p-4 sm:p-8 lg:p-12">
-              <HamzahShowreel lang={locale} variant="hero" />
-            </div>
-          </div>
-        </div>
-      </section>
+      <SceneSplit product={product("loyalty-cards")} media="start" shape="small" {...scene} />
+      <SceneSplit product={product("lms")} media="end" shape="landscape" {...scene} />
+      <SceneWide product={product("kingwash")} {...scene} />
+      <SceneSplit product={product("petlife")} media="start" shape="landscape" {...scene} />
 
-      {/* 02 / 10-Product Ecosystem Matrix */}
-      <ProductsSpotlight
-        lang={locale}
-        copy={{
-          badge: messages.productsSection.badge,
-          title: messages.productsSection.title,
-          subtitle: messages.productsSection.subtitle,
-          viewAll: messages.productsSection.viewAll,
-          keyFeatures: messages.productDetails.whatYouGet,
-        }}
-      />
-
-      {/* 03 / 8 Core Engineering Capabilities */}
-      <ServicesBentoGrid
-        lang={locale}
-        copy={messages.servicesSection}
-        exploreLabel={messages.common.explore}
-      />
-
-      {/* Statement Interlude */}
-      <Statement lang={locale} />
-
-      {/* 04 / Selectivity & Engineering Rigor */}
-      <WhyHamzah lang={locale} />
-
-      {/* 05 / 4-Step Deployment Protocol */}
-      <HowItWorks lang={locale} />
-
-      {/* 06 / Executive Endorsements */}
-      <Testimonials lang={locale} />
-
-      {/* 07 / Institutional Engagement */}
-      <Contact lang={locale} index="07" />
+      <Night lang={lang} messages={messages} />
+      <Capabilities lang={lang} messages={messages} />
+      <Contact lang={lang} copy={messages.contact} />
     </>
   );
 }

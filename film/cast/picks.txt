@@ -1,0 +1,91 @@
+# Finalists pulled from the casting sheets. One id per line; text after the id is a note.
+# dawn / open
+18338777 kuwait liberation tower sunrise
+18338776 kuwait sunrise skyline
+18338780 kuwait city towers
+30346375 dubai marina sunrise water
+10794810 sun over dunes
+3881446 dunes
+# school run (wasal)
+5184346 boy waving goodbye
+39519080 yellow bus moving
+27693641 inside bus looking out
+5183521 kid walking backpack
+34617040 kuwait highway aerial
+34617039 kuwait urban highway aerial
+8747604 father walking with children
+# nursery (bambini)
+7831165 kid playing blocks
+3677022 child building blocks
+# clock-in (hrms)
+40097080 dubai metro commute
+9910318 tapping card
+39617498 turnstile
+29986551 skyscraper clouds
+8453664 coworkers elevator
+# deal (crm)
+8921925 handshake close dark
+8069057 handshake close warm
+8939909 handshake gulf
+# payroll (sarj)
+13217151 riyadh highway kafd
+9102484 driving riyadh
+19102762 riyadh night
+7055346 underlining figure
+39425747 hands laptop dim
+34771086 hand typing dim
+# org (zacircle)
+8572177 businessman glass city
+7975468 businessman phone window
+34504411 silhouette man window
+# coffee (loyalty)
+6358277 dallah
+6950167 coffee pour close
+8430960 barista close dark
+7362621 payment terminal close
+6183990 phone call hands
+6689945 paying cashier phone
+6602062 paying smartphone moody
+# lesson (lms)
+31948458 student night
+28174743 woman desk window
+7272375 laptop dark
+10396265 taking notes
+7408010 boy tablet glow
+# wash (king wash)
+13643113 foam close
+16818471 water beads
+6159207 polishing black car
+853923 water pouring carwash
+8470710 neon paint close
+6872083 droplets white car
+# walk (petlife)
+4152442 silhouettes dog sunset
+38658581 beach walk dog sunset
+18914444 dog running beach
+37792954 dog beach orange
+4196647 girl dog sunset
+# night / talent
+35298324 aerial city night
+28615172 aerial light trails
+13522169 programming lamp
+5473793 girl home desk lamp
+31155915 programmer night
+34160292 dark room monitors
+5495781 laptop glow
+853750 scripts typed
+8632776 video call
+# moon / earth
+4190835 full moon
+2895754 moon clouds
+854913 earth night
+# twilight / gulf
+35552029 doha dusk skyline
+33742760 dhow doha
+29813315 traffic twilight
+27287040 night architecture
+16062907 sunset timelapse sun disc
+38214152 urban sunset skyline
+# phone
+34786893 phone green bubble
+29889472 silhouette phone sunset

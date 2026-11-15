@@ -1,208 +1,322 @@
 {
-  "navigation": {
-    "home": "Home",
+  "meta": {
+    "homeTitle": "Software for every hour of the day",
+    "homeDescription": "Hamzah LLC builds the software that sits inside ordinary days across the Gulf — ten products so far — and lends the engineers behind them to teams with their own things to ship.",
+    "productsTitle": "Ten products, by the hour",
+    "productsDescription": "Four enterprise platforms you can launch under your own name and six ventures already live, each built for one moment of an ordinary day.",
+    "servicesTitle": "Eight things we do, between the hours",
+    "servicesDescription": "Staff augmentation, software development, design, cloud, AI, branding, QA and consultancy from the engineers who build Hamzah's own products.",
+    "careersTitle": "Careers",
+    "careersDescription": "Work remotely on products people use every day. See open roles or send your profile to the Hamzah talent network."
+  },
+  "nav": {
+    "skip": "Skip to content",
+    "main": "Main navigation",
+    "home": "Hamzah home",
     "products": "Products",
     "services": "Services",
     "careers": "Careers",
-    "hireTalent": "Hire Talent"
-  },
-  "common": {
-    "skipToContent": "Skip to content",
-    "backToTop": "Back to top",
-    "openMenu": "Open menu",
-    "closeMenu": "Close menu",
+    "contact": "Contact",
+    "start": "Start a project",
     "menu": "Menu",
-    "mainNavigation": "Main navigation",
+    "close": "Close",
     "language": "Language",
-    "switchToLight": "Switch to light theme",
-    "switchToDark": "Switch to dark theme",
-    "explore": "Explore",
-    "previous": "Previous",
-    "next": "Next",
-    "copied": "Copied",
-    "copyEmail": "Copy email address",
-    "opensInNewTab": "opens in a new tab",
+    "nowIn": "Kuwait",
+    "theDay": "The day"
+  },
+  "film": {
+    "play": "Play the film",
+    "playShort": "Play",
+    "title": "One Day",
+    "kicker": "A film in ten moments",
+    "duration": "1:24",
+    "dialog": "One Day — the Hamzah film",
+    "close": "Close the film",
     "pause": "Pause",
-    "play": "Play",
-    "showSlide": "Show"
+    "resume": "Play",
+    "mute": "Mute",
+    "unmute": "Sound on",
+    "fullscreen": "Full screen",
+    "seek": "Seek",
+    "chapter": "Jump to"
   },
   "hero": {
-    "badge": "Global Remote Talent · Software House · Venture Studio",
-    "headline": "Build your product with a team that",
-    "headlineAccent": "ships fast & scales cleanly.",
-    "subheadline": "Build your product with a team that ships fast and scales cleanly. Ready-to-launch platforms & elite remote talent.",
-    "startHiring": "Hire Elite Talent in 24h",
-    "exploreProducts": "Explore 10 Products",
-    "watchShowreel": "Watch Full Showreel with Sound (1:25)",
-    "howItWorks": "How It Works",
-    "stats": {
-      "techSpecialists": "Pre-Vetted Engineers",
-      "countries": "Countries (4+h Overlap)",
-      "firstMatch": "First Candidate Match",
-      "successRate": "Client Success Rate",
-      "flagshipProducts": "Flagship Platforms"
-    },
-    "capabilitiesLabel": "Ecosystem",
-    "digitalProducts": "10 Flagship Platforms"
+    "place": "Kuwait City",
+    "time": "05:47",
+    "line1": "Software for every",
+    "line2Before": "",
+    "line2Em": "hour",
+    "line2After": " of the day.",
+    "sub": "Hamzah builds the products that sit inside ordinary days across the Gulf, and lends the engineers behind them to teams with their own things to ship.",
+    "cta": "Start a project",
+    "secondary": "Follow the day",
+    "scroll": "Scroll to start the day"
   },
-  "trustedBy": {
-    "title": "Trusted by Burgan Bank, Basathalak, TaaleemX, KashNow & 100+ Global Enterprises",
-    "subtitle": "From sovereign banks and GCC conglomerates to hyper-growth startups, engineering leaders trust Hamzah LLC to ship mission-critical software."
+  "prologue": {
+    "time": "06:00",
+    "label": "Before the day starts",
+    "text": "An ordinary day in the Gulf is made of small handovers. A child to a school bus. A salary to an account. A car to a pair of careful hands. We build the software that carries them — ten products so far — and we lend the engineers who build it to teams with their own things to ship.",
+    "indexTitle": "The day, hour by hour",
+    "indexNote": "Ten products. Each one was built for a moment."
   },
-  "proofStrip": {
-    "badge": "Proven Outcomes",
-    "title": "Engineered for speed, clarity, and scale from day one",
-    "subtitle": "Whether embedding top 3% remote specialists into your squad or deploying a ready-to-launch platform, velocity comes standard.",
-    "note": "From architecture brief to first matched candidate in 24 hours.",
-    "cta": "Explore 8 Core Services"
+  "day": {
+    "builtFor": "Built for",
+    "readMore": "About {name}",
+    "visit": "Visit {domain}",
+    "catalogue": "No.",
+    "workdayLabel": "08:00 – 13:00",
+    "workdayTitle": "The working day",
+    "workdayNote": "Four products share the office hours.",
+    "allProducts": "All ten on the timetable",
+    "liveNow": "Live"
   },
-  "howItWorks": {
-    "badge": "4-Step Delivery & Hiring OS",
-    "title": "From Brief to Production at Velocity"
+  "night": {
+    "time": "23:00",
+    "label": "Somewhere else",
+    "titleA": "The Gulf goes home.",
+    "titleB": "Somewhere, it is already morning.",
+    "body": "Our engineers work from more than 80 countries, so there is always someone at a desk. You get people whose working day overlaps yours by four hours or more, and a first candidate within 24 hours of the brief.",
+    "note": "Roughly three in every hundred applicants pass our vetting.",
+    "cta": "Hire engineers",
+    "metrics": [
+      {
+        "value": "1,000+",
+        "label": "engineers and specialists, already vetted"
+      },
+      {
+        "value": "80+",
+        "label": "countries they work from"
+      },
+      {
+        "value": "24h",
+        "label": "to a first matched candidate"
+      },
+      {
+        "value": "98%",
+        "label": "client success rate"
+      }
+    ]
   },
-  "whyHamzah": {
-    "badge": "The Hamzah Standard",
-    "title": "Why Global Leaders Choose Hamzah LLC"
+  "overlap": {
+    "title": "How much of your day would we share?",
+    "you": "You",
+    "engineer": "An engineer in",
+    "yourTime": "It is {time} where you are.",
+    "detecting": "Reading your clock…",
+    "none": "No shared office hours. Handover lands by your morning.",
+    "workday": "Working day 09:00 – 18:00",
+    "note": "Example time zones, to show the arithmetic. We match on the hours you actually keep.",
+    "midnight": "00",
+    "noon": "12",
+    "sharedLabel": "shared working hours",
+    "sharedLabelOne": "shared working hour",
+    "now": "now",
+    "hours": "Hours of your day, in {zone} time"
   },
-  "servicesSection": {
-    "badge": "8 Core Engineering Capabilities",
-    "title": "Full-Spectrum Software House & Talent Engine",
-    "subtitle": "Interactive engineering capabilities spanning senior remote squads, cloud infrastructure, product design, and production AI.",
-    "viewAll": "View All 8 Services"
+  "process": {
+    "label": "How it starts",
+    "titleA": "From a brief to a first candidate,",
+    "titleB": "inside a day.",
+    "steps": [
+      {
+        "title": "Brief",
+        "body": "Tell us the roles, the stack and the hours you keep — or the product you want to launch."
+      },
+      {
+        "title": "Match",
+        "body": "Within 24 hours you have a first candidate from our vetted network, or a walkthrough of the platform that fits."
+      },
+      {
+        "title": "Meet",
+        "body": "Interview the engineers and see their work, or try the product against your own case."
+      },
+      {
+        "title": "Ship",
+        "body": "The team joins your tools on the first day. We look after contracts and payroll."
+      }
+    ]
   },
-  "productsSection": {
-    "badge": "10-Product Ecosystem",
-    "title": "Ready-to-Launch Platforms & Live Ventures",
-    "subtitle": "4 battle-tested enterprise foundations and 6 live flagship ventures engineered for MENA, GCC, and global markets.",
-    "viewAll": "Explore All 10 Platforms",
-    "viewDetails": "View Details",
-    "visitLive": "Visit Live Platform",
-    "bookDemo": "Book a Demo"
+  "capabilities": {
+    "label": "Between the hours",
+    "titleA": "Eight things we do",
+    "titleB": "for other people's products.",
+    "all": "All services"
   },
-  "testimonials": {
-    "badge": "Executive Endorsements",
-    "title": "What CTOs & Founders Say"
+  "clients": {
+    "line": "Trusted by Burgan Bank, Basathalak, TaaleemX, KashNow and 100+ companies."
   },
   "contact": {
-    "badge": "Book Consultation or Demo",
-    "title": "Build Your Dream Team or Launch Your Platform Today",
-    "subtitle": "Tell us whether you need pre-vetted engineers in 24 hours, custom software engineering, or a tailored walkthrough of any of our 10 platforms.",
-    "infoTitle": "Contact Information",
-    "followUs": "Official Channels",
+    "time": "05:47",
+    "label": "Tomorrow",
+    "titleA": "Tell us tonight.",
+    "titleB": "We start in the morning.",
+    "subtitle": "Engineers for your team, a product built for you, or a demo of one of the ten. We reply within 24 hours.",
     "email": "Email",
     "phone": "Phone",
-    "location": "Headquarters",
-    "fullName": "Full Name",
-    "namePlaceholder": "John Doe",
-    "emailLabel": "Work Email",
-    "emailPlaceholder": "john@company.com",
+    "location": "Registered in",
+    "elsewhere": "Elsewhere",
+    "copy": "Copy",
+    "copied": "Copied",
+    "fullName": "Your name",
+    "namePlaceholder": "Noor Hassan",
+    "emailLabel": "Work email",
+    "emailPlaceholder": "noor@company.com",
     "company": "Company",
-    "companyPlaceholder": "Company Inc.",
-    "serviceType": "Engagement Type",
-    "select": "Select...",
-    "message": "Project or Demo Brief",
-    "messagePlaceholder": "Tell us about your team needs, target timeline, or which platform you'd like to demo...",
-    "sendMessage": "Book Consultation",
-    "sendingMessage": "Sending...",
-    "sendError": "Could not send your message. Please try again or email us directly at info@hamzahllc.com.",
-    "requestProductDemo": "Request Live Demo",
-    "sentTitle": "Request Confirmed!",
-    "sentBody": "Our engineering leadership will respond within 24 hours.",
-    "sentBodyProduct": "Our product specialists will reach out shortly with tailored live demo slots.",
-    "bookingFor": "Booking walkthrough for",
-    "serviceOptions": [
-      { "value": "Product Demo", "label": "Product Demo (01–10 Suite)" },
-      { "value": "Staff Augmentation", "label": "Staff Augmentation (24h Match)" },
-      { "value": "Software Development", "label": "Software Development" },
-      { "value": "UI/UX Design", "label": "UI/UX Design & Systems" },
-      { "value": "Cloud & DevOps", "label": "Cloud & DevOps" },
-      { "value": "AI & Automation", "label": "AI & Automation" },
-      { "value": "Branding & Design", "label": "Branding & Design" },
-      { "value": "Quality Assurance", "label": "Quality Assurance" },
-      { "value": "Tech Consultancy", "label": "Tech Consultancy" },
-      { "value": "Other", "label": "Other" }
-    ],
+    "companyPlaceholder": "Where you work",
+    "serviceType": "What you need",
+    "select": "Choose one",
+    "message": "The brief",
+    "messagePlaceholder": "Roles, stack, timeline — or the product you would like to see.",
+    "sendMessage": "Send the brief",
+    "sendingMessage": "Sending…",
+    "sendError": "We could not send that. Please try again, or write to info@hamzahllc.com.",
+    "requestProductDemo": "Request the demo",
+    "sentTitle": "Received.",
+    "sentBody": "We will reply within 24 hours.",
+    "sentBodyProduct": "We will write back shortly with times for a demo.",
+    "bookingFor": "Demo request for",
     "required": "Required",
-    "invalidEmail": "Invalid email"
-  },
-  "servicesPage": {
-    "badge": "8 Core Capabilities",
-    "title": "Engineering, Design & AI Services",
-    "subtitle": "From 24-hour staff augmentation with top 3% engineers to turnkey cloud architecture, design systems, and AI automation.",
-    "ctaText": "Ready to accelerate your engineering roadmap? Book a technical discovery call today.",
-    "ctaButton": "Book Technical Consultation",
-    "discuss": "Discuss this service",
-    "jumpTo": "Jump to capability"
-  },
-  "productsPage": {
-    "badge": "The 10-Product Portfolio",
-    "title": "Enterprise Foundations & Live Flagship Ventures",
-    "subtitle": "Explore all 10 production platforms built by Hamzah LLC — from Apple Wallet Loyalty, HRMS, CRM, and LMS to Bambini, Wasal, PetLife, SARJ, ZaCircle, and King Wash KW.",
-    "partATitle": "Part A · Core Enterprise Foundations (01–04)",
-    "partASubtitle": "White-label, battle-tested enterprise systems customizable to your brand, infrastructure, and security posture.",
-    "partBTitle": "Part B · Live Flagship Ventures (05–10)",
-    "partBSubtitle": "Category-defining SaaS and consumer ecosystems actively powering organizations and families across Saudi Arabia, Kuwait, the GCC, and beyond.",
-    "quickJump": "Quick-Jump Index",
-    "filterLabel": "Filter Portfolio",
-    "showreelEyebrow": "Interactive Ecosystem Showreel",
-    "showreelTitle": "Watch All 10 Platforms in Motion",
-    "contactBadge": "Book a Tailored Demo",
-    "contactTitle": "Ready to Deploy or Customize Any of Our 10 Platforms?",
-    "contactSubtitle": "Tell us your operational goals and we will run a personalized live walkthrough with architecture and deployment timelines."
-  },
-  "productDetails": {
-    "backToProducts": "Back to All 10 Products",
-    "bookDemo": "Book a Demo",
-    "visitLive": "Launch Live Platform",
-    "exploreMore": "Explore More Platforms",
-    "whatYouGet": "Core Capabilities & Architecture",
-    "walkthroughBadge": "Personalized Live Demo",
-    "walkthroughTitlePrefix": "Experience",
-    "walkthroughTitleSuffix": "tailored to your organization",
-    "walkthroughSubtitle": "Our product architects configure every walkthrough around your exact workflows, compliance rules, and branding.",
-    "bookProductDemo": "Book Demo for",
-    "contactBadge": "Book Product Demo",
-    "contactTitlePrefix": "Book a",
-    "contactTitleSuffix": "Walkthrough",
-    "contactSubtitle": "Share your requirements and our team will schedule a focused live demonstration.",
-    "prefilledMessage": "Hi Hamzah LLC team,\nI would like to book a live demo and technical walkthrough for {product}. Please share your available slots."
-  },
-  "careersPage": {
-    "badge": "Join the Top 3%",
-    "title": "Build Global Products From Anywhere",
-    "subtitle": "Join 1,000+ senior engineers, product designers, and AI specialists shipping category-defining software across 80+ countries."
-  },
-  "careersContent": {
-    "openPositionsBadge": "Open Positions",
-    "currentOpenings": "Current Openings",
-    "searchPlaceholder": "Search roles...",
-    "noOpenPositions": "Talent Network Always Open",
-    "noOpenPositionsMsg": "Submit your profile to join our pre-vetted global engineering network for upcoming client and venture squads.",
-    "whyJoinBadge": "Why Join Hamzah",
-    "whyJoinTitle": "Engineered for Builders",
-    "sendResume": "Submit Your Engineering Profile",
-    "resumeSubject": "Talent Network Application — Hamzah LLC",
-    "noResults": "No roles match your search."
-  },
-  "notFound": {
-    "badge": "Error 404",
-    "title": "Page not found",
-    "body": "The page you're looking for doesn't exist or has been moved.",
-    "cta": "Back to home",
-    "orExplore": "Or explore"
+    "invalidEmail": "That email does not look right",
+    "serviceOptions": [
+      {
+        "value": "Product Demo",
+        "label": "A product demo"
+      },
+      {
+        "value": "Staff Augmentation",
+        "label": "Engineers for my team"
+      },
+      {
+        "value": "Software Development",
+        "label": "Software development"
+      },
+      {
+        "value": "UI/UX Design",
+        "label": "UI/UX design"
+      },
+      {
+        "value": "Cloud & DevOps",
+        "label": "Cloud & DevOps"
+      },
+      {
+        "value": "AI & Automation",
+        "label": "AI & automation"
+      },
+      {
+        "value": "Branding & Design",
+        "label": "Branding & design"
+      },
+      {
+        "value": "Quality Assurance",
+        "label": "Quality assurance"
+      },
+      {
+        "value": "Tech Consultancy",
+        "label": "Tech consultancy"
+      },
+      {
+        "value": "Other",
+        "label": "Something else"
+      }
+    ]
   },
   "footer": {
-    "ctaBadge": "Ready To Build & Scale",
-    "ctaTitle": "Build your product with a team that ships fast and scales cleanly",
-    "ctaSubtitle": "Hire top 3% remote engineers in 24 hours or launch a battle-tested platform from our 10-product ecosystem.",
-    "ctaPrimary": "Book a Consultation",
-    "ctaSecondary": "Explore All 10 Products",
-    "quickLinks": "Navigation",
-    "contactUs": "Official Contact",
-    "getInTouch": "Start a Conversation",
-    "privacyPolicy": "Privacy Policy",
-    "termsOfService": "Terms of Service",
-    "allRightsReserved": "All rights reserved.",
-    "tagline": "Elite Global Remote Talent Platform, Software House, and Venture Studio connecting companies with top-tier engineers and ready-to-launch platforms."
+    "line": "Software for every hour of the day.",
+    "theDay": "The day",
+    "company": "Company",
+    "reach": "Reach us",
+    "rights": "All rights reserved.",
+    "top": "Back to dawn",
+    "clockKuwait": "Kuwait City",
+    "clockRiyadh": "Riyadh",
+    "clockWyoming": "Wyoming",
+    "opensNew": "opens in a new tab"
+  },
+  "productsPage": {
+    "label": "The timetable",
+    "titleA": "Ten products,",
+    "titleB": "by the hour.",
+    "sub": "Four enterprise platforms you can launch under your own name, and six ventures that are already live. Each one was built for a single moment of an ordinary day.",
+    "filter": "Filter the timetable",
+    "colTime": "Time",
+    "colProduct": "Product",
+    "colMoment": "Built for",
+    "colWhere": "Where",
+    "open": "Open",
+    "filmLabel": "The film",
+    "filmTitleA": "Watch the whole day",
+    "filmTitleB": "in a minute and a half.",
+    "filmSub": "One Day follows the ten products from sunrise over Kuwait City to an engineer opening a laptop somewhere it is already morning.",
+    "contactTitleA": "See one of them",
+    "contactTitleB": "working.",
+    "contactSub": "Pick a product and we will set up a walkthrough on a case that looks like yours."
+  },
+  "product": {
+    "back": "The timetable",
+    "builtFor": "Built for",
+    "category": "Category",
+    "platform": "Platform",
+    "where": "Where",
+    "live": "Live at",
+    "number": "Catalogue",
+    "does": "What it does",
+    "from": "From {domain}",
+    "visit": "Visit the live platform",
+    "demo": "Book a demo",
+    "demoTitleA": "See {name}",
+    "demoTitleB": "on your own case.",
+    "demoSub": "Tell us a little about your organisation and we will arrange a walkthrough.",
+    "prefill": "I would like a demo of {name}.",
+    "next": "Next in the day",
+    "all": "All ten products"
+  },
+  "servicesPage": {
+    "label": "Services",
+    "titleA": "Eight things we do,",
+    "titleB": "between the hours.",
+    "sub": "The engineers who build and run our own ten products also work on yours — as extra hands inside your team, or as the team.",
+    "discuss": "Talk about this",
+    "ctaTitleA": "Not sure which one it is?",
+    "ctaTitleB": "Describe the problem.",
+    "ctaSub": "Most briefs touch three of these. Tell us what needs to exist and we will work out the rest."
+  },
+  "careers": {
+    "label": "Careers",
+    "titleA": "Somewhere it is morning.",
+    "titleB": "That could be your desk.",
+    "sub": "We hire engineers, designers and specialists who work remotely, on products people use every day.",
+    "deskLabel": "Your desk, right now",
+    "whyLabel": "Why here",
+    "benefits": [
+      {
+        "title": "Career growth",
+        "body": "Clear growth paths with skill development, mentorship and real room to advance."
+      },
+      {
+        "title": "Remote-first culture",
+        "body": "Work from anywhere, on flexible hours that respect the rest of your life."
+      },
+      {
+        "title": "Global projects",
+        "body": "Work with innovative companies across industries, and on our own ten products."
+      },
+      {
+        "title": "Competitive compensation",
+        "body": "Pay that reflects your skills and your experience."
+      }
+    ],
+    "openLabel": "Open roles",
+    "noneTitle": "No open roles today.",
+    "noneBody": "The network is always open. Send your profile and we will write when something fits.",
+    "send": "Send your profile",
+    "subject": "Talent network application — Hamzah LLC",
+    "apply": "Apply"
+  },
+  "notFound": {
+    "time": "25:61",
+    "title": "That hour is not on the timetable.",
+    "body": "The page you were looking for has moved, or never existed.",
+    "cta": "Back to dawn",
+    "or": "Or go to"
   }
 }

@@ -1,42 +1,39 @@
-import {
-  IBM_Plex_Sans_Arabic,
-  Inter,
-  JetBrains_Mono,
-  Plus_Jakarta_Sans,
-} from "next/font/google";
+import { Fraunces, IBM_Plex_Sans_Arabic, Markazi_Text, Plus_Jakarta_Sans } from "next/font/google";
 
-/** Display & heading typeface — Plus Jakarta Sans (variable 200–800). */
+/** Brand sans — interface, body copy, labels. */
 export const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
   variable: "--font-jakarta",
   display: "swap",
 });
 
-/** Crisp UI & body copy — Inter. */
-export const inter = Inter({
+/**
+ * Display serif — headlines, the clock numerals, the story lines.
+ * Optical size stays on auto so large sizes get the sharp display cut.
+ */
+export const fraunces = Fraunces({
   subsets: ["latin"],
-  variable: "--font-inter",
+  style: ["normal", "italic"],
+  axes: ["opsz", "SOFT"],
+  variable: "--font-fraunces",
   display: "swap",
 });
 
-/** Technical accents, numbered indices 01–10, and status badges — JetBrains Mono. */
-export const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-geist-mono",
+/** Arabic display — a newspaper Naskh that holds its own next to Fraunces. */
+export const markazi = Markazi_Text({
+  subsets: ["arabic"],
+  variable: "--font-markazi",
   display: "swap",
   preload: false,
 });
 
-/**
- * Arabic companion — IBM Plex Sans Arabic.
- * Scoped to the Arabic unicode-range so English pages only download it when needed.
- */
+/** Arabic text and interface. */
 export const plexArabic = IBM_Plex_Sans_Arabic({
   subsets: ["arabic"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "500", "600"],
   variable: "--font-plex-arabic",
   display: "swap",
   preload: false,
 });
 
-export const fontVariables = `${jakarta.variable} ${inter.variable} ${jetbrainsMono.variable} ${plexArabic.variable}`;
+export const fontVariables = `${jakarta.variable} ${fraunces.variable} ${markazi.variable} ${plexArabic.variable}`;
