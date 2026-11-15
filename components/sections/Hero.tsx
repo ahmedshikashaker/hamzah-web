@@ -1,139 +1,170 @@
-import { HeroShowcase, type Capability } from "@/components/sections/HeroShowcase";
 import { CountUp } from "@/components/motion/CountUp";
-import { Magnetic } from "@/components/motion/Magnetic";
-import { SplitWords } from "@/components/motion/SplitWords";
+import { HeroShowreelTrigger } from "@/components/sections/HeroShowreelTrigger";
+import { HeroEcosystemLoader } from "@/components/three/HeroEcosystemLoader";
 import { Button } from "@/components/ui/Button";
-import { PlayIcon } from "@/components/ui/icons";
-import { getLocalizedProducts, getLocalizedServices, hero } from "@/lib/content";
+import { GridCrosshair } from "@/components/ui/GridCrosshair";
 import type { Locale } from "@/lib/i18n/config";
 import { getMessages } from "@/lib/i18n/messages";
+import { brandIdentity } from "@/lib/products-data";
 
 interface HeroProps {
   lang: Locale;
 }
 
 export function Hero({ lang }: HeroProps) {
-  const messages = getMessages(lang);
-  const copy = messages.hero;
-
-  const capabilities: Capability[] = [
-    ...getLocalizedServices(lang)
-      .filter((service) => service.featured)
-      .map((service) => ({
-        id: service.id,
-        title: service.title,
-        description: service.description,
-        tags: service.tags,
-        href: `/${lang}/services#${service.id}`,
-      })),
-    {
-      id: "digital-products",
-      title: copy.digitalProducts,
-      description: messages.productsPage.subtitle,
-      tags: getLocalizedProducts(lang).map((product) => product.title),
-      href: `/${lang}/products`,
-    },
-  ];
-
-  const stats = [
-    { value: hero.stats[0].value, label: copy.stats.techSpecialists },
-    { value: hero.stats[1].value, label: copy.stats.countries },
-    { value: hero.stats[2].value, label: copy.stats.firstMatch },
-    { value: hero.stats[3].value, label: copy.stats.successRate },
-  ];
-
-  const headlineWords = copy.headline.split(/\s+/).filter(Boolean).length;
+  const { hero } = getMessages(lang);
+  const isAr = lang === "ar";
 
   return (
-    <section aria-labelledby="hero-title" className="relative overflow-hidden pt-28 sm:pt-32 lg:pt-36">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <div className="grid-lines mask-radial absolute inset-0 opacity-80" />
-        <div className="absolute -top-48 start-[-12%] h-[640px] w-[640px] rounded-full bg-lavender-400/20 blur-[130px] dark:bg-lavender-400/15" />
-        <div className="absolute end-[-14%] top-[28%] h-[560px] w-[560px] rounded-full bg-gold-400/15 blur-[130px] dark:bg-gold-400/10" />
-      </div>
+    <section aria-labelledby="hero-title" className="pt-16">
+      <div className="shell">
+        <div className="relative border-x border-b border-line bg-canvas">
+          <GridCrosshair position="bottom-left" />
+          <GridCrosshair position="bottom-right" />
 
-      <div className="shell relative">
-        <div className="grid items-center gap-14 lg:grid-cols-12 lg:gap-12">
-          <div className="lg:col-span-7">
-            <p
-              className="fade-rise inline-flex items-center gap-2.5 rounded-full border border-line bg-surface/80 py-1.5 pe-4 ps-2 text-[0.85rem] font-medium text-ink-2 shadow-soft backdrop-blur"
-              style={{ "--d": "0ms" } as React.CSSProperties}
-            >
-              <span className="relative inline-flex h-5 w-5 items-center justify-center rounded-full bg-gold-400/20">
-                <span className="h-2 w-2 rounded-full bg-gold-500 animate-pulse-dot dark:bg-gold-400" />
+          {/* Row 1: Institutional Operational Telemetry Bar */}
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line bg-canvas-2 px-5 py-2.5 font-mono text-[11px] uppercase tracking-wider text-muted sm:px-8">
+            <div className="flex items-center gap-2.5">
+              <span className="inline-block h-2 w-2 bg-gold-400 animate-pulse-dot" />
+              <span className="font-semibold text-ink">
+                {isAr
+                  ? "البنية الهندسية العالمية · استوديو المنصات المؤسسية"
+                  : "GLOBAL ENGINEERING INFRASTRUCTURE & VENTURE STUDIO"}
               </span>
-              {copy.badge}
-            </p>
-
-            <h1 id="hero-title" className="display-1 mt-8 text-ink">
-              <SplitWords text={copy.headline} className="block" baseDelay={120} />
-              <span
-                className="accent-reveal mt-1 block"
-                style={{ "--d": `${180 + headlineWords * 70}ms` } as React.CSSProperties}
-              >
-                <span className="accent-underline text-plum-700 dark:text-gold-400" style={{ "--d": "1050ms" } as React.CSSProperties}>
-                  {copy.headlineAccent}
-                </span>
-              </span>
-            </h1>
-
-            <p className="fade-rise lead mt-7 max-w-xl text-muted" style={{ "--d": "520ms" } as React.CSSProperties}>
-              {copy.subheadline}
-            </p>
-
-            <div className="fade-rise mt-10 flex flex-wrap items-center gap-3" style={{ "--d": "640ms" } as React.CSSProperties}>
-              <Magnetic>
-                <Button href={hero.primaryCta.href} size="lg" arrow>
-                  {copy.startHiring}
-                </Button>
-              </Magnetic>
-              <Button
-                href={hero.secondaryCta.href}
-                size="lg"
-                variant="outline"
-                className="ps-2.5"
-                icon={null}
-              >
-                <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-ink/[0.06] text-ink transition-colors group-hover/btn:bg-gold-400 group-hover/btn:text-night-900 dark:bg-white/10">
-                  <PlayIcon size={12} className="translate-x-px rtl:-scale-x-100" />
-                </span>
-                {copy.howItWorks}
-              </Button>
+            </div>
+            <div className="hidden items-center gap-6 md:flex">
+              <span>{isAr ? "المقر الرئيسي: وايومنغ، أمريكا" : "HQ: WYOMING, USA"}</span>
+              <span aria-hidden="true" className="text-line-strong">|</span>
+              <span className="font-semibold text-accent-text">{isAr ? "تغطية +80 دولة" : "80+ COUNTRIES"}</span>
+              <span aria-hidden="true" className="text-line-strong">|</span>
+              <span>{isAr ? "ترشيح خلال 24 ساعة" : "24H DEPLOYMENT SLA"}</span>
             </div>
           </div>
 
-          <div className="lg:col-span-5">
-            <HeroShowcase
-              capabilities={capabilities}
-              labels={{
-                capabilities: copy.capabilitiesLabel,
-                explore: messages.common.explore,
-                pause: messages.common.pause,
-                play: messages.common.play,
-                show: messages.common.showSlide,
-              }}
-            />
+          {/* Row 2: 12-Column Split Architectural Hero */}
+          <div className="grid border-b border-line lg:grid-cols-12">
+            {/* Left 7 Columns: Monumental Swiss Corporate Typography */}
+            <div className="flex flex-col justify-between p-6 sm:p-10 lg:col-span-7 lg:border-e lg:border-line lg:p-14">
+              <div>
+                <div className="inline-flex items-center gap-2.5 border border-line bg-surface px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
+                  <span className="h-1.5 w-1.5 bg-plum-700 dark:bg-gold-400" />
+                  <span className="font-bold text-accent-text">00</span>
+                  <span aria-hidden="true">/</span>
+                  <span>{hero.badge}</span>
+                </div>
+
+                <h1 id="hero-title" className="display-1 mt-7 max-w-[18ch] text-ink">
+                  {isAr ? (
+                    <>
+                      ابنِ منتجك مع فريق ينجز بسرعة{" "}
+                      <span className="text-plum-700 dark:text-gold-400">ويتوسع بثبات.</span>
+                    </>
+                  ) : (
+                    <>
+                      Build your product with a team that{" "}
+                      <span className="text-plum-700 dark:text-gold-400">
+                        ships fast &amp; scales cleanly.
+                      </span>
+                    </>
+                  )}
+                </h1>
+
+                <p className="lead mt-6 max-w-2xl text-muted">
+                  {isAr
+                    ? "منصات برمجية جاهزة للإطلاق وأفضل المواهب التقنية حول العالم. تدمج شركة حمزة (Hamzah LLC) نخبة أفضل 3% من المهندسين ضمن فرق الشركات خلال 24 ساعة، وتطوّر أنظمة مؤسسية تعمل فعلياً في أمريكا وأوروبا والخليج."
+                    : "Ready-to-launch platforms & elite remote talent. Hamzah LLC embeds top-3% vetted engineers into enterprise teams within 24 hours and builds production-grade software ecosystems deployed across the US, Europe, and the GCC."}
+                </p>
+              </div>
+
+              {/* Action Matrix */}
+              <div className="mt-10 border-t border-line pt-8">
+                <div className="flex flex-wrap items-center gap-3">
+                  <Button href="#contact" size="lg" arrow>
+                    {hero.startHiring}
+                  </Button>
+                  <Button href={`/${lang}/products`} variant="outline" size="lg" arrow>
+                    {hero.exploreProducts}
+                  </Button>
+                  <HeroShowreelTrigger
+                    label={isAr ? "مشاهدة العرض التنفيذي" : "Executive Briefing"}
+                  />
+                </div>
+
+                {/* Operational Guarantees */}
+                <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-[11px] uppercase tracking-wider text-muted">
+                  <span>
+                    <span className="text-accent-text">■</span>{" "}
+                    {isAr ? "قبول أعلى 3% فقط" : "TOP 3% VETTING"}
+                  </span>
+                  <span>
+                    <span className="text-accent-text">■</span>{" "}
+                    {isAr ? "تداخل زمني +4 ساعات" : "4+ HRS OVERLAP"}
+                  </span>
+                  <span>
+                    <span className="text-accent-text">■</span>{" "}
+                    {isAr ? "10 منصات جاهزة وحية" : "10 LIVE & ENTERPRISE PLATFORMS"}
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {/* Right 5 Columns: Real 3D World Globe Map on Official Aubergine Stage */}
+            <div className="relative flex min-h-[410px] flex-col justify-between bg-[#120c19] text-[#f6f1fb] lg:col-span-5 lg:min-h-[550px]">
+              {/* Top Cartographic Coordinate Strip */}
+              <div className="relative z-10 flex items-center justify-between border-b border-[#2f213f] bg-[#170f20] px-5 py-3 font-mono text-[10px] tracking-[0.14em] text-lavender-300 uppercase">
+                <span>{isAr ? "خريطة العالم التفاعلية · اسحب للتدوير" : "WORLD MAP · DRAG TO EXPLORE"}</span>
+                <span className="inline-flex items-center gap-1.5 text-gold-300">
+                  <span className="h-1.5 w-1.5 bg-gold-400" />
+                  80+ COUNTRIES
+                </span>
+              </div>
+
+              {/* Interactive Real World 3D Continent Map */}
+              <div className="relative flex-1 min-h-[310px]">
+                <HeroEcosystemLoader />
+              </div>
+
+              {/* Bottom Regional Hub Telemetry Readout */}
+              <div className="relative z-10 grid grid-cols-3 divide-x divide-[#2f213f] border-t border-[#2f213f] bg-[#170f20] font-mono text-[10px] uppercase">
+                <div className="p-3.5">
+                  <span className="block text-lavender-300">NORTH AMERICA</span>
+                  <span className="mt-1 block font-bold text-gold-300">WYOMING · HQ</span>
+                </div>
+                <div className="p-3.5">
+                  <span className="block text-lavender-300">GCC &amp; MENA</span>
+                  <span className="mt-1 block font-bold text-white">RIYADH · KUWAIT · DUBAI</span>
+                </div>
+                <div className="p-3.5">
+                  <span className="block text-lavender-300">EUROPE &amp; APAC</span>
+                  <span className="mt-1 block font-bold text-white">LONDON · FRANKFURT · SG</span>
+                </div>
+              </div>
+            </div>
           </div>
+
+          {/* Row 3: 5-Column Swiss Metrics Ledger */}
+          <dl className="grid grid-cols-2 divide-x divide-y divide-line sm:grid-cols-3 lg:grid-cols-5 lg:divide-y-0">
+            {brandIdentity.metrics.map((metric, idx) => (
+              <div
+                key={metric.value}
+                className={`flex flex-col justify-between bg-canvas p-6 transition-colors hover:bg-surface sm:p-7 ${
+                  idx === 4 ? "col-span-2 sm:col-span-1" : ""
+                }`}
+              >
+                <div className="flex items-center justify-between font-mono text-[11px] text-muted">
+                  <span className="font-bold text-accent-text">0{idx + 1}</span>
+                  <span className="uppercase">{metric.sublabel[lang]}</span>
+                </div>
+                <dd className="mt-5 font-[family-name:var(--font-jakarta)] text-3xl font-bold tracking-[-0.04em] text-ink tabular sm:text-4xl">
+                  <CountUp value={metric.value} duration={1.8} />
+                </dd>
+                <dt className="mt-2 text-xs font-medium leading-snug text-muted">
+                  {metric.label[lang]}
+                </dt>
+              </div>
+            ))}
+          </dl>
         </div>
-
-        <dl
-          className="fade-rise mt-16 grid grid-cols-2 border-t border-line sm:mt-20 lg:mt-24 lg:grid-cols-4"
-          style={{ "--d": "820ms" } as React.CSSProperties}
-        >
-          {stats.map((stat, i) => (
-            <div
-              key={stat.label}
-              className={`flex flex-col-reverse gap-2 py-8 lg:py-10 ${i % 2 === 1 ? "border-s border-line ps-6" : ""} ${
-                i >= 2 ? "border-t border-line lg:border-t-0" : ""
-              } ${i === 2 ? "lg:border-s lg:ps-8" : ""} ${i > 0 ? "lg:ps-8" : ""}`}
-            >
-              <dt className="text-sm font-medium text-muted">{stat.label}</dt>
-              <dd className="text-[clamp(2.25rem,1.6rem+2.4vw,3.4rem)] font-extrabold leading-none tracking-[-0.045em] text-ink">
-                <CountUp value={stat.value} />
-              </dd>
-            </div>
-          ))}
-        </dl>
       </div>
     </section>
   );

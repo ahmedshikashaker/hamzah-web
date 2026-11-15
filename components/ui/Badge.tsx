@@ -8,10 +8,10 @@ interface BadgeProps {
 }
 
 const variants = {
-  default: "bg-ink/[0.05] text-ink-2 ring-1 ring-inset ring-line",
-  accent: "bg-plum-700/[0.07] text-accent-text ring-1 ring-inset ring-plum-700/15 dark:bg-gold-400/10 dark:ring-gold-400/20",
-  outline: "text-ink-2 ring-1 ring-inset ring-line-strong",
-  inverse: "bg-white/[0.07] text-white/80 ring-1 ring-inset ring-white/12",
+  default: "border border-line bg-canvas-2 text-ink-2",
+  accent: "border border-ink bg-ink text-canvas",
+  outline: "border border-line-strong text-ink-2",
+  inverse: "border border-[#27272a] bg-[#131418] text-white/85",
 };
 
 const sizes = {
@@ -19,10 +19,10 @@ const sizes = {
   md: "px-3.5 py-1.5 text-[0.8rem]",
 };
 
-/** Compact tag for tech stacks, categories and metadata. */
+/** Architectural sharp tag for tech stacks, categories and metadata. */
 export function Badge({ children, variant = "default", size = "sm", className = "" }: BadgeProps) {
   return (
-    <span className={`inline-flex items-center gap-1.5 rounded-full font-medium ${variants[variant]} ${sizes[size]} ${className}`}>
+    <span className={`inline-flex items-center gap-1.5 rounded-[2px] font-mono font-medium ${variants[variant]} ${sizes[size]} ${className}`}>
       {children}
     </span>
   );

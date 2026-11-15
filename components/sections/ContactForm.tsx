@@ -39,11 +39,20 @@ interface ContactFormProps {
 }
 
 /** Lead form → POST /api/contact (SMTP). Validation and payload match the API contract. */
-export function ContactForm({ lang, copy, defaultServiceType = "", defaultMessage = "", productName }: ContactFormProps) {
+export function ContactForm({
+  lang,
+  copy,
+  defaultServiceType = "",
+  defaultMessage = "",
+  productName,
+}: ContactFormProps) {
   const formRef = useRef<HTMLFormElement>(null);
   const resetTimer = useRef<number | undefined>(undefined);
 
-  const initialData = useMemo(() => createInitialData(defaultServiceType, defaultMessage), [defaultServiceType, defaultMessage]);
+  const initialData = useMemo(
+    () => createInitialData(defaultServiceType, defaultMessage),
+    [defaultServiceType, defaultMessage],
+  );
   const [data, setData] = useState<FormData>(initialData);
   const [errors, setErrors] = useState<Partial<FormData>>({});
   const [sent, setSent] = useState(false);
@@ -108,7 +117,9 @@ export function ContactForm({ lang, copy, defaultServiceType = "", defaultMessag
     }
   };
 
-  const onChange = (event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+  const onChange = (
+    event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>,
+  ) => {
     const name = event.target.name as FieldName;
     const value = event.target.value;
     setData((previous) => ({ ...previous, [name]: value }));
@@ -126,11 +137,16 @@ export function ContactForm({ lang, copy, defaultServiceType = "", defaultMessag
 
   return (
     <div className="relative">
+      <div className="mb-6 flex items-center justify-between border-b border-line pb-3 font-mono text-[11px] uppercase tracking-wider text-muted">
+        <span>ENGAGEMENT INTAKE // SLA &lt; 24H</span>
+        <span>WYOMING · GCC</span>
+      </div>
+
       {productName ? (
-        <div className="mb-7 flex items-center gap-3 rounded-2xl border border-gold-400/30 bg-gold-400/10 px-4 py-3">
-          <span className="h-2 w-2 shrink-0 rounded-full bg-gold-500 animate-pulse-dot" />
+        <div className="mb-6 flex items-center gap-3 rounded-[2px] border border-primary bg-accent-soft px-4 py-3">
+          <span className="h-2 w-2 shrink-0 bg-emerald-500" />
           <p className="text-sm text-ink">
-            {copy.bookingFor} <span className="font-semibold">{productName}</span>
+            {copy.bookingFor} <span className="font-bold">{productName}</span>
           </p>
         </div>
       ) : null}
@@ -140,28 +156,29 @@ export function ContactForm({ lang, copy, defaultServiceType = "", defaultMessag
           <m.div
             key="sent"
             role="status"
-            initial={{ opacity: 0, y: 16, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.5, ease: EASE_OUT_EXPO }}
-            className="flex min-h-[460px] flex-col items-center justify-center text-center"
+            transition={{ duration: 0.4, ease: EASE_OUT_EXPO }}
+            className="flex min-h-[420px] flex-col items-center justify-center border border-line bg-canvas p-8 text-center"
           >
-            <span className="bg-brand-card relative inline-flex h-20 w-20 items-center justify-center rounded-full ring-8 ring-gold-400/15">
-              <svg width="34" height="34" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <span className="inline-flex h-16 w-16 items-center justify-center rounded-[2px] border border-primary bg-primary text-on-primary">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <m.path
                   d="M5 12.5l4.2 4.2L19 7"
-                  stroke="#FFB951"
+                  stroke="currentColor"
                   strokeWidth="2.4"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
+                  strokeLinecap="square"
                   initial={{ pathLength: 0 }}
                   animate={{ pathLength: 1 }}
-                  transition={{ duration: 0.7, delay: 0.2, ease: EASE_OUT_EXPO }}
+                  transition={{ duration: 0.6, delay: 0.15, ease: EASE_OUT_EXPO }}
                 />
               </svg>
             </span>
-            <h3 className="mt-7 text-2xl font-bold tracking-[-0.02em] text-ink">{copy.sentTitle}</h3>
-            <p className="mt-3 max-w-sm text-muted">{productName ? copy.sentBodyProduct : copy.sentBody}</p>
+            <h3 className="mt-6 text-2xl font-bold tracking-[-0.02em] text-ink">{copy.sentTitle}</h3>
+            <p className="mt-2.5 max-w-sm text-sm text-muted">
+              {productName ? copy.sentBodyProduct : copy.sentBody}
+            </p>
           </m.div>
         ) : (
           <m.form
@@ -169,10 +186,10 @@ export function ContactForm({ lang, copy, defaultServiceType = "", defaultMessag
             ref={formRef}
             onSubmit={submit}
             noValidate
-            initial={{ opacity: 0, y: 12 }}
+            initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.45, ease: EASE_OUT_EXPO }}
+            transition={{ duration: 0.4, ease: EASE_OUT_EXPO }}
             className="space-y-5"
           >
             <div className="grid gap-5 sm:grid-cols-2">
@@ -227,7 +244,14 @@ export function ContactForm({ lang, copy, defaultServiceType = "", defaultMessag
             />
 
             <div className="pt-2">
-              <Button type="submit" size="lg" className="w-full" disabled={submitting} arrow={!submitting} aria-busy={submitting}>
+              <Button
+                type="submit"
+                size="lg"
+                className="w-full"
+                disabled={submitting}
+                arrow={!submitting}
+                aria-busy={submitting}
+              >
                 {submitting ? (
                   <>
                     <span
@@ -251,7 +275,7 @@ export function ContactForm({ lang, copy, defaultServiceType = "", defaultMessag
                   initial={{ opacity: 0, height: 0 }}
                   animate={{ opacity: 1, height: "auto" }}
                   exit={{ opacity: 0, height: 0 }}
-                  className="overflow-hidden rounded-xl border border-red-500/25 bg-red-500/[0.07] px-4 py-3 text-sm text-red-700 dark:text-red-300"
+                  className="overflow-hidden rounded-[2px] border border-red-500/40 bg-red-500/10 px-4 py-3 text-sm text-red-700 dark:text-red-300"
                 >
                   {submitError}
                 </m.p>

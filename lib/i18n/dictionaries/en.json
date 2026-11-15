@@ -27,163 +27,161 @@
     "showSlide": "Show"
   },
   "hero": {
-    "badge": "Trusted by 100+ Companies",
-    "headline": "Build Your Dream Team with",
-    "headlineAccent": "Elite Remote Talent",
-    "subheadline": "Access 1,000+ pre-vetted engineers from 80+ countries. Scale faster with talent that matches your time zone, tech stack, and culture.",
-    "startHiring": "Start Hiring",
+    "badge": "Global Remote Talent · Software House · Venture Studio",
+    "headline": "Build your product with a team that",
+    "headlineAccent": "ships fast & scales cleanly.",
+    "subheadline": "Build your product with a team that ships fast and scales cleanly. Ready-to-launch platforms & elite remote talent.",
+    "startHiring": "Hire Elite Talent in 24h",
+    "exploreProducts": "Explore 10 Products",
+    "watchShowreel": "Watch Full Showreel with Sound (1:25)",
     "howItWorks": "How It Works",
     "stats": {
-      "techSpecialists": "Tech Specialists",
-      "countries": "Countries",
-      "firstMatch": "First Match",
-      "successRate": "Success Rate"
+      "techSpecialists": "Pre-Vetted Engineers",
+      "countries": "Countries (4+h Overlap)",
+      "firstMatch": "First Candidate Match",
+      "successRate": "Client Success Rate",
+      "flagshipProducts": "Flagship Platforms"
     },
-    "capabilitiesLabel": "Capabilities",
-    "digitalProducts": "Digital Products"
+    "capabilitiesLabel": "Ecosystem",
+    "digitalProducts": "10 Flagship Platforms"
   },
   "trustedBy": {
-    "title": "Trusted by innovative companies",
-    "subtitle": "From fast-growing startups to established brands, teams rely on Hamzah LLC to deliver with speed and quality."
+    "title": "Trusted by Burgan Bank, Basathalak, TaaleemX, KashNow & 100+ Global Enterprises",
+    "subtitle": "From sovereign banks and GCC conglomerates to hyper-growth startups, engineering leaders trust Hamzah LLC to ship mission-critical software."
   },
   "proofStrip": {
     "badge": "Proven Outcomes",
-    "title": "Results teams can measure from week one",
-    "subtitle": "A hiring process built for speed, clarity, and long-term fit across product and engineering roles.",
-    "note": "From role brief to first interview in as little as 2 days.",
-    "cta": "Explore Services"
+    "title": "Engineered for speed, clarity, and scale from day one",
+    "subtitle": "Whether embedding top 3% remote specialists into your squad or deploying a ready-to-launch platform, velocity comes standard.",
+    "note": "From architecture brief to first matched candidate in 24 hours.",
+    "cta": "Explore 8 Core Services"
   },
   "howItWorks": {
-    "badge": "Simple Process",
-    "title": "How It Works"
+    "badge": "4-Step Delivery & Hiring OS",
+    "title": "From Brief to Production at Velocity"
   },
   "whyHamzah": {
-    "badge": "Why Choose Us",
-    "title": "Why Hamzah LLC"
+    "badge": "The Hamzah Standard",
+    "title": "Why Global Leaders Choose Hamzah LLC"
   },
   "servicesSection": {
-    "badge": "Our Services",
-    "title": "What We Offer",
-    "viewAll": "View All Services"
+    "badge": "8 Core Engineering Capabilities",
+    "title": "Full-Spectrum Software House & Talent Engine",
+    "subtitle": "Interactive engineering capabilities spanning senior remote squads, cloud infrastructure, product design, and production AI.",
+    "viewAll": "View All 8 Services"
   },
   "productsSection": {
-    "badge": "Products",
-    "title": "Our Products",
+    "badge": "10-Product Ecosystem",
+    "title": "Ready-to-Launch Platforms & Live Ventures",
+    "subtitle": "4 battle-tested enterprise foundations and 6 live flagship ventures engineered for MENA, GCC, and global markets.",
+    "viewAll": "Explore All 10 Platforms",
     "viewDetails": "View Details",
-    "bookDemo": "Book Demo"
+    "visitLive": "Visit Live Platform",
+    "bookDemo": "Book a Demo"
   },
   "testimonials": {
-    "badge": "Testimonials",
-    "title": "What Our Clients Say"
+    "badge": "Executive Endorsements",
+    "title": "What CTOs & Founders Say"
   },
   "contact": {
-    "badge": "Get Started",
-    "title": "Ready to Scale Your Team?",
-    "subtitle": "",
+    "badge": "Book Consultation or Demo",
+    "title": "Build Your Dream Team or Launch Your Platform Today",
+    "subtitle": "Tell us whether you need pre-vetted engineers in 24 hours, custom software engineering, or a tailored walkthrough of any of our 10 platforms.",
     "infoTitle": "Contact Information",
-    "followUs": "Follow Us",
+    "followUs": "Official Channels",
     "email": "Email",
     "phone": "Phone",
-    "location": "Location",
+    "location": "Headquarters",
     "fullName": "Full Name",
     "namePlaceholder": "John Doe",
-    "emailLabel": "Email",
+    "emailLabel": "Work Email",
     "emailPlaceholder": "john@company.com",
     "company": "Company",
     "companyPlaceholder": "Company Inc.",
-    "serviceType": "Service Type",
+    "serviceType": "Engagement Type",
     "select": "Select...",
-    "message": "Message",
-    "messagePlaceholder": "Tell us about your project...",
-    "sendMessage": "Send Message",
+    "message": "Project or Demo Brief",
+    "messagePlaceholder": "Tell us about your team needs, target timeline, or which platform you'd like to demo...",
+    "sendMessage": "Book Consultation",
     "sendingMessage": "Sending...",
-    "sendError": "Could not send your message. Please try again or email us directly.",
-    "requestProductDemo": "Request Product Demo",
-    "sentTitle": "Message Sent!",
-    "sentBody": "We will get back to you within 24 hours.",
-    "sentBodyProduct": "Our product team will contact you with demo slots shortly.",
-    "bookingFor": "Booking demo for",
+    "sendError": "Could not send your message. Please try again or email us directly at info@hamzahllc.com.",
+    "requestProductDemo": "Request Live Demo",
+    "sentTitle": "Request Confirmed!",
+    "sentBody": "Our engineering leadership will respond within 24 hours.",
+    "sentBodyProduct": "Our product specialists will reach out shortly with tailored live demo slots.",
+    "bookingFor": "Booking walkthrough for",
     "serviceOptions": [
-      {
-        "value": "Product Demo",
-        "label": "Product Demo"
-      },
-      {
-        "value": "Staff Augmentation",
-        "label": "Staff Augmentation"
-      },
-      {
-        "value": "Software Development",
-        "label": "Software Development"
-      },
-      {
-        "value": "UI/UX Design",
-        "label": "UI/UX Design"
-      },
-      {
-        "value": "Cloud & DevOps",
-        "label": "Cloud & DevOps"
-      },
-      {
-        "value": "AI & Automation",
-        "label": "AI & Automation"
-      },
-      {
-        "value": "Other",
-        "label": "Other"
-      }
+      { "value": "Product Demo", "label": "Product Demo (01–10 Suite)" },
+      { "value": "Staff Augmentation", "label": "Staff Augmentation (24h Match)" },
+      { "value": "Software Development", "label": "Software Development" },
+      { "value": "UI/UX Design", "label": "UI/UX Design & Systems" },
+      { "value": "Cloud & DevOps", "label": "Cloud & DevOps" },
+      { "value": "AI & Automation", "label": "AI & Automation" },
+      { "value": "Branding & Design", "label": "Branding & Design" },
+      { "value": "Quality Assurance", "label": "Quality Assurance" },
+      { "value": "Tech Consultancy", "label": "Tech Consultancy" },
+      { "value": "Other", "label": "Other" }
     ],
     "required": "Required",
     "invalidEmail": "Invalid email"
   },
   "servicesPage": {
-    "badge": "What We Do",
-    "title": "Our Services",
-    "subtitle": "Comprehensive solutions to drive your business forward. From talent acquisition to full-cycle development.",
-    "ctaText": "Ready to get started? Contact us today to discuss how we can help transform your business.",
-    "ctaButton": "Get in Touch",
+    "badge": "8 Core Capabilities",
+    "title": "Engineering, Design & AI Services",
+    "subtitle": "From 24-hour staff augmentation with top 3% engineers to turnkey cloud architecture, design systems, and AI automation.",
+    "ctaText": "Ready to accelerate your engineering roadmap? Book a technical discovery call today.",
+    "ctaButton": "Book Technical Consultation",
     "discuss": "Discuss this service",
-    "jumpTo": "Jump to a service"
+    "jumpTo": "Jump to capability"
   },
   "productsPage": {
-    "badge": "Software Products",
-    "title": "Our Products",
-    "subtitle": "Production-ready platforms for retention, people operations, sales, and education.",
-    "contactBadge": "Book Product Demo",
-    "contactTitle": "Need Help Choosing The Right Product?",
-    "contactSubtitle": "Tell us what you need and we will recommend the best fit, then run a focused product walkthrough."
+    "badge": "The 10-Product Portfolio",
+    "title": "Enterprise Foundations & Live Flagship Ventures",
+    "subtitle": "Explore all 10 production platforms built by Hamzah LLC — from Apple Wallet Loyalty, HRMS, CRM, and LMS to Bambini, Wasal, PetLife, SARJ, ZaCircle, and King Wash KW.",
+    "partATitle": "Part A · Core Enterprise Foundations (01–04)",
+    "partASubtitle": "White-label, battle-tested enterprise systems customizable to your brand, infrastructure, and security posture.",
+    "partBTitle": "Part B · Live Flagship Ventures (05–10)",
+    "partBSubtitle": "Category-defining SaaS and consumer ecosystems actively powering organizations and families across Saudi Arabia, Kuwait, the GCC, and beyond.",
+    "quickJump": "Quick-Jump Index",
+    "filterLabel": "Filter Portfolio",
+    "showreelEyebrow": "Interactive Ecosystem Showreel",
+    "showreelTitle": "Watch All 10 Platforms in Motion",
+    "contactBadge": "Book a Tailored Demo",
+    "contactTitle": "Ready to Deploy or Customize Any of Our 10 Platforms?",
+    "contactSubtitle": "Tell us your operational goals and we will run a personalized live walkthrough with architecture and deployment timelines."
   },
   "productDetails": {
-    "backToProducts": "Back to Products",
-    "bookDemo": "Book Demo",
-    "exploreMore": "Explore More Products",
-    "whatYouGet": "What You Get",
-    "walkthroughBadge": "Personalized Walkthrough",
-    "walkthroughTitlePrefix": "See",
-    "walkthroughTitleSuffix": "in your own business context",
-    "walkthroughSubtitle": "We tailor the demo to your use case, workflows, and team structure.",
-    "bookProductDemo": "Book",
+    "backToProducts": "Back to All 10 Products",
+    "bookDemo": "Book a Demo",
+    "visitLive": "Launch Live Platform",
+    "exploreMore": "Explore More Platforms",
+    "whatYouGet": "Core Capabilities & Architecture",
+    "walkthroughBadge": "Personalized Live Demo",
+    "walkthroughTitlePrefix": "Experience",
+    "walkthroughTitleSuffix": "tailored to your organization",
+    "walkthroughSubtitle": "Our product architects configure every walkthrough around your exact workflows, compliance rules, and branding.",
+    "bookProductDemo": "Book Demo for",
     "contactBadge": "Book Product Demo",
     "contactTitlePrefix": "Book a",
-    "contactTitleSuffix": "Demo",
-    "contactSubtitle": "Share your use case and we will run a focused walkthrough with implementation guidance.",
-    "prefilledMessage": "Hi Hamzah team,\nI want to book a live demo for {product}. Please share your available slots and setup details."
+    "contactTitleSuffix": "Walkthrough",
+    "contactSubtitle": "Share your requirements and our team will schedule a focused live demonstration.",
+    "prefilledMessage": "Hi Hamzah LLC team,\nI would like to book a live demo and technical walkthrough for {product}. Please share your available slots."
   },
   "careersPage": {
-    "badge": "Join Our Team",
-    "title": "Build Your Career With Us",
-    "subtitle": "Discover exciting career opportunities at Hamzah LLC and be part of our growing team of talented professionals."
+    "badge": "Join the Top 3%",
+    "title": "Build Global Products From Anywhere",
+    "subtitle": "Join 1,000+ senior engineers, product designers, and AI specialists shipping category-defining software across 80+ countries."
   },
   "careersContent": {
     "openPositionsBadge": "Open Positions",
     "currentOpenings": "Current Openings",
-    "searchPlaceholder": "Search jobs...",
-    "noOpenPositions": "No open positions",
-    "noOpenPositionsMsg": "Check back later or send us your resume.",
-    "whyJoinBadge": "Why Join Us",
-    "whyJoinTitle": "Why Hamzah LLC?",
-    "sendResume": "Send your resume",
-    "resumeSubject": "Career application",
+    "searchPlaceholder": "Search roles...",
+    "noOpenPositions": "Talent Network Always Open",
+    "noOpenPositionsMsg": "Submit your profile to join our pre-vetted global engineering network for upcoming client and venture squads.",
+    "whyJoinBadge": "Why Join Hamzah",
+    "whyJoinTitle": "Engineered for Builders",
+    "sendResume": "Submit Your Engineering Profile",
+    "resumeSubject": "Talent Network Application — Hamzah LLC",
     "noResults": "No roles match your search."
   },
   "notFound": {
@@ -194,17 +192,17 @@
     "orExplore": "Or explore"
   },
   "footer": {
-    "ctaBadge": "Ready To Build",
+    "ctaBadge": "Ready To Build & Scale",
     "ctaTitle": "Build your product with a team that ships fast and scales cleanly",
-    "ctaSubtitle": "Tell us your goals and we will map the right talent, timeline, and delivery model for your business.",
-    "ctaPrimary": "Book Consultation",
-    "ctaSecondary": "Explore Products",
-    "quickLinks": "Quick Links",
-    "contactUs": "Contact Us",
-    "getInTouch": "Get in Touch",
+    "ctaSubtitle": "Hire top 3% remote engineers in 24 hours or launch a battle-tested platform from our 10-product ecosystem.",
+    "ctaPrimary": "Book a Consultation",
+    "ctaSecondary": "Explore All 10 Products",
+    "quickLinks": "Navigation",
+    "contactUs": "Official Contact",
+    "getInTouch": "Start a Conversation",
     "privacyPolicy": "Privacy Policy",
     "termsOfService": "Terms of Service",
     "allRightsReserved": "All rights reserved.",
-    "tagline": "Hamzah LLC connects companies with top tech talent from around the world, making remote hiring simple and effective."
+    "tagline": "Elite Global Remote Talent Platform, Software House, and Venture Studio connecting companies with top-tier engineers and ready-to-launch platforms."
   }
 }

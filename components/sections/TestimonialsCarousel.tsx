@@ -39,114 +39,114 @@ export function TestimonialsCarousel({ items, labels }: TestimonialsCarouselProp
   const go = (delta: number) => setSlide(([i]) => [(i + delta + count) % count, delta]);
 
   return (
-    <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-      <div className="flex flex-col lg:col-span-4">
-        <Reveal distance={12}>
-          <Eyebrow index="05">{labels.badge}</Eyebrow>
-        </Reveal>
-        <Reveal delay={0.06}>
-          <h2 id="testimonials-title" className="display-2 mt-5 text-ink">
-            {labels.title}
-          </h2>
-        </Reveal>
+    <div className="grid lg:grid-cols-12">
+      {/* Left 4-Col Executive Endorsements Index */}
+      <div className="flex flex-col justify-between border-b border-line p-6 sm:p-10 lg:col-span-4 lg:border-b-0 lg:border-e lg:p-14">
+        <div>
+          <Reveal distance={12}>
+            <Eyebrow index="06">{labels.badge}</Eyebrow>
+          </Reveal>
+          <Reveal delay={0.06}>
+            <h2 id="testimonials-title" className="display-2 mt-4 text-ink">
+              {labels.title}
+            </h2>
+          </Reveal>
+        </div>
 
-        <Reveal delay={0.12} className="mt-10 lg:mt-auto">
-          <div className="flex items-center gap-3">
+        <Reveal delay={0.12} className="mt-10 border-t border-line pt-6">
+          <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={() => go(-1)}
               aria-label={labels.previous}
-              className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-line-strong text-ink transition-[background-color,border-color,color] duration-300 hover:border-primary hover:bg-primary hover:text-on-primary"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-[2px] border border-line bg-surface text-ink transition-colors hover:border-primary hover:bg-primary hover:text-on-primary"
             >
-              <ArrowRightIcon size={18} className="rotate-180 rtl:rotate-0" />
+              <ArrowRightIcon size={16} className="rotate-180 rtl:rotate-0" />
             </button>
             <button
               type="button"
               onClick={() => go(1)}
               aria-label={labels.next}
-              className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-line-strong text-ink transition-[background-color,border-color,color] duration-300 hover:border-primary hover:bg-primary hover:text-on-primary"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-[2px] border border-line bg-surface text-ink transition-colors hover:border-primary hover:bg-primary hover:text-on-primary"
             >
-              <ArrowRightIcon size={18} className="rtl:rotate-180" />
+              <ArrowRightIcon size={16} className="rtl:rotate-180" />
             </button>
-            <span className="ms-3 font-mono text-sm text-muted" aria-live="polite">
+            <span className="ms-3 font-mono text-xs font-semibold text-muted tabular" aria-live="polite">
               <span className="text-ink">{pad(index + 1)}</span> / {pad(count)}
             </span>
           </div>
-          <div className="mt-6 h-px w-full max-w-[220px] overflow-hidden bg-line-strong">
+          <div className="mt-5 h-[2px] w-full max-w-[220px] overflow-hidden bg-line">
             {autoplay ? (
               <span
                 key={index}
                 onAnimationEnd={() => go(1)}
-                className="block h-full origin-left bg-gold-400 rtl:origin-right"
-                style={{ animation: `progress-fill ${SLIDE_MS}ms linear forwards`, animationPlayState: running ? "running" : "paused" }}
+                className="block h-full origin-left bg-primary rtl:origin-right"
+                style={{
+                  animation: `progress-fill ${SLIDE_MS}ms linear forwards`,
+                  animationPlayState: running ? "running" : "paused",
+                }}
               />
             ) : null}
           </div>
         </Reveal>
       </div>
 
-      <Reveal className="lg:col-span-8" delay={0.1}>
-        <div
-          className="relative overflow-hidden rounded-[32px] border border-line bg-surface p-7 shadow-lift sm:p-12 lg:p-14"
-          onPointerEnter={() => setHovering(true)}
-          onPointerLeave={() => setHovering(false)}
-          onFocus={() => setFocused(true)}
-          onBlur={(event) => {
-            if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setFocused(false);
-          }}
-        >
-          <div aria-hidden="true" className="absolute -end-24 -top-24 h-72 w-72 rounded-full bg-lavender-400/15 blur-[90px]" />
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 48 36"
-            className="relative h-10 w-14 text-gold-400 sm:h-12 sm:w-16 rtl:-scale-x-100"
-            fill="currentColor"
-          >
-            <path d="M0 36V22.4C0 9.9 6.4 2.2 19.2 0l2 4.6C14.6 6.4 11.4 10.3 11 16h8.8v20H0zm26.4 0V22.4C26.4 9.9 32.8 2.2 45.6 0l2 4.6C41 6.4 37.8 10.3 37.4 16h8.8v20H26.4z" />
-          </svg>
-
-          <div className="relative mt-8 min-h-[16rem] sm:min-h-[15rem]">
-            <AnimatePresence mode="wait" initial={false} custom={direction}>
-              <m.figure
-                key={index}
-                custom={direction}
-                variants={{
-                  enter: (d: number) => ({ opacity: 0, x: 48 * d * sign }),
-                  center: { opacity: 1, x: 0 },
-                  exit: (d: number) => ({ opacity: 0, x: -48 * d * sign }),
-                }}
-                initial="enter"
-                animate="center"
-                exit="exit"
-                transition={{ duration: 0.55, ease: EASE_OUT_EXPO }}
-                drag={count > 1 ? "x" : false}
-                dragConstraints={{ left: 0, right: 0 }}
-                dragElastic={0.16}
-                onDragEnd={(_, info) => {
-                  if (info.offset.x < -70) go(sign);
-                  else if (info.offset.x > 70) go(-sign);
-                }}
-                className="cursor-grab touch-pan-y active:cursor-grabbing"
-              >
-                <blockquote className="text-[clamp(1.3rem,1rem+1.25vw,2rem)] font-medium leading-[1.45] tracking-[-0.02em] text-ink">
-                  {current.quote}
-                </blockquote>
-                <figcaption className="mt-10 flex items-center gap-4 border-t border-line pt-7">
-                  <span className="bg-brand-card relative inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-full text-sm font-bold text-white ring-2 ring-gold-400/70 ring-offset-2 ring-offset-surface">
-                    {current.avatar}
-                  </span>
-                  <span>
-                    <span className="block font-semibold text-ink">{current.author}</span>
-                    <span className="block text-sm text-muted">
-                      {current.role}, {current.company}
-                    </span>
-                  </span>
-                </figcaption>
-              </m.figure>
-            </AnimatePresence>
-          </div>
+      {/* Right 8-Col Statement Panel */}
+      <div
+        className="flex flex-col justify-between bg-surface p-6 sm:p-10 lg:col-span-8 lg:p-14"
+        onPointerEnter={() => setHovering(true)}
+        onPointerLeave={() => setHovering(false)}
+        onFocus={() => setFocused(true)}
+        onBlur={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setFocused(false);
+        }}
+      >
+        <div className="flex items-center justify-between border-b border-line pb-4 font-mono text-[11px] uppercase tracking-wider text-muted">
+          <span>CLIENT RECORD // {pad(index + 1)}</span>
+          <span>{current.company}</span>
         </div>
-      </Reveal>
+
+        <div className="relative my-8 min-h-[14rem]">
+          <AnimatePresence mode="wait" initial={false} custom={direction}>
+            <m.figure
+              key={index}
+              custom={direction}
+              variants={{
+                enter: (d: number) => ({ opacity: 0, x: 36 * d * sign }),
+                center: { opacity: 1, x: 0 },
+                exit: (d: number) => ({ opacity: 0, x: -36 * d * sign }),
+              }}
+              initial="enter"
+              animate="center"
+              exit="exit"
+              transition={{ duration: 0.45, ease: EASE_OUT_EXPO }}
+              drag={count > 1 ? "x" : false}
+              dragConstraints={{ left: 0, right: 0 }}
+              dragElastic={0.14}
+              onDragEnd={(_, info) => {
+                if (info.offset.x < -70) go(sign);
+                else if (info.offset.x > 70) go(-sign);
+              }}
+              className="cursor-grab touch-pan-y active:cursor-grabbing"
+            >
+              <blockquote className="text-[clamp(1.25rem,1rem+1.15vw,1.9rem)] font-medium leading-[1.45] tracking-[-0.02em] text-ink">
+                “{current.quote}”
+              </blockquote>
+              <figcaption className="mt-10 flex items-center gap-4 border-t border-line pt-6">
+                <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[2px] border border-primary bg-primary font-mono text-xs font-bold text-on-primary">
+                  {current.avatar}
+                </span>
+                <span>
+                  <span className="block font-bold text-ink">{current.author}</span>
+                  <span className="block font-mono text-xs text-muted">
+                    {current.role} · {current.company}
+                  </span>
+                </span>
+              </figcaption>
+            </m.figure>
+          </AnimatePresence>
+        </div>
+      </div>
     </div>
   );
 }

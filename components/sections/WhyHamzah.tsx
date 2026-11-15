@@ -3,6 +3,7 @@ import { CountUp } from "@/components/motion/CountUp";
 import { Reveal } from "@/components/motion/Reveal";
 import { Stagger, StaggerItem } from "@/components/motion/Stagger";
 import { SelectivityGrid } from "@/components/sections/SelectivityGrid";
+import { GridCrosshair } from "@/components/ui/GridCrosshair";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { getLocalizedWhyHamzah } from "@/lib/content";
 import type { Locale } from "@/lib/i18n/config";
@@ -17,72 +18,86 @@ export function WhyHamzah({ lang }: WhyHamzahProps) {
   const [lead, ...rest] = getLocalizedWhyHamzah(lang);
 
   return (
-    <section aria-labelledby="why-title" className="bg-band noise relative overflow-hidden py-24 text-white lg:py-32">
-      <div aria-hidden="true" className="grid-lines-light mask-radial pointer-events-none absolute inset-0 opacity-50" />
-      <BrandMark
-        variant="outline"
-        strokeWidth={1}
-        className="pointer-events-none absolute -bottom-24 -start-40 w-[680px] max-w-none text-white/[0.06] rtl:-scale-x-100"
-      />
+    <section aria-labelledby="why-title">
+      <div className="shell">
+        <div className="relative overflow-hidden border-x border-b border-[#2f213f] bg-[#170f20] text-[#f6f1fb]">
+          <GridCrosshair position="bottom-left" className="text-lavender-400/50" />
+          <GridCrosshair position="bottom-right" className="text-lavender-400/50" />
 
-      <div className="shell relative">
-        <SectionHeading
-          tone="inverse"
-          index="03"
-          eyebrow={messages.whyHamzah.badge}
-          title={messages.whyHamzah.title}
-          titleId="why-title"
-        />
+          <BrandMark
+            variant="outline"
+            strokeWidth={1}
+            className="pointer-events-none absolute -bottom-24 -start-36 w-[560px] max-w-none text-lavender-400/[0.06] rtl:-scale-x-100"
+          />
 
-        <div className="mt-16 grid gap-6 lg:mt-20 lg:grid-cols-12 lg:gap-10">
-          <Reveal className="lg:col-span-5" variant="fade-up">
-            <article className="relative flex h-full flex-col overflow-hidden rounded-[32px] border border-white/10 bg-white/[0.04] p-7 sm:p-9">
-              <div
-                aria-hidden="true"
-                className="absolute -end-20 -top-20 h-64 w-64 rounded-full bg-gold-400/20 blur-[80px]"
-              />
-              <div className="relative max-w-[320px]">
-                <SelectivityGrid />
-              </div>
-              <div className="relative mt-auto pt-10">
-                <div className="flex flex-wrap items-end gap-x-4 gap-y-2">
-                  <span className="text-gold-gradient text-[clamp(4.25rem,3rem+5vw,6.75rem)] font-extrabold leading-[0.85] tracking-[-0.06em]">
-                    <CountUp value={lead.stat} from={100} duration={2.2} />
-                  </span>
-                  <span className="eyebrow mb-2 text-white/55">{lead.statLabel}</span>
-                </div>
-                <h3 className="mt-6 text-2xl font-bold tracking-[-0.02em]">{lead.title}</h3>
-                <p className="mt-3 max-w-md text-[0.98rem] leading-relaxed text-white/70">{lead.description}</p>
-              </div>
-            </article>
-          </Reveal>
+          <div className="border-b border-[#2f213f] p-6 sm:p-10 lg:p-14">
+            <SectionHeading
+              tone="inverse"
+              index="04"
+              eyebrow={messages.whyHamzah.badge}
+              title={messages.whyHamzah.title}
+              titleId="why-title"
+            />
+          </div>
 
-          <Stagger as="ul" className="border-y border-white/10 lg:col-span-7" stagger={0.07}>
-            {rest.map((item) => (
-              <StaggerItem
-                as="li"
-                key={item.title}
-                className="group relative grid grid-cols-[88px_1fr] gap-5 border-b border-white/10 py-7 last:border-b-0 sm:grid-cols-[136px_1fr] sm:gap-8 sm:py-8"
-              >
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-y-0 -inset-x-4 rounded-2xl bg-white/[0.035] opacity-0 transition-opacity duration-500 group-hover:opacity-100 sm:-inset-x-6"
-                />
-                <div className="relative">
-                  <span className="block text-[2rem] font-extrabold leading-none tracking-[-0.04em] text-gold-300 sm:text-[2.6rem]">
-                    <CountUp value={item.stat} />
-                  </span>
-                  <span className="eyebrow mt-3 block text-white/45">{item.statLabel}</span>
+          <div className="grid lg:grid-cols-12">
+            {/* Left 5-Col Selectivity Matrix Cell */}
+            <Reveal
+              className="border-b border-[#2f213f] bg-[#120c19] p-6 sm:p-10 lg:col-span-5 lg:border-b-0 lg:border-e lg:p-12"
+              variant="fade-up"
+            >
+              <article className="flex h-full flex-col justify-between">
+                <div>
+                  <div className="mb-4 flex items-center justify-between border-b border-[#2f213f] pb-3 font-mono text-[11px] uppercase tracking-wider text-lavender-300">
+                    <span>VETTING FILTER · N=100</span>
+                    <span className="font-bold text-gold-400">3 ACCEPTED</span>
+                  </div>
+                  <div className="max-w-[300px] py-2">
+                    <SelectivityGrid />
+                  </div>
                 </div>
-                <div className="relative">
-                  <h3 className="text-lg font-semibold tracking-[-0.015em] transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:translate-x-1 rtl:group-hover:-translate-x-1 sm:text-xl">
-                    {item.title}
-                  </h3>
-                  <p className="mt-2 text-[0.95rem] leading-relaxed text-white/65">{item.description}</p>
+
+                <div className="mt-10 border-t border-[#2f213f] pt-8">
+                  <div className="flex flex-wrap items-end gap-x-4 gap-y-2">
+                    <span className="font-mono text-[clamp(4rem,3rem+4.5vw,6.25rem)] font-bold leading-[0.86] tracking-[-0.05em] text-gold-400 tabular">
+                      <CountUp value={lead.stat} from={100} duration={2.2} />
+                    </span>
+                    <span className="eyebrow mb-2 text-lavender-300">{lead.statLabel}</span>
+                  </div>
+                  <h3 className="mt-5 text-2xl font-bold tracking-[-0.02em] text-white">{lead.title}</h3>
+                  <p className="mt-2.5 max-w-md text-[0.95rem] leading-relaxed text-night-300">
+                    {lead.description}
+                  </p>
                 </div>
-              </StaggerItem>
-            ))}
-          </Stagger>
+              </article>
+            </Reveal>
+
+            {/* Right 7-Col Institutional Proof Ledger */}
+            <Stagger as="ul" className="divide-y divide-[#2f213f] lg:col-span-7" stagger={0.07}>
+              {rest.map((item) => (
+                <StaggerItem
+                  as="li"
+                  key={item.title}
+                  className="group grid grid-cols-[96px_1fr] gap-6 bg-[#170f20] p-6 transition-colors duration-200 hover:bg-[#1d1427] sm:grid-cols-[148px_1fr] sm:gap-8 sm:p-10"
+                >
+                  <div>
+                    <span className="block font-mono text-[2rem] font-bold leading-none tracking-[-0.04em] text-gold-400 tabular sm:text-[2.5rem]">
+                      <CountUp value={item.stat} />
+                    </span>
+                    <span className="eyebrow mt-2.5 block text-lavender-300">{item.statLabel}</span>
+                  </div>
+                  <div>
+                    <h3 className="text-lg font-bold tracking-[-0.015em] text-white sm:text-xl">
+                      {item.title}
+                    </h3>
+                    <p className="mt-2 text-[0.95rem] leading-relaxed text-night-300">
+                      {item.description}
+                    </p>
+                  </div>
+                </StaggerItem>
+              ))}
+            </Stagger>
+          </div>
         </div>
       </div>
     </section>

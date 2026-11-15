@@ -1,6 +1,5 @@
 import { Marquee } from "@/components/motion/Marquee";
-import { Reveal } from "@/components/motion/Reveal";
-import { Eyebrow } from "@/components/ui/SectionHeading";
+import { GridCrosshair } from "@/components/ui/GridCrosshair";
 import { trustedClients } from "@/lib/content";
 import type { Locale } from "@/lib/i18n/config";
 import { getMessages } from "@/lib/i18n/messages";
@@ -11,49 +10,58 @@ interface TrustedByProps {
 
 export function TrustedBy({ lang }: TrustedByProps) {
   const { trustedBy } = getMessages(lang);
+  const isAr = lang === "ar";
 
   return (
-    <section aria-labelledby="trusted-title" className="relative py-20 lg:py-24">
+    <section aria-labelledby="trusted-title">
       <div className="shell">
-        <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
-          <Reveal className="lg:col-span-6" distance={16}>
-            <h2 id="trusted-title">
-              <Eyebrow>{trustedBy.title}</Eyebrow>
+        <div className="relative grid border-x border-b border-line bg-canvas-2 lg:grid-cols-12">
+          <GridCrosshair position="bottom-left" />
+          <GridCrosshair position="bottom-right" />
+
+          {/* Institutional Label Cell */}
+          <div className="flex flex-col justify-center border-b border-line px-6 py-6 sm:px-8 lg:col-span-4 lg:border-b-0 lg:border-e">
+            <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-muted">
+              {isAr ? "شركاء المؤسسات · +100 جهة" : "INSTITUTIONAL ROSTER · 100+ ENTERPRISES"}
+            </span>
+            <h2 id="trusted-title" className="mt-1.5 text-sm font-semibold leading-snug text-ink">
+              {trustedBy.title}
             </h2>
-          </Reveal>
-          <Reveal className="lg:col-span-6" delay={0.06} distance={16}>
-            <p className="max-w-xl text-[0.98rem] leading-relaxed text-muted lg:ms-auto">{trustedBy.subtitle}</p>
-          </Reveal>
+          </div>
+
+          {/* Monochrome Architectural Logo Marquee */}
+          <div className="flex items-center overflow-hidden py-6 lg:col-span-8">
+            <Marquee duration={42} label={trustedBy.title}>
+              <ul className="flex items-center">
+                {trustedClients.map((client) => (
+                  <li
+                    key={client.name}
+                    className="group flex items-center gap-3.5 border-e border-line px-8 sm:px-11"
+                  >
+                    <span
+                      role={client.wordmark ? "img" : undefined}
+                      aria-label={client.wordmark ? client.name : undefined}
+                      aria-hidden={client.wordmark ? undefined : true}
+                      className="logo-mask text-muted transition-colors duration-300 group-hover:text-ink"
+                      style={{
+                        width: client.mark.w,
+                        height: client.mark.h,
+                        WebkitMaskImage: `url(${client.mark.src})`,
+                        maskImage: `url(${client.mark.src})`,
+                      }}
+                    />
+                    {client.wordmark ? null : (
+                      <span className="whitespace-nowrap font-mono text-xs font-semibold uppercase tracking-wider text-muted transition-colors duration-300 group-hover:text-ink">
+                        {client.name}
+                      </span>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </Marquee>
+          </div>
         </div>
       </div>
-
-      <Reveal variant="fade" delay={0.1} className="mt-12">
-        <Marquee duration={46} label={trustedBy.title}>
-          <ul className="flex items-center">
-            {trustedClients.map((client) => (
-              <li key={client.name} className="group flex items-center gap-3.5 px-8 sm:px-12">
-                <span
-                  role={client.wordmark ? "img" : undefined}
-                  aria-label={client.wordmark ? client.name : undefined}
-                  aria-hidden={client.wordmark ? undefined : true}
-                  className="logo-mask text-night-700/75 transition-colors duration-500 group-hover:text-plum-700 dark:text-white/65 dark:group-hover:text-gold-300"
-                  style={{
-                    width: client.mark.w,
-                    height: client.mark.h,
-                    WebkitMaskImage: `url(${client.mark.src})`,
-                    maskImage: `url(${client.mark.src})`,
-                  }}
-                />
-                {client.wordmark ? null : (
-                  <span className="whitespace-nowrap text-[0.95rem] font-semibold tracking-[-0.01em] text-night-700/75 transition-colors duration-500 group-hover:text-plum-700 dark:text-white/65 dark:group-hover:text-gold-300">
-                    {client.name}
-                  </span>
-                )}
-              </li>
-            ))}
-          </ul>
-        </Marquee>
-      </Reveal>
     </section>
   );
 }

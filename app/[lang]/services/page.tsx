@@ -5,6 +5,7 @@ import { Contact } from "@/components/sections/Contact";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { PageHero } from "@/components/sections/PageHero";
 import { Button } from "@/components/ui/Button";
+import { GridCrosshair } from "@/components/ui/GridCrosshair";
 import { ArrowRightIcon, Icon } from "@/components/ui/icons";
 import { getLocalizedServices } from "@/lib/content";
 import { resolveLocale } from "@/lib/i18n/config";
@@ -41,20 +42,22 @@ export default async function ServicesPage({ params }: PageProps) {
         title={page.title}
         subtitle={page.subtitle}
         aside={
-          <nav aria-label={page.jumpTo} className="rounded-[28px] border border-line bg-surface/80 p-6 shadow-soft backdrop-blur">
-            <p className="eyebrow text-muted">{page.jumpTo}</p>
-            <ol className="mt-5 grid grid-cols-1 gap-x-6 gap-y-1 sm:grid-cols-2">
+          <nav aria-label={page.jumpTo} className="border border-line bg-surface">
+            <div className="flex items-center justify-between border-b border-line bg-canvas px-4 py-3 font-mono text-[11px] font-semibold uppercase tracking-wider text-muted">
+              <span>{page.jumpTo}</span>
+              <span className="text-ink">01—08</span>
+            </div>
+            <ol className="grid grid-cols-1 gap-px bg-line sm:grid-cols-2">
               {services.map((service, i) => (
-                <li key={service.id}>
+                <li key={service.id} className="bg-surface">
                   <a
                     href={`#${service.id}`}
-                    className="group flex items-baseline gap-3 rounded-lg py-1.5 text-[0.92rem] font-medium text-ink-2 transition-colors hover:text-ink"
+                    className="group flex items-center gap-2.5 px-4 py-3 text-xs font-medium text-ink-2 transition-colors hover:bg-canvas hover:text-ink"
                   >
-                    <span className="font-mono text-xs text-muted transition-colors group-hover:text-accent-text">0{i + 1}</span>
-                    <span className="relative">
-                      {service.title}
-                      <span className="absolute -bottom-0.5 start-0 h-px w-full origin-left scale-x-0 bg-current transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:scale-x-100 rtl:origin-right" />
+                    <span className="font-mono text-[11px] font-bold text-muted group-hover:text-accent-text tabular">
+                      0{i + 1}
                     </span>
+                    <span className="truncate font-semibold text-ink">{service.title}</span>
                   </a>
                 </li>
               ))}
@@ -67,52 +70,55 @@ export default async function ServicesPage({ params }: PageProps) {
         </Button>
       </PageHero>
 
-      <section aria-label={page.title} className="pb-16 lg:pb-24">
+      <section aria-label={page.title}>
         <div className="shell">
-          <div className="border-b border-line">
+          <div className="relative divide-y divide-line border-x border-b border-line bg-canvas">
+            <GridCrosshair position="bottom-left" />
+            <GridCrosshair position="bottom-right" />
+
             {services.map((service, i) => (
               <Reveal
                 as="article"
                 key={service.id}
                 id={service.id}
-                distance={24}
-                amount={0.3}
-                className="target-flash group relative grid gap-6 rounded-[28px] border-t border-line px-1 py-10 lg:grid-cols-12 lg:gap-10 lg:px-6 lg:py-14"
+                distance={18}
+                amount={0.25}
+                className="target-flash group grid gap-6 bg-canvas p-6 transition-colors duration-200 hover:bg-surface sm:p-10 lg:grid-cols-12 lg:gap-10 lg:p-14"
               >
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 rounded-[28px] bg-surface opacity-0 shadow-soft transition-opacity duration-500 group-hover:opacity-100"
-                />
-                <div className="relative flex items-center gap-4 lg:col-span-1 lg:block">
-                  <span className="font-mono text-sm text-muted">0{i + 1}</span>
+                <div className="flex items-center gap-4 lg:col-span-1 lg:block">
+                  <span className="font-mono text-xs font-bold text-accent-text tabular">[0{i + 1}]</span>
                 </div>
-                <div className="relative lg:col-span-4">
-                  <span className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-plum-700/[0.07] text-accent-text transition-colors duration-500 group-hover:bg-primary group-hover:text-on-primary dark:bg-white/[0.06]">
-                    <Icon name={service.icon} size={26} />
+
+                <div className="lg:col-span-4">
+                  <span className="inline-flex h-12 w-12 items-center justify-center rounded-[2px] border border-line bg-canvas-2 text-ink transition-colors duration-200 group-hover:border-primary group-hover:bg-primary group-hover:text-on-primary">
+                    <Icon name={service.icon} size={22} />
                   </span>
-                  <h2 className="mt-6 text-[clamp(1.6rem,1.2rem+1.1vw,2.2rem)] font-bold leading-tight tracking-[-0.03em] text-ink">
+                  <h2 className="mt-5 text-[clamp(1.5rem,1.2rem+1vw,2.1rem)] font-bold leading-tight tracking-[-0.03em] text-ink">
                     {service.title}
                   </h2>
                 </div>
-                <div className="relative lg:col-span-4">
+
+                <div className="lg:col-span-4">
                   <p className="lead text-muted">{service.description}</p>
-                  <ul className="mt-6 flex flex-wrap gap-2">
+                  <ul className="mt-5 flex flex-wrap gap-1.5" dir="ltr">
                     {service.tags.map((tag) => (
-                      <li key={tag} className="rounded-full bg-ink/[0.05] px-3 py-1.5 text-xs font-medium text-ink-2 ring-1 ring-inset ring-line">
+                      <li
+                        key={tag}
+                        className="rounded-[2px] border border-line bg-canvas-2 px-2.5 py-1 font-mono text-[11px] font-medium text-ink-2"
+                      >
                         {tag}
                       </li>
                     ))}
                   </ul>
                 </div>
-                <div className="relative flex items-start lg:col-span-3 lg:justify-end">
+
+                <div className="flex items-start lg:col-span-3 lg:justify-end">
                   <a
                     href="#contact"
-                    className="inline-flex items-center gap-3 whitespace-nowrap rounded-full text-sm font-semibold text-accent-text transition-colors hover:text-ink"
+                    className="inline-flex items-center gap-2.5 rounded-[2px] border border-line bg-surface px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-ink transition-colors group-hover:border-primary group-hover:bg-primary group-hover:text-on-primary"
                   >
-                    {page.discuss}
-                    <span className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-line transition-[transform,background-color,border-color,color] duration-500 group-hover:border-primary group-hover:bg-primary group-hover:text-on-primary">
-                      <ArrowRightIcon size={15} className="rtl:-scale-x-100" />
-                    </span>
+                    <span>{page.discuss}</span>
+                    <ArrowRightIcon size={13} className="rtl:-scale-x-100" />
                   </a>
                 </div>
               </Reveal>

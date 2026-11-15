@@ -1,14 +1,26 @@
-import { Geist_Mono, IBM_Plex_Sans_Arabic, Plus_Jakarta_Sans } from "next/font/google";
+import {
+  IBM_Plex_Sans_Arabic,
+  Inter,
+  JetBrains_Mono,
+  Plus_Jakarta_Sans,
+} from "next/font/google";
 
-/** Brand typeface (kept from the existing identity) — variable 200–800. */
+/** Display & heading typeface — Plus Jakarta Sans (variable 200–800). */
 export const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
   variable: "--font-jakarta",
   display: "swap",
 });
 
-/** Technical accents only: eyebrows, indices, counters. */
-export const geistMono = Geist_Mono({
+/** Crisp UI & body copy — Inter. */
+export const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+/** Technical accents, numbered indices 01–10, and status badges — JetBrains Mono. */
+export const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
   variable: "--font-geist-mono",
   display: "swap",
@@ -16,8 +28,8 @@ export const geistMono = Geist_Mono({
 });
 
 /**
- * Arabic companion. Its @font-face is scoped to the Arabic unicode-range, so
- * English pages only download it if Arabic glyphs actually render.
+ * Arabic companion — IBM Plex Sans Arabic.
+ * Scoped to the Arabic unicode-range so English pages only download it when needed.
  */
 export const plexArabic = IBM_Plex_Sans_Arabic({
   subsets: ["arabic"],
@@ -27,4 +39,4 @@ export const plexArabic = IBM_Plex_Sans_Arabic({
   preload: false,
 });
 
-export const fontVariables = `${jakarta.variable} ${geistMono.variable} ${plexArabic.variable}`;
+export const fontVariables = `${jakarta.variable} ${inter.variable} ${jetbrainsMono.variable} ${plexArabic.variable}`;

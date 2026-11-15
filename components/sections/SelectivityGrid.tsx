@@ -7,14 +7,14 @@ const TOTAL = 100;
 const SELECTED = new Set([23, 58, 86]);
 
 /**
- * Visual proof for "only the top 3% make it through": a field of 100
- * candidates dims until three remain.
+ * Architectural 10x10 candidate matrix demonstrating Top 3% selectivity:
+ * 97 cells dim to muted aubergine while the Top 3 illuminate in Official Brand Gold (#FFB951).
  */
 export function SelectivityGrid() {
   return (
     <m.div
       aria-hidden="true"
-      className="grid grid-cols-10 gap-2.5 sm:gap-3"
+      className="grid grid-cols-10 gap-2"
       initial="all"
       whileInView="selected"
       viewport={{ once: true, amount: 0.5 }}
@@ -24,22 +24,21 @@ export function SelectivityGrid() {
         return (
           <m.span
             key={i}
-            className="aspect-square rounded-full"
+            className="aspect-square rounded-[1px]"
             variants={{
-              all: { opacity: 0.9, scale: 1, backgroundColor: "rgba(255,255,255,0.55)" },
+              all: { opacity: 0.85, scale: 1, backgroundColor: "rgba(214, 192, 232, 0.45)" },
               selected: chosen
                 ? {
                     opacity: 1,
-                    scale: 1.35,
+                    scale: 1.25,
                     backgroundColor: "#FFB951",
-                    boxShadow: "0 0 18px rgba(255,185,81,0.75)",
-                    transition: { delay: 1.1, duration: 0.6, ease: EASE_OUT_EXPO },
+                    transition: { delay: 1.0, duration: 0.5, ease: EASE_OUT_EXPO },
                   }
                 : {
                     opacity: 1,
-                    scale: 0.8,
-                    backgroundColor: "rgba(255,255,255,0.12)",
-                    transition: { delay: 0.25 + ((i * 37) % TOTAL) / 140, duration: 0.5, ease: EASE_OUT_EXPO },
+                    scale: 0.82,
+                    backgroundColor: "rgba(214, 192, 232, 0.14)",
+                    transition: { delay: 0.2 + ((i * 37) % TOTAL) / 150, duration: 0.45, ease: EASE_OUT_EXPO },
                   },
             }}
           />

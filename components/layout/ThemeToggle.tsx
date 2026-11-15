@@ -11,7 +11,7 @@ function subscribe(onChange: () => void) {
 }
 
 const getSnapshot = () => document.documentElement.classList.contains("dark");
-const getServerSnapshot = () => false;
+const getServerSnapshot = () => true;
 
 interface ThemeToggleProps {
   labels: { switchToLight: string; switchToDark: string };
@@ -19,7 +19,6 @@ interface ThemeToggleProps {
   className?: string;
 }
 
-/** Theme switch with a circular reveal (View Transitions) from the button itself. */
 export function ThemeToggle({ labels, tone = "default", className = "" }: ThemeToggleProps) {
   const isDark = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
   const reduceMotion = useReducedMotion();
@@ -33,7 +32,7 @@ export function ThemeToggle({ labels, tone = "default", className = "" }: ThemeT
       try {
         localStorage.setItem("theme", next ? "dark" : "light");
       } catch {
-        /* storage unavailable — theme still applies for this visit */
+        /* ignore */
       }
     };
 
@@ -52,18 +51,16 @@ export function ThemeToggle({ labels, tone = "default", className = "" }: ThemeT
       .then(() => {
         root.animate(
           { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
-          { duration: 700, easing: "cubic-bezier(0.16, 1, 0.3, 1)", pseudoElement: "::view-transition-new(root)" },
+          { duration: 600, easing: "cubic-bezier(0.16, 1, 0.3, 1)", pseudoElement: "::view-transition-new(root)" },
         );
       })
-      .catch(() => {
-        /* transition skipped by the browser */
-      });
+      .catch(() => {});
   };
 
   const skin =
     tone === "inverse"
-      ? "border-white/15 text-white/80 hover:border-white/35 hover:text-white"
-      : "border-line text-ink-2 hover:border-line-strong hover:text-ink hover:bg-surface";
+      ? "border-[#2f213f] bg-[#170f20] text-[#c8b8da] hover:border-[#ffb951] hover:text-[#ffb951]"
+      : "border-line bg-surface text-ink-2 hover:border-primary hover:text-accent-text";
 
   return (
     <button
@@ -71,18 +68,18 @@ export function ThemeToggle({ labels, tone = "default", className = "" }: ThemeT
       onClick={toggle}
       aria-label={isDark ? labels.switchToLight : labels.switchToDark}
       title={isDark ? labels.switchToLight : labels.switchToDark}
-      className={`relative inline-flex h-10 w-10 items-center justify-center overflow-hidden rounded-full border transition-colors duration-300 ${skin} ${className}`}
+      className={`relative inline-flex h-8 w-8 items-center justify-center overflow-hidden rounded-[2px] border transition-colors duration-200 ${skin} ${className}`}
     >
       <AnimatePresence mode="popLayout" initial={false}>
         <m.span
           key={isDark ? "sun" : "moon"}
-          initial={{ opacity: 0, rotate: -90, scale: 0.4 }}
-          animate={{ opacity: 1, rotate: 0, scale: 1 }}
-          exit={{ opacity: 0, rotate: 90, scale: 0.4 }}
-          transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+          initial={{ opacity: 0, scale: 0.7 }}
+          animate={{ opacity: 1, scale: 1 }}
+          exit={{ opacity: 0, scale: 0.7 }}
+          transition={{ duration: 0.25 }}
           className="inline-flex"
         >
-          {isDark ? <SunIcon size={18} /> : <MoonIcon size={18} />}
+          {isDark ? <SunIcon size={15} /> : <MoonIcon size={15} />}
         </m.span>
       </AnimatePresence>
     </button>

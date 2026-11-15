@@ -4,6 +4,7 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { LocaleProvider } from "@/components/providers/LocaleProvider";
 import { MotionProvider } from "@/components/providers/MotionProvider";
+import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
 import { fontVariables } from "@/lib/fonts";
 import { getDirection, locales, resolveLocale } from "@/lib/i18n/config";
 import { getMessages } from "@/lib/i18n/messages";
@@ -23,8 +24,10 @@ export async function generateMetadata({ params }: LayoutProps): Promise<Metadat
   const locale = resolveLocale((await params).lang);
   const messages = getMessages(locale);
   const defaultTitle =
-    locale === "ar" ? `${siteConfig.name} - ${messages.hero.headlineAccent}` : "Hamzah LLC - Hire Remote Tech Talent";
-  const description = locale === "ar" ? messages.footer.tagline : siteConfig.description;
+    locale === "ar"
+      ? `${siteConfig.name} — منصات جاهزة للإطلاق وأفضل المواهب التقنية حول العالم`
+      : "Hamzah LLC — Elite Global Remote Talent & Ready-to-Launch Software Platforms";
+  const description = locale === "ar" ? messages.hero.subheadline : messages.hero.subheadline;
 
   return {
     metadataBase: new URL(siteConfig.url),
@@ -32,14 +35,21 @@ export async function generateMetadata({ params }: LayoutProps): Promise<Metadat
     description,
     applicationName: siteConfig.name,
     keywords: [
+      "Hamzah LLC",
       "remote talent",
-      "tech hiring",
       "staff augmentation",
-      "software development",
-      "UI/UX design",
-      "cloud and DevOps",
-      "remote developers",
-      "hire developers",
+      "software house",
+      "venture studio",
+      "HRMS",
+      "SARJ",
+      "ZaCircle",
+      "Bambini",
+      "Wasal",
+      "PetLife",
+      "King Wash KW",
+      "Loyalty Cards",
+      "Hamzah CRM",
+      "LMS",
     ],
     authors: [{ name: siteConfig.name }],
     creator: siteConfig.name,
@@ -51,11 +61,11 @@ export const viewport: Viewport = {
     { media: "(prefers-color-scheme: light)", color: "#faf8fc" },
     { media: "(prefers-color-scheme: dark)", color: "#120c19" },
   ],
-  colorScheme: "light dark",
+  colorScheme: "dark light",
 };
 
-// Runs before first paint so the stored/OS theme never flashes.
-const themeScript = `(function(){try{var d=document.documentElement,s=localStorage.getItem('theme'),k=s?s==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;d.classList.toggle('dark',k);d.style.colorScheme=k?'dark':'light'}catch(e){}})();`;
+// Defaults to Institutional Aubergine Dark Mode (#120c19) unless user explicitly toggled Warm Ivory Light Mode.
+const themeScript = `(function(){try{var d=document.documentElement,s=localStorage.getItem('theme'),k=s?s==='dark':true;d.classList.toggle('dark',k);d.style.colorScheme=k?'dark':'light'}catch(e){d.classList.add('dark')}})();`;
 
 export default async function RootLayout({ children, params }: LayoutProps) {
   const locale = resolveLocale((await params).lang);
@@ -63,9 +73,7 @@ export default async function RootLayout({ children, params }: LayoutProps) {
   const messages = getMessages(locale);
 
   return (
-    // Font variables live on <html>: the @theme font stacks are declared on :root
-    // and can only resolve next/font's variables if they are defined there too.
-    <html lang={locale} dir={dir} className={fontVariables} data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html lang={locale} dir={dir} className={`${fontVariables} dark`} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <noscript>
@@ -75,14 +83,16 @@ export default async function RootLayout({ children, params }: LayoutProps) {
       <body className="font-sans antialiased">
         <LocaleProvider locale={locale} dir={dir}>
           <MotionProvider>
-            <a href="#main" className="skip-link">
-              {messages.common.skipToContent}
-            </a>
-            <Header lang={locale} navigation={messages.navigation} common={messages.common} />
-            <main id="main" tabIndex={-1} className="outline-none">
-              {children}
-            </main>
-            <Footer lang={locale} />
+            <SmoothScrollProvider>
+              <a href="#main" className="skip-link">
+                {messages.common.skipToContent}
+              </a>
+              <Header lang={locale} navigation={messages.navigation} common={messages.common} />
+              <main id="main" tabIndex={-1} className="outline-none">
+                {children}
+              </main>
+              <Footer lang={locale} />
+            </SmoothScrollProvider>
           </MotionProvider>
         </LocaleProvider>
         <script

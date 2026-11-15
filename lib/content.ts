@@ -1,4 +1,11 @@
 import { Locale } from "@/lib/i18n/config";
+import {
+  brandIdentity,
+  getProductsForLocale,
+  getServicesForLocale,
+  productsSuite,
+  coreServicesSuite,
+} from "@/lib/products-data";
 import { siteConfig } from "@/lib/site";
 
 export { siteConfig };
@@ -11,33 +18,24 @@ export const navigation = [
 ];
 
 export const hero = {
-  badge: "Trusted by 100+ Companies",
-  headline: "Build Your Dream Team with",
-  headlineAccent: "Elite Remote Talent",
-  subheadline: "Access 1,000+ pre-vetted engineers from 80+ countries. Scale faster with talent that matches your time zone, tech stack, and culture.",
-  stats: [
-    { value: "1,000+", label: "Tech Specialists" },
-    { value: "80+", label: "Countries" },
-    { value: "24h", label: "First Match" },
-    { value: "98%", label: "Success Rate" },
-  ],
+  badge: "Elite Remote Talent · Software House · Venture Studio",
+  headline: brandIdentity.heroHeadline.en,
+  headlineAccent: brandIdentity.heroHeadlineAccent.en,
+  subheadline: brandIdentity.valueProposition.en,
+  stats: brandIdentity.metrics.map((m) => ({
+    value: m.value,
+    label: m.label.en,
+  })),
   primaryCta: {
-    label: "Start Hiring",
+    label: "Hire Elite Talent",
     href: "#contact",
   },
   secondaryCta: {
-    label: "How It Works",
-    href: "#how-it-works",
+    label: "Explore 10 Products",
+    href: "/en/products",
   },
 };
 
-/**
- * `mark` is a transparent version of each logo, rendered as a single-colour
- * silhouette (CSS mask) so the wall stays cohesive in light and dark themes.
- * `w`/`h` are optical display sizes in px, tuned so wordmarks and icons balance.
- */
-// `mark` is a single-colour silhouette (CSS mask). `wordmark` = the logo already
-// spells the company name, so no separate label is rendered next to it.
 export const trustedClients: {
   name: string;
   logoSrc: string;
@@ -47,20 +45,11 @@ export const trustedClients: {
   wordmark?: boolean;
 }[] = [
   {
-    name: "Hive Studios",
-    logoSrc: "/clients/hive-studios.png",
-    logoWidth: 107,
-    logoHeight: 40,
-    mark: { src: "/clients/hive-studios.png", w: 112, h: 42 },
-    wordmark: true,
-  },
-  {
-    name: "Eva Pharma",
-    logoSrc: "/clients/eva-pharma.svg",
-    logoWidth: 97,
-    logoHeight: 54,
-    mark: { src: "/clients/eva-pharma.svg", w: 92, h: 52 },
-    wordmark: true,
+    name: "Burgan Bank",
+    logoSrc: "/clients/burgan-bank.webp",
+    logoWidth: 460,
+    logoHeight: 460,
+    mark: { src: "/clients/burgan-bank-mark.png", w: 44, h: 46 },
   },
   {
     name: "Basathalak",
@@ -77,11 +66,20 @@ export const trustedClients: {
     mark: { src: "/clients/taaleemx.svg", w: 38, h: 54 },
   },
   {
-    name: "Burgan Bank",
-    logoSrc: "/clients/burgan-bank.webp",
-    logoWidth: 460,
-    logoHeight: 460,
-    mark: { src: "/clients/burgan-bank-mark.png", w: 44, h: 46 },
+    name: "KashNow",
+    logoSrc: "/clients/kashnow.svg",
+    logoWidth: 75,
+    logoHeight: 60,
+    mark: { src: "/clients/kashnow.svg", w: 58, h: 46 },
+    wordmark: true,
+  },
+  {
+    name: "Eva Pharma",
+    logoSrc: "/clients/eva-pharma.svg",
+    logoWidth: 97,
+    logoHeight: 54,
+    mark: { src: "/clients/eva-pharma.svg", w: 92, h: 52 },
+    wordmark: true,
   },
   {
     name: "Cardix",
@@ -100,11 +98,11 @@ export const trustedClients: {
     wordmark: true,
   },
   {
-    name: "KashNow",
-    logoSrc: "/clients/kashnow.svg",
-    logoWidth: 75,
-    logoHeight: 60,
-    mark: { src: "/clients/kashnow.svg", w: 58, h: 46 },
+    name: "Hive Studios",
+    logoSrc: "/clients/hive-studios.png",
+    logoWidth: 107,
+    logoHeight: 40,
+    mark: { src: "/clients/hive-studios.png", w: 112, h: 42 },
     wordmark: true,
   },
 ];
@@ -112,197 +110,121 @@ export const trustedClients: {
 export const howItWorks = [
   {
     step: "01",
-    title: "Share Your Requirements",
-    description: "Tell us about your project, tech stack, team culture, and timeline. We listen carefully to understand exactly what you need.",
+    title: "Architecture & Scope Brief",
+    description:
+      "Share your engineering roadmap, target roles, or platform requirements. Our principal architects align on stack, SLA, and time-zone overlap.",
     icon: "clipboard",
   },
   {
     step: "02",
-    title: "Get Matched in 24 Hours",
-    description: "Our AI-powered matching system identifies candidates with the right skills, experience, and time zone alignment.",
+    title: "24-Hour Vetted Match",
+    description:
+      "Receive a curated shortlist from our top 3% global talent network — or configure one of our 10 ready-to-launch enterprise platforms.",
     icon: "search",
   },
   {
     step: "03",
-    title: "Interview Top Candidates",
-    description: "Review detailed profiles and meet your shortlisted candidates. Take your time to find the perfect fit.",
+    title: "Technical Deep-Dive & Trial",
+    description:
+      "Meet pre-vetted senior specialists, review live code & architecture walkthroughs, or test-drive a white-labeled platform sandbox.",
     icon: "users",
   },
   {
     step: "04",
-    title: "Scale Your Team",
-    description: "Start working with your new team members immediately. We handle contracts, payments, and ongoing support.",
+    title: "Ship Fast & Scale Cleanly",
+    description:
+      "Embed engineers into your Slack/GitHub on day one while Hamzah handles global payroll, compliance, QA, and cloud scaling.",
     icon: "rocket",
   },
 ];
 
 export const whyHamzah = [
   {
-    title: "Rigorous Vetting Process",
-    description: "Every candidate completes technical assessments, code reviews, and soft-skills evaluation. Only top 3% make it through.",
+    title: "Top 3% Engineering Bar",
+    description:
+      "Every specialist passes live system design, algorithmic code reviews, and communication assessments before joining.",
     icon: "shield",
     stat: "3%",
     statLabel: "Acceptance Rate",
   },
   {
-    title: "Time Zone Aligned",
-    description: "Work with talent during your business hours. Real-time collaboration, not async frustration.",
+    title: "Synchronous Time Zones",
+    description:
+      "Guaranteed 4+ hours of live workday overlap across MENA, Europe, and US East/West engineering schedules.",
     icon: "clock",
     stat: "4+",
     statLabel: "Hours Overlap",
   },
   {
-    title: "Transparent Pricing",
-    description: "Clear, predictable costs with no hidden fees. Know exactly what you're paying from day one.",
+    title: "Transparent Zero-Markup Billing",
+    description:
+      "Predictable monthly retainers and milestone structures with zero hidden placement or compliance fees.",
     icon: "dollar",
     stat: "0%",
     statLabel: "Hidden Fees",
   },
   {
-    title: "Flexible Engagement",
-    description: "Scale up or down as needed. Month-to-month contracts with no long-term lock-ins required.",
+    title: "Elastic Squad Scaling",
+    description:
+      "Scale from 1 principal engineer to a full cross-functional product squad with flexible 30-day agility.",
     icon: "layers",
     stat: "30",
-    statLabel: "Day Notice",
+    statLabel: "Day Flexibility",
   },
   {
-    title: "Dedicated Success Manager",
-    description: "A dedicated account manager ensures smooth onboarding and handles any issues that arise.",
+    title: "Dedicated Delivery Partner",
+    description:
+      "A senior technical delivery lead monitors velocity, code quality, and onboarding continuity around the clock.",
     icon: "star",
     stat: "24/7",
-    statLabel: "Support",
+    statLabel: "Partner Support",
   },
   {
-    title: "Global Talent Pool",
-    description: "Access pre-vetted engineers from 80+ countries with diverse expertise and perspectives.",
+    title: "Global Talent & Venture Ecosystem",
+    description:
+      "1,000+ engineers across 80+ countries powering 10 battle-tested SaaS platforms in production.",
     icon: "globe",
     stat: "80+",
     statLabel: "Countries",
   },
 ];
 
-export const services = [
-  {
-    id: "staff-augmentation",
-    title: "Staff Augmentation",
-    description: "Scale your team with pre-vetted remote engineers who integrate seamlessly with your existing workflow.",
-    icon: "users",
-    featured: true,
-    tags: ["React", "Node.js", "Python", "AWS"],
-  },
-  {
-    id: "software-development",
-    title: "Software Development",
-    description: "Full-cycle development from ideation to deployment. Mobile, web, and enterprise solutions.",
-    icon: "code",
-    featured: true,
-    tags: ["Mobile", "Web", "APIs", "Cloud"],
-  },
-  {
-    id: "ui-ux-design",
-    title: "UI/UX Design",
-    description: "User-centered design that delights customers and drives engagement. From research to pixel-perfect UI.",
-    icon: "palette",
-    featured: true,
-    tags: ["Figma", "Research", "Prototyping", "Systems"],
-  },
-  {
-    id: "cloud-devops",
-    title: "Cloud & DevOps",
-    description: "Scalable, secure cloud infrastructure. CI/CD pipelines, monitoring, and cost optimization.",
-    icon: "cloud",
-    featured: true,
-    tags: ["AWS", "GCP", "Docker", "Kubernetes"],
-  },
-  {
-    id: "ai-automation",
-    title: "AI & Automation",
-    description: "Leverage AI to streamline operations and unlock new possibilities for your business.",
-    icon: "cpu",
-    featured: false,
-    tags: ["ML", "LLMs", "RPA", "Chatbots"],
-  },
-  {
-    id: "branding",
-    title: "Branding & Design",
-    description: "Create a powerful brand identity that resonates with your audience and stands out.",
-    icon: "star",
-    featured: false,
-    tags: ["Identity", "Strategy", "Guidelines"],
-  },
-  {
-    id: "qa",
-    title: "Quality Assurance",
-    description: "Comprehensive testing to ensure your software meets the highest standards.",
-    icon: "check",
-    featured: false,
-    tags: ["Automation", "Manual", "Performance"],
-  },
-  {
-    id: "consultancy",
-    title: "Tech Consultancy",
-    description: "Expert guidance and strategic advice to navigate complex technology decisions.",
-    icon: "message",
-    featured: false,
-    tags: ["Architecture", "Strategy", "Migration"],
-  },
-];
+export const services = coreServicesSuite.map((s, idx) => ({
+  id: s.id,
+  title: s.title.en,
+  description: s.description.en,
+  icon: s.icon,
+  featured: idx < 4,
+  tags: s.tags,
+}));
 
-export const products = [
-  {
-    id: "loyalty-cards",
-    title: "Loyalty Cards",
-    category: "Loyalty",
-    description: "Advanced loyalty management platform with Apple Wallet integration. Build lasting customer relationships.",
-    features: ["Loyalty Program Management", "Customer Tracking & Profiles", "Points & Rewards System", "Apple Wallet Integration"],
-    imageSrc: "/products/loyalty-cards.jpg",
-    imageAlt: "Loyalty cards platform on mobile wallets",
-    color: "magenta",
-  },
-  {
-    id: "hrms",
-    title: "HRMS",
-    category: "HR",
-    description: "Comprehensive HR management system that streamlines operations and empowers your workforce.",
-    features: ["Employee Management", "Recruitment & Onboarding", "Attendance & Time Tracking", "Payroll Integration"],
-    imageSrc: "/products/hrms.jpg",
-    imageAlt: "Human resources management workflow and team collaboration",
-    color: "plum",
-  },
-  {
-    id: "crm",
-    title: "Hamzah CRM",
-    category: "CRM",
-    description: "Enterprise-grade CRM for businesses of all sizes. Streamline operations and boost sales productivity.",
-    features: ["Lead & Opportunity Management", "Contact & Customer Management", "Activity Tracking", "Sales Automation"],
-    imageSrc: "/products/crm.jpg",
-    imageAlt: "Customer relationship management analytics dashboard",
-    color: "mauve",
-  },
-  {
-    id: "lms",
-    title: "LMS Platform",
-    category: "Education",
-    description: "Complete learning management solution for creating, delivering, and tracking educational programs.",
-    features: ["Online Courses", "Recorded Content", "Quizzes & Assessments", "Progress Tracking"],
-    imageSrc: "/products/lms.webp",
-    imageAlt: "Learning management system and digital classroom experience",
-    color: "plum",
-  },
-];
+export const products = productsSuite.map((p) => ({
+  id: p.id,
+  index: p.index,
+  title: p.title.en,
+  category: p.category.en,
+  description: p.summary.en,
+  features: p.features.map((f) => f.en),
+  imageSrc: p.imageSrc ?? "/products/hrms.jpg",
+  imageAlt: p.imageAlt.en,
+  liveUrl: p.liveUrl,
+  accentHex: p.accentHex,
+}));
 
 export const testimonials = [
   {
-    quote: "Hamzah LLC transformed our development process. We found skilled developers who integrated seamlessly with our team, despite being remote. The quality of talent is exceptional.",
+    quote:
+      "Hamzah LLC transformed our engineering velocity. Their remote specialists integrated into our core squad in 48 hours and shipped critical fintech infrastructure ahead of schedule.",
     author: "Mohammed Al-Ahmad",
-    role: "CTO",
+    role: "Chief Technology Officer",
     company: "KashNow",
     avatar: "MA",
   },
   {
-    quote: "The talent we found exceeded our expectations. Their efficient matching process saved us months of recruitment effort. We've since hired 5 more engineers through them.",
+    quote:
+      "Between their 24-hour talent matching and ready-to-launch platforms, Hamzah saved us months of R&D and recruitment. We have since scaled five more senior engineers with them.",
     author: "Sarah Mohamed",
-    role: "CEO",
+    role: "Chief Executive Officer",
     company: "Haven",
     avatar: "SM",
   },
@@ -337,11 +259,9 @@ export interface OpenPosition {
   department: string;
   location: string;
   type: string;
-  /** Where candidates apply — a mailto: link or an external job post. */
   applyHref: string;
 }
 
-/** Live openings. Empty today — the careers page shows its empty state. */
 export const openPositions: OpenPosition[] = [];
 
 export const serviceTypes = [
@@ -351,129 +271,76 @@ export const serviceTypes = [
   "UI/UX Design",
   "Cloud & DevOps",
   "AI & Automation",
+  "Branding & Design",
+  "Quality Assurance",
+  "Tech Consultancy",
   "Other",
 ];
 
 const arHowItWorks = [
   {
-    title: "شارك احتياجاتك",
-    description: "أخبرنا عن مشروعك والتقنيات المطلوبة وثقافة الفريق والجدول الزمني لنفهم احتياجك بدقة.",
+    title: "تحديد المتطلبات والبنية التقنية",
+    description:
+      "شاركنا خارطة طريق منتجك أو المهارات المطلوبة أو المنصة المستهدفة ليحدد مهندسونا الرئيسيون أفضل نموذج تنفيذ.",
   },
   {
-    title: "احصل على ترشيحات خلال 24 ساعة",
-    description: "نرشّح لك أفضل المطابقات وفق المهارات والخبرة وتوافق المنطقة الزمنية.",
+    title: "ترشيح نخبة الكفاءات خلال 24 ساعة",
+    description:
+      "احصل على قائمة مرشحين مختارة من أفضل 3% عالمياً، أو اختر إحدى منصاتنا العشر الجاهزة للإطلاق الفوري.",
   },
   {
-    title: "قابل أفضل المرشحين",
-    description: "راجع الملفات الشخصية التفصيلية وقابل المرشحين الأنسب لاختيار أفضل إضافة لفريقك.",
+    title: "مقابلة تقنية وتجربة عملية",
+    description:
+      "قابل المهندسين المرشحين وراجع نماذج أعمالهم، أو اختبر نسخة حية مخصصة بهوية شركتك من منصاتنا.",
   },
   {
-    title: "وسّع فريقك بثقة",
-    description: "ابدأ العمل فوراً مع دعم مستمر في العقود والمدفوعات والمتابعة.",
+    title: "انطلق بسرعة وتوسّع بثبات",
+    description:
+      "يندمج الفريق مع أدواتك منذ اليوم الأول، بينما تتولى حمزة العقود والرواتب وضمان الجودة والتوسع السحابي.",
   },
 ];
 
 const arWhyHamzah = [
   {
-    title: "آلية تقييم دقيقة",
-    description: "كل مرشح يمر باختبارات تقنية ومراجعات عملية وتقييم للمهارات الشخصية.",
+    title: "أفضل 3% من الكفاءات الهندسية",
+    description: "يمر كل مهندس باختبارات تصميم الأنظمة ومراجعة الكود وتقييم التواصل قبل الانضمام.",
     statLabel: "معدل القبول",
   },
   {
-    title: "توافق المنطقة الزمنية",
-    description: "اعمل مع مواهب متاحة ضمن ساعات عملك لتعاون أسرع وأكثر فعالية.",
+    title: "توافق حي مع منطقتك الزمنية",
+    description: "تداخل مضمون لأكثر من 4 ساعات عمل يومية مع فرق الخليج والشرق الأوسط وأوروبا وأمريكا.",
     statLabel: "ساعات تداخل",
   },
   {
-    title: "تسعير واضح",
-    description: "تكلفة شفافة بدون رسوم مخفية، مع وضوح كامل منذ اليوم الأول.",
+    title: "تسعير واضح وشفاف",
+    description: "تكلفة شهرية واضحة ومحددة مسبقاً بدون أي رسوم توظيف أو تكاليف مخفية.",
     statLabel: "رسوم مخفية",
   },
   {
-    title: "مرونة التعاقد",
-    description: "وسع أو قلص فريقك حسب الحاجة بعقود مرنة وبدون التزامات طويلة.",
-    statLabel: "يوم إشعار",
+    title: "مرونة عالية في التوسع",
+    description: "وسّع فريقك من مهندس واحد إلى فريق منتج متكامل بمرونة تعاقدية مدتها 30 يوماً.",
+    statLabel: "يوم مرونة",
   },
   {
-    title: "مدير نجاح مخصص",
-    description: "مدير حساب مخصص يدعمك خلال الإعداد ويعالج أي تحديات تشغيلية.",
-    statLabel: "دعم",
+    title: "شريك نجاح تقني مخصص",
+    description: "مدير تسليم هندسي يتابع جودة الكود وسرعة الإنجاز واستقرار الفريق على مدار الساعة.",
+    statLabel: "دعم متواصل",
   },
   {
-    title: "شبكة مواهب عالمية",
-    description: "وصول لمهندسين موثوقين من أكثر من 80 دولة بخبرات متنوعة.",
+    title: "منظومة عالمية للمواهب والمنتجات",
+    description: "أكثر من 1,000 مهندس في 80+ دولة يطورون ويشغلون 10 منصات برمجية رائدة.",
     statLabel: "دولة",
   },
 ];
 
-const arServicesById: Record<string, { title: string; description: string }> = {
-  "staff-augmentation": {
-    title: "تعزيز الفريق",
-    description: "وسّع فريقك بمطورين عن بُعد تم التحقق منهم ويتكاملون بسرعة مع طريقة عملك.",
-  },
-  "software-development": {
-    title: "تطوير البرمجيات",
-    description: "تطوير متكامل من الفكرة حتى الإطلاق للتطبيقات والمواقع والحلول المؤسسية.",
-  },
-  "ui-ux-design": {
-    title: "تصميم UI/UX",
-    description: "تصميم يركز على المستخدم من البحث حتى واجهات دقيقة تعزز تجربة العملاء.",
-  },
-  "cloud-devops": {
-    title: "السحابة وDevOps",
-    description: "بنية سحابية آمنة وقابلة للتوسع مع أتمتة النشر والمراقبة وتحسين التكلفة.",
-  },
-  "ai-automation": {
-    title: "الذكاء الاصطناعي والأتمتة",
-    description: "حلول ذكية لتبسيط العمليات ورفع الإنتاجية وفتح فرص نمو جديدة.",
-  },
-  "branding": {
-    title: "الهوية والعلامة التجارية",
-    description: "بناء هوية قوية تميز علامتك التجارية وترسّخ حضورها في السوق.",
-  },
-  "qa": {
-    title: "ضمان الجودة",
-    description: "اختبارات شاملة لضمان جودة المنتج واستقراره قبل الوصول للمستخدم النهائي.",
-  },
-  "consultancy": {
-    title: "الاستشارات التقنية",
-    description: "استشارات عملية لاتخاذ قرارات تقنية صحيحة في البنية والتوسع والتحول.",
-  },
-};
-
-const arProductsById: Record<string, { title: string; category: string; description: string; features: string[] }> = {
-  "loyalty-cards": {
-    title: "بطاقات الولاء",
-    category: "الولاء",
-    description: "منصة متقدمة لإدارة الولاء مع تكامل Apple Wallet لبناء علاقات مستدامة مع العملاء.",
-    features: ["إدارة برامج الولاء", "تتبع العملاء والملفات الشخصية", "نقاط ومكافآت", "تكامل Apple Wallet"],
-  },
-  hrms: {
-    title: "نظام الموارد البشرية",
-    category: "الموارد البشرية",
-    description: "نظام شامل لإدارة الموارد البشرية يبسّط العمليات ويرفع كفاءة فرق العمل.",
-    features: ["إدارة الموظفين", "التوظيف وتهيئة الموظفين", "الحضور وتتبع الوقت", "تكامل الرواتب"],
-  },
-  crm: {
-    title: "Hamzah CRM",
-    category: "إدارة العملاء",
-    description: "نظام CRM مؤسسي للشركات بمختلف أحجامها لتنظيم المبيعات وتحسين الإنتاجية.",
-    features: ["إدارة العملاء المحتملين والفرص", "إدارة جهات الاتصال والعملاء", "تتبع الأنشطة", "أتمتة المبيعات"],
-  },
-  lms: {
-    title: "منصة إدارة التعلم",
-    category: "التعليم",
-    description: "حل متكامل لإنشاء المحتوى التعليمي وتقديمه وقياس التقدم والمتابعة.",
-    features: ["دورات عبر الإنترنت", "محتوى مسجل", "اختبارات وتقييمات", "تتبع التقدم"],
-  },
-};
-
 const arTestimonials = [
   {
-    quote: "غيّرت Hamzah LLC طريقة عمل فريق التطوير لدينا. وجدنا مطورين مميزين اندمجوا بسرعة رغم العمل عن بُعد.",
+    quote:
+      "نقلت Hamzah LLC سرعة الإنجاز الهندسي لدينا إلى مستوى جديد كلياً. اندمج مهندسوهم خلال 48 ساعة وأطلقوا بنية تقنية مالية حيوية قبل الموعد المحدد.",
   },
   {
-    quote: "المواهب التي حصلنا عليها فاقت التوقعات. آلية المطابقة وفرت علينا شهوراً من جهود التوظيف.",
+    quote:
+      "ما بين سرعة الترشيح خلال 24 ساعة والمنصات الجاهزة للإطلاق، وفرت علينا حمزة أشهراً من البحث والتطوير، وقمنا بتوظيف 5 مهندسين إضافيين معهم.",
   },
 ];
 
@@ -507,13 +374,11 @@ export function getLocalizedWhyHamzah(lang: Locale) {
 }
 
 export function getLocalizedServices(lang: Locale) {
-  if (lang !== "ar") return services;
-  return services.map((item) => ({ ...item, ...arServicesById[item.id] }));
+  return getServicesForLocale(lang);
 }
 
 export function getLocalizedProducts(lang: Locale) {
-  if (lang !== "ar") return products;
-  return products.map((item) => ({ ...item, ...arProductsById[item.id] }));
+  return getProductsForLocale(lang);
 }
 
 export function getLocalizedTestimonials(lang: Locale) {

@@ -2,18 +2,14 @@ import { BACK_LEAF, FRONT_LEAF, MARK_VIEWBOX } from "./mark";
 
 interface BrandMarkProps {
   className?: string;
-  /** solid = currentColor fill · outline = hairline stroke · gradient = brand gold→lavender. */
-  variant?: "solid" | "outline" | "gradient";
-  /** Required for the gradient variant so several marks can share a page. */
-  id?: string;
+  variant?: "solid" | "outline";
   strokeWidth?: number;
   title?: string;
 }
 
-/** The two-leaf Hamzah mark without its square ground — for decorative brand moments. */
-export function BrandMark({ className = "", variant = "solid", id = "hz-mark", strokeWidth = 2, title }: BrandMarkProps) {
-  const gradientId = `${id}-gradient`;
-  const fill = variant === "gradient" ? `url(#${gradientId})` : variant === "solid" ? "currentColor" : "none";
+/** Architectural wireframe / solid Hamzah mark — strictly gradient-free. */
+export function BrandMark({ className = "", variant = "outline", strokeWidth = 1.25, title }: BrandMarkProps) {
+  const fill = variant === "solid" ? "currentColor" : "none";
   const stroke = variant === "outline" ? "currentColor" : undefined;
 
   return (
@@ -27,15 +23,6 @@ export function BrandMark({ className = "", variant = "solid", id = "hz-mark", s
       aria-hidden={title ? undefined : true}
       focusable="false"
     >
-      {variant === "gradient" ? (
-        <defs>
-          <linearGradient id={gradientId} x1="120" y1="700" x2="884" y2="290" gradientUnits="userSpaceOnUse">
-            <stop offset="0" stopColor="#FFB951" />
-            <stop offset="0.55" stopColor="#E7A6C0" />
-            <stop offset="1" stopColor="#A76FD9" />
-          </linearGradient>
-        </defs>
-      ) : null}
       <path
         d={FRONT_LEAF.d}
         transform={FRONT_LEAF.transform}

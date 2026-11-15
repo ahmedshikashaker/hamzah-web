@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ReactNode } from "react";
 import { BrandMark } from "@/components/brand/BrandMark";
 import { SplitWords } from "@/components/motion/SplitWords";
+import { GridCrosshair } from "@/components/ui/GridCrosshair";
 import { ArrowRightIcon } from "@/components/ui/icons";
 import { Eyebrow } from "@/components/ui/SectionHeading";
 
@@ -9,65 +10,85 @@ interface PageHeroProps {
   eyebrow: string;
   title: string;
   subtitle?: string;
-  /** Primary actions under the subtitle. */
   children?: ReactNode;
   back?: { href: string; label: string };
-  /** Right-hand column on wide screens (index, facts, media). */
   aside?: ReactNode;
 }
 
-/** Shared opening for inner pages — editorial, left-aligned, CSS-animated (no hydration wait). */
+/**
+ * Shared architectural opening for inner routes — aligned to the 1320px Swiss
+ * blueprint spine directly below the fixed 64px top bar. Strictly zero gradients.
+ */
 export function PageHero({ eyebrow, title, subtitle, children, back, aside }: PageHeroProps) {
   return (
-    <section className="relative overflow-hidden pb-16 pt-36 sm:pt-40 lg:pb-24 lg:pt-48">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <div className="grid-lines mask-radial absolute inset-0 opacity-80" />
-        <div className="absolute -top-56 start-[-8%] h-[600px] w-[600px] rounded-full bg-lavender-400/20 blur-[130px] dark:bg-lavender-400/14" />
-        <div className="absolute -top-24 end-[-10%] h-[460px] w-[460px] rounded-full bg-gold-400/12 blur-[120px] dark:bg-gold-400/8" />
-        <BrandMark
-          variant="outline"
-          strokeWidth={1}
-          className="absolute -end-32 top-24 hidden w-[560px] max-w-none text-plum-700/[0.08] lg:block dark:text-white/[0.06] rtl:-scale-x-100"
-        />
-      </div>
+    <section className="pt-16">
+      <div className="shell">
+        <div className="relative overflow-hidden border-x border-b border-line bg-canvas">
+          <GridCrosshair position="bottom-left" />
+          <GridCrosshair position="bottom-right" />
 
-      <div className="shell relative">
-        {back ? (
-          <Link
-            href={back.href}
-            className="fade-rise group mb-10 inline-flex items-center gap-2 rounded-full text-sm font-medium text-muted transition-colors hover:text-ink"
-          >
-            <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-line transition-colors group-hover:border-line-strong">
-              <ArrowRightIcon size={14} className="rotate-180 transition-transform group-hover:-translate-x-0.5 rtl:rotate-0 rtl:group-hover:translate-x-0.5" />
-            </span>
-            {back.label}
-          </Link>
-        ) : null}
+          <BrandMark
+            variant="outline"
+            strokeWidth={1}
+            className="pointer-events-none absolute -end-24 top-10 hidden w-[420px] max-w-none text-ink/[0.04] lg:block rtl:-scale-x-100"
+          />
 
-        <div className="grid gap-12 lg:grid-cols-12 lg:items-end">
-          <div className={aside ? "lg:col-span-7 xl:col-span-8" : "lg:col-span-10"}>
-            <p className="fade-rise" style={{ "--d": "40ms" } as React.CSSProperties}>
-              <Eyebrow>{eyebrow}</Eyebrow>
-            </p>
-            <h1 className="display-3 mt-6 text-ink">
-              <SplitWords text={title} baseDelay={100} />
-            </h1>
-            {subtitle ? (
-              <p className="fade-rise lead mt-6 max-w-2xl text-muted" style={{ "--d": "320ms" } as React.CSSProperties}>
-                {subtitle}
+          {back ? (
+            <div className="border-b border-line bg-canvas-2 px-6 py-3 sm:px-10 lg:px-14">
+              <Link
+                href={back.href}
+                className="group inline-flex items-center gap-2.5 font-mono text-xs font-semibold uppercase tracking-wider text-muted transition-colors hover:text-ink"
+              >
+                <span className="inline-flex h-6 w-6 items-center justify-center rounded-[2px] border border-line bg-surface transition-colors group-hover:border-ink group-hover:text-ink">
+                  <ArrowRightIcon
+                    size={12}
+                    className="rotate-180 transition-transform group-hover:-translate-x-0.5 rtl:rotate-0 rtl:group-hover:translate-x-0.5"
+                  />
+                </span>
+                <span>{back.label}</span>
+              </Link>
+            </div>
+          ) : null}
+
+          <div className="grid lg:grid-cols-12">
+            <div
+              className={`relative p-6 sm:p-10 lg:p-14 ${
+                aside ? "lg:col-span-7 lg:border-e lg:border-line" : "lg:col-span-12"
+              }`}
+            >
+              <p className="fade-rise" style={{ "--d": "40ms" } as React.CSSProperties}>
+                <Eyebrow>{eyebrow}</Eyebrow>
               </p>
-            ) : null}
-            {children ? (
-              <div className="fade-rise mt-9 flex flex-wrap items-center gap-3" style={{ "--d": "420ms" } as React.CSSProperties}>
-                {children}
+              <h1 className="display-3 mt-5 max-w-4xl text-ink">
+                <SplitWords text={title} baseDelay={80} />
+              </h1>
+              {subtitle ? (
+                <p
+                  className="fade-rise lead mt-5 max-w-2xl text-muted"
+                  style={{ "--d": "260ms" } as React.CSSProperties}
+                >
+                  {subtitle}
+                </p>
+              ) : null}
+              {children ? (
+                <div
+                  className="fade-rise mt-8 flex flex-wrap items-center gap-3"
+                  style={{ "--d": "340ms" } as React.CSSProperties}
+                >
+                  {children}
+                </div>
+              ) : null}
+            </div>
+
+            {aside ? (
+              <div
+                className="fade-rise flex flex-col justify-center border-t border-line bg-canvas-2 p-6 sm:p-10 lg:col-span-5 lg:border-t-0 lg:p-12"
+                style={{ "--d": "380ms" } as React.CSSProperties}
+              >
+                {aside}
               </div>
             ) : null}
           </div>
-          {aside ? (
-            <div className="fade-rise lg:col-span-5 xl:col-span-4" style={{ "--d": "480ms" } as React.CSSProperties}>
-              {aside}
-            </div>
-          ) : null}
         </div>
       </div>
     </section>

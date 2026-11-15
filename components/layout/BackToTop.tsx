@@ -2,7 +2,6 @@
 
 import { useReducedMotion } from "framer-motion";
 
-/** Returns to the top and moves focus to the main landmark for keyboard users. */
 export function BackToTop({ label }: { label: string }) {
   const reduceMotion = useReducedMotion();
 
@@ -15,11 +14,11 @@ export function BackToTop({ label }: { label: string }) {
     <button
       type="button"
       onClick={onClick}
-      className="group inline-flex items-center gap-3 rounded-full text-sm font-medium text-white/70 transition-colors hover:text-white"
+      className="group inline-flex items-center gap-3 font-mono text-xs uppercase tracking-wider text-[#9f8cb3] transition-colors hover:text-[#f6f1fb]"
     >
-      {label}
-      <span className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 transition-[transform,border-color,background-color] duration-500 ease-[var(--ease-out-expo)] group-hover:-translate-y-1 group-hover:border-gold-400/60 group-hover:bg-gold-400 group-hover:text-night-900">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <span>{label}</span>
+      <span className="inline-flex h-8 w-8 items-center justify-center rounded-[2px] border border-[#2f213f] bg-[#1d1427] transition-colors group-hover:border-[#ffb951] group-hover:bg-[#ffb951] group-hover:text-[#1e1425]">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
           <path d="M12 19V5M5 12l7-7 7 7" />
         </svg>
       </span>

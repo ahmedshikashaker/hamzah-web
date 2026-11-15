@@ -1,6 +1,7 @@
 import { Reveal } from "@/components/motion/Reveal";
 import { ContactForm } from "@/components/sections/ContactForm";
 import { CopyButton } from "@/components/ui/CopyButton";
+import { GridCrosshair } from "@/components/ui/GridCrosshair";
 import { Eyebrow } from "@/components/ui/SectionHeading";
 import { ArrowUpRightIcon, BehanceIcon, LinkedInIcon, MailIcon, MapPinIcon, PhoneIcon } from "@/components/ui/icons";
 import type { Locale } from "@/lib/i18n/config";
@@ -16,7 +17,6 @@ interface ContactProps {
   defaultServiceType?: string;
   defaultMessage?: string;
   productName?: string;
-  /** Editorial section index shown in the eyebrow (homepage only). */
   index?: string;
 }
 
@@ -53,64 +53,76 @@ export function Contact({
       href: `tel:${siteConfig.contact.phone.replace(/\s+/g, "")}`,
       Icon: PhoneIcon,
     },
-    { key: "location", label: copy.location, value: siteConfig.contact.location, href: undefined, Icon: MapPinIcon },
+    {
+      key: "location",
+      label: copy.location,
+      value: siteConfig.contact.location,
+      href: undefined,
+      Icon: MapPinIcon,
+    },
   ];
 
   return (
-    <section id={sectionId} aria-labelledby={titleId} className="relative overflow-hidden py-24 lg:py-32">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <div className="absolute -bottom-40 start-[-10%] h-[520px] w-[520px] rounded-full bg-lavender-400/15 blur-[130px]" />
-        <div className="absolute -top-20 end-[-8%] h-[420px] w-[420px] rounded-full bg-gold-400/10 blur-[120px]" />
-      </div>
+    <section id={sectionId} aria-labelledby={titleId}>
+      <div className="shell">
+        <div className="relative grid border-x border-b border-line bg-canvas lg:grid-cols-12">
+          <GridCrosshair position="bottom-left" />
+          <GridCrosshair position="bottom-right" />
 
-      <div className="shell relative">
-        <div className="grid gap-14 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-5">
-            <Reveal distance={12}>
-              <Eyebrow index={index}>{resolvedBadge}</Eyebrow>
-            </Reveal>
-            <Reveal delay={0.06}>
-              <h2 id={titleId} className="display-2 mt-5 text-ink">
-                {resolvedTitle}
-              </h2>
-            </Reveal>
-            {resolvedSubtitle ? (
-              <Reveal delay={0.1}>
-                <p className="lead mt-5 max-w-lg text-muted">{resolvedSubtitle}</p>
+          {/* Left 5-Col Institutional Dispatch Column */}
+          <div className="flex flex-col justify-between border-b border-line p-6 sm:p-10 lg:col-span-5 lg:border-b-0 lg:border-e lg:p-14">
+            <div>
+              <Reveal distance={12}>
+                <Eyebrow index={index}>{resolvedBadge}</Eyebrow>
               </Reveal>
-            ) : null}
+              <Reveal delay={0.06}>
+                <h2 id={titleId} className="display-2 mt-4 text-ink">
+                  {resolvedTitle}
+                </h2>
+              </Reveal>
+              {resolvedSubtitle ? (
+                <Reveal delay={0.1}>
+                  <p className="lead mt-4 max-w-lg text-muted">{resolvedSubtitle}</p>
+                </Reveal>
+              ) : null}
 
-            <Reveal delay={0.14} className="mt-12">
-              <h3 className="sr-only">{copy.infoTitle}</h3>
-              <ul className="border-y border-line">
-                {channels.map(({ key, label, value, href, Icon }) => (
-                  <li key={key} className="flex items-center gap-3 border-b border-line py-5 last:border-b-0">
-                    {href ? (
-                      <a href={href} className="group flex min-w-0 flex-1 items-center gap-5 rounded-xl">
-                        <ChannelIcon Icon={Icon} />
-                        <ChannelText label={label} value={value} ltr={key === "phone"} />
-                        <ArrowUpRightIcon
-                          size={18}
-                          className="ms-auto shrink-0 text-muted transition-[transform,color] duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-ink rtl:-scale-x-100"
+              <Reveal delay={0.14} className="mt-10">
+                <h3 className="sr-only">{copy.infoTitle}</h3>
+                <ul className="divide-y divide-line border border-line bg-surface">
+                  {channels.map(({ key, label, value, href, Icon }) => (
+                    <li key={key} className="flex items-center gap-3 px-4 py-4">
+                      {href ? (
+                        <a href={href} className="group flex min-w-0 flex-1 items-center gap-4">
+                          <ChannelIcon Icon={Icon} />
+                          <ChannelText label={label} value={value} ltr={key === "phone"} />
+                          <ArrowUpRightIcon
+                            size={16}
+                            className="ms-auto shrink-0 text-muted transition-colors group-hover:text-ink rtl:-scale-x-100"
+                          />
+                        </a>
+                      ) : (
+                        <div className="flex min-w-0 flex-1 items-center gap-4">
+                          <ChannelIcon Icon={Icon} />
+                          <ChannelText label={label} value={value} />
+                        </div>
+                      )}
+                      {key === "email" ? (
+                        <CopyButton
+                          value={value}
+                          label={messages.common.copyEmail}
+                          copiedLabel={messages.common.copied}
                         />
-                      </a>
-                    ) : (
-                      <div className="flex min-w-0 flex-1 items-center gap-5">
-                        <ChannelIcon Icon={Icon} />
-                        <ChannelText label={label} value={value} />
-                      </div>
-                    )}
-                    {key === "email" ? (
-                      <CopyButton value={value} label={messages.common.copyEmail} copiedLabel={messages.common.copied} />
-                    ) : null}
-                  </li>
-                ))}
-              </ul>
-            </Reveal>
+                      ) : null}
+                    </li>
+                  ))}
+                </ul>
+              </Reveal>
+            </div>
 
-            <Reveal delay={0.18} className="mt-10 flex items-center gap-5">
-              <span className="text-sm font-semibold text-ink-2">{copy.followUs}</span>
-              <span aria-hidden="true" className="h-px flex-1 bg-line" />
+            <Reveal delay={0.18} className="mt-10 flex items-center justify-between border-t border-line pt-6">
+              <span className="font-mono text-xs font-semibold uppercase tracking-wider text-muted">
+                {copy.followUs}
+              </span>
               <div className="flex items-center gap-2">
                 {[
                   { href: siteConfig.social.linkedin, label: "LinkedIn", Icon: LinkedInIcon },
@@ -122,29 +134,24 @@ export function Contact({
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`${label} (${messages.common.opensInNewTab})`}
-                    className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line text-ink-2 transition-[color,background-color,border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-primary hover:bg-primary hover:text-on-primary"
+                    className="inline-flex h-10 w-10 items-center justify-center rounded-[2px] border border-line bg-surface text-ink transition-colors hover:border-ink hover:bg-ink hover:text-canvas"
                   >
-                    <Icon size={17} />
+                    <Icon size={16} />
                   </a>
                 ))}
               </div>
             </Reveal>
           </div>
 
-          <Reveal className="lg:col-span-7" delay={0.1} distance={36}>
-            <div className="relative rounded-[32px] border border-line bg-surface p-6 shadow-lift sm:p-10">
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-10 -top-px h-px bg-gradient-to-r from-transparent via-gold-400/70 to-transparent"
-              />
-              <ContactForm
-                lang={lang}
-                copy={copy}
-                defaultServiceType={defaultServiceType}
-                defaultMessage={defaultMessage}
-                productName={productName}
-              />
-            </div>
+          {/* Right 7-Col Intake Form */}
+          <Reveal className="bg-surface p-6 sm:p-10 lg:col-span-7 lg:p-14" delay={0.08} distance={20}>
+            <ContactForm
+              lang={lang}
+              copy={copy}
+              defaultServiceType={defaultServiceType}
+              defaultMessage={defaultMessage}
+              productName={productName}
+            />
           </Reveal>
         </div>
       </div>
@@ -152,10 +159,14 @@ export function Contact({
   );
 }
 
-function ChannelIcon({ Icon }: { Icon: (props: { size?: number; className?: string }) => React.ReactNode }) {
+function ChannelIcon({
+  Icon,
+}: {
+  Icon: (props: { size?: number; className?: string }) => React.ReactNode;
+}) {
   return (
-    <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-plum-700/[0.07] text-accent-text transition-colors duration-300 group-hover:bg-primary group-hover:text-on-primary dark:bg-white/[0.06]">
-      <Icon size={19} />
+    <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[2px] border border-line bg-canvas text-ink transition-colors duration-200 group-hover:border-ink group-hover:bg-ink group-hover:text-canvas">
+      <Icon size={16} />
     </span>
   );
 }
@@ -164,7 +175,10 @@ function ChannelText({ label, value, ltr = false }: { label: string; value: stri
   return (
     <span className="min-w-0">
       <span className="eyebrow block text-muted">{label}</span>
-      <span dir={ltr ? "ltr" : undefined} className="mt-2 block truncate text-lg font-semibold tracking-[-0.01em] text-ink">
+      <span
+        dir={ltr ? "ltr" : undefined}
+        className="mt-1 block truncate text-sm font-semibold tracking-[-0.01em] text-ink sm:text-base"
+      >
         {value}
       </span>
     </span>
