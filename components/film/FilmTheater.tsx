@@ -37,6 +37,10 @@ export function FilmTheater({ lang, copy, chapterNames, origin, startAt, onClose
   const [idle, setIdle] = useState(false);
   const scroll = useScrollApi();
   const chapters = film.chapters;
+  // The theatre only ever renders in the browser, so the window can be asked directly.
+  const [source] = useState(() =>
+    window.matchMedia("(max-width: 720px)").matches ? film.srcSmall(lang) : film.src(lang),
+  );
 
   const close = useCallback(() => {
     setClosing(true);
@@ -47,7 +51,7 @@ export function FilmTheater({ lang, copy, chapterNames, origin, startAt, onClose
   const toggle = useCallback(() => {
     const el = video.current;
     if (!el) return;
-    if (el.paused) void el.play();
+    if (el.paused) el.play().catch(() => {});
     else el.pause();
   }, []);
 
@@ -65,11 +69,13 @@ export function FilmTheater({ lang, copy, chapterNames, origin, startAt, onClose
     const el = video.current;
     if (el) {
       if (startAt) el.currentTime = startAt;
-      el.play().catch(() => {
-        // Sound was refused (no gesture): fall back to muted playback.
+      el.play().catch((error: unknown) => {
+        // Sound was refused (no gesture): fall back to muted playback. Anything
+        // else (a file that will not load) leaves the poster and the play button.
+        if (!(error instanceof DOMException) || error.name !== "NotAllowedError") return;
         el.muted = true;
         setMuted(true);
-        void el.play();
+        el.play().catch(() => {});
       });
     }
     return () => {
@@ -211,7 +217,7 @@ export function FilmTheater({ lang, copy, chapterNames, origin, startAt, onClose
             ref={video}
             dir="ltr"
             className="absolute inset-0 h-full w-full cursor-pointer object-cover"
-            src={film.src(lang)}
+            src={source}
             poster={film.poster}
             playsInline
             preload="auto"

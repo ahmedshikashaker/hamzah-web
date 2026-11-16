@@ -123,7 +123,10 @@ export function Header({ lang, copy }: HeaderProps) {
               <span className="text-soft">{copy.nowIn}</span>
               <Clock zone={clocks.kuwait} glyph />
             </p>
-            <LanguageSwitch lang={lang} label={copy.language} className="hidden sm:inline-flex" />
+            {/* The wrapper owns the breakpoint: the switch sets its own display. Narrower phones find it in the menu. */}
+            <div className="hidden min-[380px]:block">
+              <LanguageSwitch lang={lang} label={copy.language} />
+            </div>
             <Link href={contactHref} className="btn hidden !min-h-11 !px-5 !py-2 !text-[0.86rem] lg:inline-flex">
               {copy.start}
             </Link>

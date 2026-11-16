@@ -161,6 +161,12 @@ def build_film(langs=("en", "ar")):
                 "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", out]
         run(cmd)
         print(out, f"{os.path.getsize(out) / 1e6:.1f} MB", flush=True)
+        # A lighter cut of the same film for phones: half the pixels, a third of the bytes.
+        small = os.path.join(PUB, f"one-day-{lang}-sm.mp4")
+        run(["ffmpeg", "-v", "error", "-y", "-i", out, "-vf", "scale=1280:640:flags=lanczos", "-c:v", "libx264",
+             "-preset", "slow", "-crf", "26", "-profile:v", "high", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "112k",
+             "-movflags", "+faststart", small])
+        print(small, f"{os.path.getsize(small) / 1e6:.1f} MB", flush=True)
     # poster: the dawn frame the film opens on
     run(["ffmpeg", "-v", "error", "-y", "-ss", "3.2", "-i", master, "-frames:v", "1", "-q:v", "3",
          os.path.join(PUB, "one-day-poster.jpg")])

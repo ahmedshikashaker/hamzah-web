@@ -29,7 +29,8 @@ export function ScrollText({ text, className = "" }: ScrollTextProps) {
 }
 
 function Word({ children, progress, from, to }: { children: string; progress: MotionValue<number>; from: number; to: number }) {
-  const opacity = useTransform(progress, [from, Math.min(1, to)], [0.48, 1]);
+  // 0.55 is the floor: an unlit word still clears 3:1 on every ground, the gold one included.
+  const opacity = useTransform(progress, [from, Math.min(1, to)], [0.55, 1]);
   return (
     <>
       <m.span style={{ opacity }}>{children}</m.span>{" "}

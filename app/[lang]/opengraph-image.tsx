@@ -21,12 +21,12 @@ const GOLD = "#ffb951";
  * and the line. Copy stays Latin for both locales — no Arabic face is embedded.
  */
 export default async function OpenGraphImage() {
-  const asset = (path: string) => readFile(join(process.cwd(), path));
+  // Literal paths, so the build traces these four files and not the whole project.
   const [serif, serifItalic, sans, frame] = await Promise.all([
-    asset("assets/fonts/Fraunces-DisplayLight.ttf"),
-    asset("assets/fonts/Fraunces-DisplayLightItalic.ttf"),
-    asset("assets/fonts/PlusJakartaSans-Medium.woff"),
-    asset("public/film/dawn-poster.jpg"),
+    readFile(join(process.cwd(), "assets/fonts/Fraunces-DisplayLight.ttf")),
+    readFile(join(process.cwd(), "assets/fonts/Fraunces-DisplayLightItalic.ttf")),
+    readFile(join(process.cwd(), "assets/fonts/PlusJakartaSans-Medium.woff")),
+    readFile(join(process.cwd(), "public/film/dawn-poster.jpg")),
   ]);
   const dawn = `data:image/jpeg;base64,${frame.toString("base64")}`;
 

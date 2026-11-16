@@ -31,6 +31,8 @@ export const film = {
   duration: 84,
   label: "1:24",
   src: (lang: string) => `/film/one-day-${lang === "ar" ? "ar" : "en"}.mp4`,
+  /** The same cut at 1280 wide, for phones. */
+  srcSmall: (lang: string) => `/film/one-day-${lang === "ar" ? "ar" : "en"}-sm.mp4`,
   poster: "/film/one-day-poster.jpg",
   chapters: [
     { id: "open", at: 0, time: "05:47" },

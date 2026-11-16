@@ -666,7 +666,13 @@ html:lang(ar) .mask {
 /* Until the controller is live (and without JS) each section paints its own
    ground and ink, and the header matches the page's first section. */
 html:not([data-live]) .ground {
+  --ground: var(--g);
   background: var(--g);
+}
+/* The header's button is inked with the ground too, and the header cannot read
+   the first section's colour, so over a dark opening it takes the night. */
+html:not([data-live]):has(.ground[data-first][data-tone="dark"]) .site-header {
+  --ground: #1a1021;
 }
 html:not([data-live]) .ground[data-tone="dark"],
 html:not([data-live]):has(.ground[data-first][data-tone="dark"]) .site-header {

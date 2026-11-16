@@ -48,3 +48,8 @@ next-env.d.ts
 /film/work/
 /film/cast/frames/
 /film/cast/sheets/
+
+# python bytecode and casting working files
+__pycache__/
+*.pyc
+/film/cast/strips/

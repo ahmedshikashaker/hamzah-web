@@ -35,8 +35,8 @@ export function LanguageSwitch({ lang, label, className = "", onNavigate }: Lang
               title={localeLabels[locale]}
               aria-current={active ? "true" : undefined}
               onClick={onNavigate}
-              className={`inline-flex min-h-9 min-w-7 items-center justify-center transition-opacity duration-300 ${
-                active ? "opacity-100" : "opacity-55 hover:opacity-100"
+              className={`inline-flex min-h-9 min-w-7 items-center justify-center transition-colors duration-300 ${
+                active ? "text-fg" : "text-soft hover:text-fg"
               } ${locale === "ar" ? "font-[family-name:var(--font-plex-arabic)] text-[1.05em]" : "latin-sans"}`}
             >
               {localeNames[locale]}
