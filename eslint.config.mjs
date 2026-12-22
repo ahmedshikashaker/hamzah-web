@@ -14,7 +14,6 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     ".agents/**",
     "public/videos/**",
-    "public/keycloak-audit-dashboard/**",
   ]),
 ]);
 
