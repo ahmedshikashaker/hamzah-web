@@ -37,6 +37,8 @@
 
 <main id="main" data-view="home">
 <section class="hero" id="start">
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div id="tags" aria-hidden="true"></div>
   <div class="wrap lead">
     <h1>Every Keycloak you run, watched from one place</h1>
     <div>
@@ -44,8 +46,8 @@
       <p class="cta"><a class="btn" href="#contact">Contact us</a><a class="btn ghost" href="#map">See all <span data-count="caps">40</span> capabilities</a></p>
     </div>
   </div>
-  <canvas id="river" role="img" aria-label="Replay of recorded events travelling from five Keycloak servers into the dashboard. Failed sign-ins are coral. When one server sees five failures within five minutes, a brute-force alert leaves for the alerts station."></canvas>
-  <div class="wrap">
+  <div id="stagebox" role="img" aria-label="Replay of recorded events travelling from five Keycloak servers into the dashboard. Failed sign-ins are coral. When one server sees five failures within five minutes, a brute-force alert goes out."><canvas id="river" aria-hidden="true"></canvas></div>
+  <div class="wrap deck">
     <div class="transport">
       <button id="play" type="button" aria-label="Pause the replay"></button>
       <div class="strip"><canvas id="strip" aria-hidden="true"></canvas><input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Position in the replay"></div>
@@ -61,7 +63,7 @@
   </div>
 </section>
 
-<section class="band" id="map">
+<section class="band night" id="map">
   <div class="wrap">
     <div class="head">
       <h2>The whole product on one map</h2>
@@ -92,7 +94,7 @@
       <p class="fine">In the live run, the alert appeared on the open page one second after the last wrong password.</p>
     </div>
     <div class="alarm">
-      <div class="window" id="window" role="img" aria-label="Failed sign-ins in the five-minute window"></div>
+      <svg id="ring" viewBox="0 0 440 440" role="img" aria-label="Failed sign-ins in the five-minute window"></svg>
       <div class="ticket" id="ticket"></div>
       <div class="outs" id="outs"></div>
     </div>
@@ -136,7 +138,7 @@
     <div class="head"><h2>It learns a normal hour, then finds the one that is not</h2>
     <p>Each hour of a person's activity becomes a point. 256 random trees try to isolate it: the fewer cuts it takes, the stranger the hour. Move the sliders and score one yourself.</p></div>
     <div class="forest">
-      <div><canvas id="forest" role="img" aria-label="Anomaly score across successful and failed sign-ins per hour"></canvas></div>
+      <div><div id="land" role="img" aria-label="Anomaly score across successful and failed sign-ins per hour. Hours above the threshold stand out of the water"><canvas id="terrain"></canvas><canvas id="forest"></canvas></div><p class="fine deep">The higher the ground, the stranger the hour. The water stands at your threshold, and what rises out of it is flagged. Drag to look around.</p></div>
       <form id="hour" onsubmit="return false">
         <p class="score"><b id="score">0.00</b><span id="verdict"></span></p>
         <label for="ok-n">Successful sign-ins in the hour <output id="ok-o">3</output></label><input id="ok-n" type="range" min="0" max="40" value="3">
@@ -176,7 +178,7 @@
       <p>The credential is held on the server and never shown again. Ten checks then run against the real Keycloak, and it goes live only when all ten pass.</p>
       <ul class="checks" id="checks"></ul>
     </div>
-    <figure><img src="/keycloak-audit-dashboard/shots/onboard.webp" width="1280" height="800" loading="lazy" alt="The onboarding wizard at its last step, with every required check passed"><figcaption>keycloak-epsilon, a sixth server, passing validation in the live run. The wizard found its four realms and registered them on activation: acme-customers, acme-workforce, master and partner-portal.</figcaption></figure>
+    <figure><div class="screen" style="--c:var(--l0)"><img src="/keycloak-audit-dashboard/shots/onboard.webp" width="1280" height="800" loading="lazy" alt="The onboarding wizard at its last step, with every required check passed"></div><figcaption>keycloak-epsilon, a sixth server, passing validation in the live run. The wizard found its four realms and registered them on activation: acme-customers, acme-workforce, master and partner-portal.</figcaption></figure>
   </div>
 </section>
 
@@ -184,7 +186,7 @@
   <div class="wrap">
     <div class="head"><h2>Audit evidence, already laid out</h2>
     <p>Five standards, each mapped to the Keycloak events that support it. The report shows what is covered and where the gaps are, before your auditor asks.</p></div>
-    <div class="reports"><div id="frames" role="group" aria-label="Choose a standard"></div><figure class="sheet"><img id="sheet" src="/keycloak-audit-dashboard/shots/p-soc2.webp" width="910" height="1287" alt="First page of the SOC 2 evidence report"></figure></div>
+    <div class="reports"><div id="frames" role="group" aria-label="Choose a standard"></div><div class="fan" id="fan"></div></div>
     <ul class="key"><li><i class="k full"></i>Evidence complete</li><li><i class="k part"></i>Partial</li><li><i class="k none"></i>Not applicable</li></ul>
     <p class="fine">Categories and item counts are from the test fleet, 14 to 21 December 2026. These reports are evidence for a qualified review. They certify nothing and are not legal advice.</p>
     <div class="ways">
@@ -281,6 +283,7 @@
 
 <footer class="foot" data-view="home">
   <div class="wrap">
+    <svg class="seal" viewBox="0 0 400 400" aria-hidden="true"><defs><linearGradient id="s-ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#e6f5c8"/><stop offset=".55" stop-color="#7fae8f"/><stop offset=".75" stop-color="#e6f5c8"/><stop offset="1" stop-color="#5f9486"/></linearGradient><linearGradient id="s-disc" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#17806a"/><stop offset=".5" stop-color="#00463c"/><stop offset="1" stop-color="#002a23"/></linearGradient><filter id="s-glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="16"/></filter></defs><circle cx="200" cy="200" r="150" fill="url(#s-disc)" stroke="url(#s-ring)" stroke-width="28"/><g fill="#e6f5c8"><path id="s-hole" d="M200 120a42 42 0 0 1 19 79.500l17 73h-72l17-73A42 42 0 0 1 200 120Z" filter="url(#s-glow)"/><path d="M200 120a42 42 0 0 1 19 79.500l17 73h-72l17-73A42 42 0 0 1 200 120Z"/></g></svg>
     <p class="big">Every Keycloak you run, watched from one place</p>
     <p class="cta"><a class="btn" href="#contact">Contact us</a><a class="btn ghost" href="#map">Back to the map</a></p>
     <div class="base"><p>Keycloak Audit Dashboard 0.1.0, release candidate</p><p>Keycloak event listener and Spring Boot on Java 17, PostgreSQL 16, Next.js</p></div>
@@ -289,6 +292,7 @@
 <div id="tip" hidden></div>
 <script src="/keycloak-audit-dashboard/data.js"></script>
 <script src="/keycloak-audit-dashboard/contact.js"></script>
+<script type="module" id="scenes" src="/keycloak-audit-dashboard/scenes.js"></script>
 <script src="/keycloak-audit-dashboard/app.js"></script>
 </body>
 </html>
