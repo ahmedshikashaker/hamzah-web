@@ -9,6 +9,7 @@ export default createMiddleware({
 
 export const config = {
   matcher: [
-    "/((?!api|_next|_vercel|.*\\..*).*)",
+    // keycloak-audit-dashboard: a standalone page without a locale (see next.config.ts)
+    "/((?!api|_next|_vercel|keycloak-audit-dashboard|.*\\..*).*)",
   ],
 };
